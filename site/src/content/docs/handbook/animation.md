@@ -40,3 +40,15 @@ console.log({ x, y, metres })
 ```
 
 X and Y are fractional coordinates inside the tile. Multiply the column and row by `tileSize` and add those offsets to locate the point in the full sheet. Positive depth points toward the camera. Socket coordinates alone cannot tell you whether another part of the model hides the handle.
+
+## Compare an entire movement
+
+[Watch two continuous takes](/glb-to-2p5d/rehearsal/). Both start on the same hinge. Watch how long the lid stays open, when it settles and what happens on the second lift. A brief handle movement is easier to judge when you can see the lead-in and recovery.
+
+To reproduce the study, unpack the [sample](/glb-to-2p5d/case.tar.gz) and run the command in its `example` directory.
+
+```sh
+glb-to-2p5d rehearse case.glb --score passage.json --out comparison
+```
+
+Open `comparison/index.html`. The plan uses 30 samples per second and two viewing angles. Check `passage.json` to see the named poses and timing of each take. Change one wait, choose a new output directory and compare the result.

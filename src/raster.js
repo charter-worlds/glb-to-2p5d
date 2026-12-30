@@ -28,9 +28,38 @@ function sampler(tex, geo) {
   };
 }
 
-function draw(part, projection, side, target) {
+// Re-orthogonalize the interpolated tangent. The bitangent sign includes mirrored nodes.
+function mappedNormal(texel, scale, ts, a, b, c, x, y, z, nx, ny, nz) {
+  const inv = 1 / (Math.hypot(nx, ny, nz) || 1);
+  nx *= inv;
+  ny *= inv;
+  nz *= inv;
+  let tx = mix(ts, 4 * a, 4 * b, 4 * c, x, y, z);
+  let ty = mix(ts, 4 * a + 1, 4 * b + 1, 4 * c + 1, x, y, z);
+  let tz = mix(ts, 4 * a + 2, 4 * b + 2, 4 * c + 2, x, y, z);
+  const dot = nx * tx + ny * ty + nz * tz;
+  tx -= nx * dot;
+  ty -= ny * dot;
+  tz -= nz * dot;
+  const len = Math.hypot(tx, ty, tz);
+  if (!(len > 1e-8)) throw Error('Degenerate tangent basis');
+  tx /= len;
+  ty /= len;
+  tz /= len;
+  const u = ((texel[0] * 2) / 255 - 1) * scale.x;
+  const v = ((texel[1] * 2) / 255 - 1) * scale.y * ts[4 * a + 3];
+  const w = (texel[2] * 2) / 255 - 1;
+  return [
+    tx * u + (ny * tz - nz * ty) * v + nx * w,
+    ty * u + (nz * tx - nx * tz) * v + ny * w,
+    tz * u + (nx * ty - ny * tx) * v + nz * w,
+  ];
+}
+
+function draw(part, projection, side, target, picks, firstFace) {
   const { geo, material: m, reversed } = part;
-  const { coords: p, ns } = projection;
+  const { coords: p, ns, ts } = projection;
+  const detail = ts && sampler(m.normalMap, geo);
   const color = geo.attributes.color;
   const alb = sampler(m.map, geo),
     ao = sampler(m.aoMap, geo);
@@ -72,16 +101,42 @@ function draw(part, projection, side, target) {
         const rgba = alb?.(a, b, c, x, y, z);
         const vc = (d) =>
           color && d < color.itemSize
-            ? color.getComponent(a, d) * x + color.getComponent(b, d) * y + color.getComponent(c, d) * z
+            ? color.getComponent(a, d) * x +
+              color.getComponent(b, d) * y +
+              color.getComponent(c, d) * z
             : 1;
-        if (m.alphaTest > 0 && m.opacity * vc(3) * (rgba ? rgba[3] / 255 : 1) < m.alphaTest) continue;
+        if (m.alphaTest > 0 && m.opacity * vc(3) * (rgba ? rgba[3] / 255 : 1) < m.alphaTest)
+          continue;
         target[h] = depth;
+        if (picks) {
+          // Preserve the actual depth and alpha-test winner. A zero face is sky.
+          const at = 2 * (row * side + col);
+          const u = Math.max(0, Math.round(y * 65535));
+          const v = Math.max(0, Math.min(65535 - u, Math.round(z * 65535)));
+          picks[at] = firstFace + f / 3 + 1;
+          picks[at + 1] = u + 65536 * v;
+        }
         target[h + 1] = m.color.r * vc(0) * (rgba ? linear[rgba[0]] : 1);
         target[h + 2] = m.color.g * vc(1) * (rgba ? linear[rgba[1]] : 1);
         target[h + 3] = m.color.b * vc(2) * (rgba ? linear[rgba[2]] : 1);
-        const nx = mix(ns, i, j, k, x, y, z),
+        let nx = mix(ns, i, j, k, x, y, z),
           ny = mix(ns, i + 1, j + 1, k + 1, x, y, z),
           nz = mix(ns, i + 2, j + 2, k + 2, x, y, z);
+        if (detail)
+          [nx, ny, nz] = mappedNormal(
+            detail(a, b, c, x, y, z),
+            m.normalScale,
+            ts,
+            a,
+            b,
+            c,
+            x,
+            y,
+            z,
+            nx,
+            ny,
+            nz,
+          );
         const inv = (back ? -1 : 1) / (Math.hypot(nx, ny, nz) || 1);
         target[h + 4] = nx * inv;
         target[h + 5] = ny * inv;
@@ -103,12 +158,20 @@ function draw(part, projection, side, target) {
 
 export const layers = ['albedo', 'normal', 'mask', 'depth', 'lit'];
 
-export function raster(parts, plan, direction, range) {
+export function raster(parts, plan, direction, range, pinTile) {
   const { size, samples } = plan,
     side = size * samples;
+  // Camera-relative studio light. Keep the original rig exact unless the artist overrides it.
+  const rig = plan.lighting ?? {};
+  const gain = 2 ** (rig.ev ?? 0);
+  const [dx, dy, dz] = rig.direction
+    ? rig.direction.map((v) => v / Math.hypot(...rig.direction))
+    : [-0.55, 0.65, 0.525];
   const surface = new Float32Array(10 * side * side);
   for (let i = 0; i < surface.length; i += 10) surface[i] = -Infinity;
-  for (const part of parts) draw(part, project(part, plan, direction, range), side, surface);
+  const picks = pinTile && new Uint32Array(2 * side * side);
+  for (const [i, part] of parts.entries())
+    draw(part, project(part, plan, direction, range), side, surface, picks, pinTile?.starts[i]);
   const output = Object.fromEntries(layers.map((layer) => [layer, Buffer.alloc(size * size * 4)]));
   const distances = new Float32Array(size * size);
   const sum = new Float64Array(10);
@@ -119,15 +182,29 @@ export function raster(parts, plan, direction, range) {
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
       sum.fill(0);
-      let count = 0;
+      let count = 0,
+        nearest = Infinity,
+        hit = 0;
       for (let j = 0; j < samples; j++)
         for (let i = 0; i < samples; i++) {
           const h = 10 * ((y * samples + j) * side + x * samples + i);
           if (surface[h] === -Infinity) continue;
+          if (picks) {
+            const distance = (2 * i + 1 - samples) ** 2 + (2 * j + 1 - samples) ** 2;
+            if (distance < nearest) {
+              nearest = distance;
+              hit = h / 5;
+            }
+          }
           count++;
           for (let d = 0; d < 10; d++) sum[d] += surface[h + d];
         }
       if (!count || (plan.edge === 'cutout' && count * 2 < samples * samples)) continue;
+      if (picks) {
+        const at = 2 * (y * size + x);
+        pinTile.hits[at] = picks[hit];
+        pinTile.hits[at + 1] = picks[hit + 1];
+      }
       x0 = Math.min(x0, x);
       y0 = Math.min(y0, y);
       x1 = Math.max(x1, x + 1);
@@ -145,12 +222,14 @@ export function raster(parts, plan, direction, range) {
       output.albedo.set([srgb(r), srgb(g), srgb(b), alpha], h);
       output.normal.set([byte(u * 0.5 + 0.5), byte(v * 0.5 + 0.5), byte(w * 0.5 + 0.5), alpha], h);
       output.mask.set([byte(ambient), byte(rough), byte(emission), alpha], h);
-      const key = clamp(-0.55 * u + 0.65 * v + 0.525 * w);
-      const light = ambient * (0.31 + 0.86 * key) + emission;
+      const key = clamp(dx * u + dy * v + dz * w);
+      const light = gain * (ambient * ((rig.fill ?? 0.31) + (rig.key ?? 0.86) * key) + emission);
       output.lit.set([srgb(r * light), srgb(g * light * 0.96), srgb(b * light * 0.89), alpha], h);
     }
   if (x0 === size)
-    throw Error('Empty silhouette in direction ' + direction + '. Check geometry and edge threshold.');
+    throw Error(
+      'Empty silhouette in direction ' + direction + '. Check geometry and edge threshold.',
+    );
   return { output, distances, bounds: [x0, y0, x1, y1] };
 }
 

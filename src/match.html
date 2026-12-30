@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Movement study · Blind comparison</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    :root {
+      color-scheme: dark;
+      --ground: #14191c;
+      --edge: #374146;
+      --ink: #f0ede6;
+      --sub: #a8b5b9;
+      --blue: #97d7c5;
+      --amber: #f5c17d;
+    }
+    body {
+      background: var(--ground);
+      font:
+        15px/1.48 system-ui,
+        sans-serif;
+      margin: 0;
+      color: var(--ink);
+    }
+    main {
+      width: min(1260px, 94%);
+      margin: 0 auto 44px;
+    }
+    a {
+      color: var(--blue);
+      text-underline-offset: 3px;
+    }
+    header,
+    nav,
+    .bar,
+    figcaption,
+    .answers,
+    #transport {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header,
+    figcaption {
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid var(--edge);
+      padding: 16px 0;
+      color: var(--blue);
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(30px, 3vw, 46px);
+      line-height: 1.14;
+      margin: 24px 0 6px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 570;
+    }
+    p {
+      margin: 6px 0 14px;
+      color: var(--sub);
+    }
+    small,
+    output,
+    figcaption {
+      font:
+        13px/1.4 ui-monospace,
+        monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    small,
+    figcaption {
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    select,
+    button {
+      font: inherit;
+      color: inherit;
+      padding: 7px 12px;
+      background: #21292d;
+      border: 1px solid #435156;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    select {
+      margin-left: 5px;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--blue);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    input {
+      accent-color: var(--blue);
+    }
+    #strips {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid var(--edge);
+      background: #223037;
+      min-width: 0;
+    }
+    figure:last-child {
+      background: #2d3335;
+    }
+    figcaption {
+      padding: 11px 14px;
+      background: #1b2225;
+      color: var(--blue);
+    }
+    figure:last-child figcaption {
+      color: var(--amber);
+    }
+    figcaption span {
+      color: #bfcbce;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .plate {
+      display: grid;
+      place-items: safe center;
+      height: clamp(210px, 27vw, 375px);
+      overflow: auto;
+    }
+    canvas {
+      image-rendering: pixelated;
+      display: block;
+    }
+    .mono canvas {
+      filter: brightness(0) invert(0.92);
+    }
+    #transport {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--edge);
+    }
+    #play {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #14221e;
+      min-width: 84px;
+      font-weight: 600;
+    }
+    #time {
+      flex: 1;
+      min-width: 75px;
+    }
+    .answers {
+      margin-top: 18px;
+    }
+    #result {
+      border-left: 3px solid var(--amber);
+      padding-left: 16px;
+      margin-top: 20px;
+    }
+    #result p {
+      max-width: 95ch;
+      margin: 6px 0;
+    }
+    #result strong {
+      color: var(--ink);
+    }
+    #new {
+      margin-left: auto;
+    }
+    footer {
+      margin-top: 16px;
+      color: var(--sub);
+      font-size: 13px;
+    }
+    #fail {
+      color: var(--amber);
+    }
+    @media (max-width: 740px) {
+      .plate {
+        height: 34vw;
+      }
+      #strips {
+        gap: 4px;
+      }
+      figcaption {
+        font-size: 12px;
+        padding: 7px;
+      }
+      nav,
+      label,
+      button,
+      select {
+        font-size: 13px;
+      }
+      #new {
+        margin-left: 0;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <small>Movement study &nbsp;/&nbsp; Blind comparison</small
+      ><a href="review/index.html">All takes</a>
+    </header>
+    <h1>Who’s moving on the right?</h1>
+    <p id="question">
+      Watch A and B perform one action. Match the third performance to one of them.
+    </p>
+    <nav>
+      <label
+        >Test action
+        <select id="action"></select
+      ></label>
+      <label
+        >View
+        <select id="angle"></select
+      ></label>
+      <label
+        >Zoom
+        <select id="zoom">
+          <option value="0">Fit</option>
+          <option value="1">1× native</option>
+          <option value="2">2×</option>
+          <option value="3">3×</option>
+        </select></label
+      >
+      <label><input type="checkbox" id="mono" /> Silhouettes</label>
+      <label><input type="checkbox" id="equal" /> Equal frame holds</label>
+      <label id="trimLabel" hidden><input type="checkbox" id="trim" checked /> <span></span></label>
+    </nav>
+    <p id="fail" role="alert"></p>
+    <div id="strips"></div>
+    <div id="transport">
+      <button id="play">Play</button><button id="back" aria-label="Previous drawing">←</button>
+      <input type="range" min="0" max="1000" value="0" id="time" aria-label="Playback time" />
+      <button id="next" aria-label="Next drawing">→</button><output id="elapsed"></output>
+      <label
+        >Speed<select id="speed">
+          <option value=".25">¼×</option>
+          <option value=".5">½×</option>
+          <option selected value="1">1×</option>
+        </select></label
+      >
+    </div>
+    <div class="answers">
+      <h2>Which performer?</h2>
+      <button id="chooseA">A</button><button id="chooseB">B</button
+      ><button id="unsure">Can’t tell</button>
+      <button id="new">Shuffle</button>
+    </div>
+    <section id="result" hidden aria-live="polite">
+      <h2 id="answer"></h2>
+      <div id="notes"></div>
+    </section>
+    <footer>
+      Use equal holds to remove timing differences. Switch to silhouettes to hide surface detail.
+      Your answers stay in this tab and are discarded on shuffle.
+    </footer>
+  </main>
+  <script type="application/json" id="data">
+    <!--MATCH-->
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const { roles, actions, directions, range } = JSON.parse($('data').textContent);
+    if (range) {
+      $('trimLabel').hidden = false;
+      $('trimLabel').querySelector('span').textContent = 'Drawings ' + range.join('–') + ' only';
+    }
+    for (const [i, value] of actions.entries())
+      if (i) $('action').add(new Option(value, String(i)));
+    for (const [i, v] of directions.entries())
+      $('angle').add(new Option(v.replaceAll('_', ' '), String(i)));
+    $('angle').value = '1';
+    const picks = ['chooseA', 'chooseB', 'unsure'];
+    const panes = ['A', 'B', '?'].map((label) => {
+      const figure = document.createElement('figure'),
+        cap = document.createElement('figcaption'),
+        name = document.createElement('b'),
+        status = document.createElement('span'),
+        box = document.createElement('div'),
+        canvas = document.createElement('canvas');
+      name.textContent = label;
+      cap.append(name, status);
+      box.className = 'plate';
+      canvas.setAttribute('aria-label', 'Performance ' + label);
+      box.append(canvas);
+      figure.append(cap, box);
+      $('strips').append(figure);
+      return { status, name, box, canvas, label };
+    });
+    let cast,
+      answer,
+      elapsed = 0,
+      playing = false,
+      start,
+      request,
+      loaded = false,
+      serial = 0;
+    function enable(on) {
+      for (const id of [...picks, 'play', 'time', 'next', 'back']) $(id).disabled = !on;
+    }
+    function stop() {
+      cancelAnimationFrame(request);
+      playing = false;
+      $('play').textContent = elapsed >= duration() ? 'Replay' : 'Play';
+    }
+    function duration() {
+      return loaded ? Math.max(...panes.map((p) => p.length)) : 0;
+    }
+    function clock(p) {
+      return $('equal').checked
+        ? p.times.map((_, i) => (duration() * i) / p.times.length)
+        : p.times;
+    }
+    function updateRange() {
+      if (!loaded) return;
+      for (const p of panes) {
+        const { times, duration } = p.take;
+        const [first, last] = range && $('trim').checked ? range : [1, times.length];
+        p.begin = first - 1;
+        p.length = (times[last] ?? duration) - times[p.begin];
+        p.times = times.slice(p.begin, last).map((t) => t - times[p.begin]);
+      }
+      seek(0);
+    }
+    function draw() {
+      if (!loaded) return;
+      for (const p of panes) {
+        const { canvas, take, img, status } = p;
+        const { size, markers } = take;
+        const i = p.begin + clock(p).findLastIndex((s) => s <= elapsed + 1e-8);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(img, Number($('angle').value) * size, i * size, size, size, 0, 0, size, size);
+        status.textContent = i + 1 + ' / ' + take.times.length + ' · ' + markers[i].name;
+      }
+      $('time').value = Math.round((1000 * elapsed) / duration());
+      $('elapsed').textContent = Math.round(elapsed * 1000) + ' ms';
+    }
+    function layout() {
+      if (!loaded) return;
+      const width = Math.min(...panes.map((p) => Math.min(p.box.clientWidth, p.box.clientHeight)));
+      for (const { canvas, box, take } of panes) {
+        canvas.style.width = (Number($('zoom').value) * take.size || width) + 'px';
+        box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+        box.scrollTop = (box.scrollHeight - box.clientHeight) / 2;
+      }
+      draw();
+    }
+    function seek(t) {
+      elapsed = Math.max(0, Math.min(t, duration()));
+      stop();
+      draw();
+    }
+    function run() {
+      if (playing) return stop();
+      if (elapsed >= duration()) elapsed = 0;
+      playing = true;
+      $('play').textContent = 'Pause';
+      start = performance.now();
+      const tick = (now) => {
+        elapsed = Math.min(
+          duration(),
+          elapsed + (Math.max(0, now - start) * Number($('speed').value)) / 1000,
+        );
+        start = now;
+        draw();
+        if (elapsed >= duration()) stop();
+        else request = requestAnimationFrame(tick);
+      };
+      request = requestAnimationFrame(tick);
+    }
+    function step(next) {
+      const times = Array.from(new Set(panes.flatMap(clock))).sort((a, b) => a - b);
+      seek(
+        next
+          ? (times.find((t) => t > elapsed + 1e-8) ?? duration())
+          : (times.findLast((t) => t < elapsed - 1e-8) ?? 0),
+      );
+    }
+    async function shuffle() {
+      stop();
+      loaded = false;
+      enable(false);
+      const call = ++serial;
+      $('result').hidden = true;
+      $('notes').replaceChildren();
+      $('answer').textContent = '';
+      $('fail').textContent = '';
+      cast = Math.random() < 0.5 ? roles : roles.slice().reverse();
+      answer = Math.random() < 0.5 ? 0 : 1;
+      const trial = Number($('action').value);
+      $('question').textContent =
+        'A and B show the same move (' +
+        actions[0] +
+        '). The third panel shows a different action (' +
+        actions[trial] +
+        '). Which habits carry over?';
+      const selected = [cast[0].clips[0], cast[1].clips[0], cast[answer].clips[trial]];
+      try {
+        const images = await Promise.all(
+          selected.map(async (take) => {
+            const img = new Image();
+            img.src = 'review/' + take.path + '/lit.png';
+            await img.decode();
+            if (
+              img.width !== take.size * directions.length ||
+              img.height !== take.size * take.times.length
+            )
+              throw Error('Sheet mismatch');
+            return img;
+          }),
+        );
+        if (call !== serial) return;
+        panes.forEach((p, i) => {
+          p.img = images[i];
+          p.take = selected[i];
+          p.canvas.width = p.canvas.height = p.take.size;
+          p.name.textContent = p.label + ' · ' + actions[i === 2 ? trial : 0];
+        });
+        loaded = true;
+        enable(true);
+        updateRange();
+        layout();
+      } catch {
+        if (call === serial)
+          $('fail').textContent =
+            'Could not load the sprite sheets. Keep this page beside its original review folder.';
+      }
+    }
+    function reveal(choice) {
+      stop();
+      const correct = ['A', 'B'][answer];
+      $('answer').textContent =
+        (choice === 2 ? 'Uncertain. ' : choice === answer ? 'Matched. ' : 'Different performer. ') +
+        'The third take belongs to ' +
+        correct +
+        '.';
+      for (const [i, actor] of cast.entries()) {
+        const p = document.createElement('p'),
+          b = document.createElement('strong');
+        b.textContent = ['A', 'B'][i] + ' · ' + actor.reference + '  ';
+        p.append(b, actor.intent);
+        $('notes').append(p);
+      }
+      for (const id of picks) $(id).disabled = true;
+      $('result').hidden = false;
+    }
+    picks.forEach((id, i) => ($(id).onclick = () => reveal(i)));
+    $('action').onchange = $('new').onclick = shuffle;
+    $('angle').onchange = $('zoom').onchange = layout;
+    $('mono').onchange = () => $('strips').classList.toggle('mono', $('mono').checked);
+    $('equal').onchange = () => seek(0);
+    $('trim').onchange = updateRange;
+    $('time').oninput = () => seek((Number($('time').value) * duration()) / 1000);
+    $('next').onclick = () => step(true);
+    $('back').onclick = () => step(false);
+    $('play').onclick = run;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+    });
+    window.addEventListener('resize', layout);
+    shuffle();
+  </script>
+</html>

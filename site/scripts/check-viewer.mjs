@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 import { verify } from '../../src/library.js';
+import { openRig, editorSkeleton } from '../../src/repose.js';
 
 const root = resolve('site/dist/library');
 assert.deepEqual(await verify(root), { verified: 3 });
@@ -113,7 +114,32 @@ try {
   } finally {
     server.close();
   }
-  console.log('Offline comparison, timing, download, filters and mobile layout passed');
+  const posePage = await browser.newPage({
+    offline: true,
+    viewport: { width: 390, height: 840 },
+    acceptDownloads: true,
+  });
+  posePage.setDefaultTimeout(6500);
+  posePage.on('pageerror', (e) => errors.push(e.message));
+  await posePage.goto(pathToFileURL(resolve('site/dist/poses/index.html')).href);
+  const field = (id) => posePage.locator('#' + id);
+  await field('camera').selectOption('3');
+  await field('zoom').selectOption('2');
+  await field('next').click();
+  await posePage.waitForFunction(() => document.getElementById('row').textContent === '1 / 7');
+  assert.ok(await posePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const [saved] = await Promise.all([posePage.waitForEvent('download'), field('save').click()]);
+  const character = JSON.parse(await readFile(await saved.path(), 'utf8')).characters[0];
+  const rig = await openRig('site/dist/example/master');
+  const pose = rig.sample({ view: 'back_left', row: 1, draw: false }).pose;
+  assert.deepEqual(character.skeleton, JSON.parse(JSON.stringify(editorSkeleton(pose, rig.plan))));
+  rig.dispose();
+  await field('play').click();
+  await posePage.waitForFunction(() => document.getElementById('row').textContent !== '1 / 7');
+  await field('play').click();
+  await posePage.close();
+  assert.deepEqual(errors, []);
+  console.log('Offline comparison, timing, pose downloads, filters and mobile layout passed');
 } finally {
   await browser.close();
 }

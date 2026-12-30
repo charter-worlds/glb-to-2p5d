@@ -109,6 +109,7 @@ async function buildPack(ctx, job, destination) {
   const prev = prior.get(job.meta.id);
   if (
     prev &&
+    !prev.keepRig &&
     prev.source === sources.get(file) &&
     same(prev.tool, tool) &&
     prev.spriteMotion === job.spriteMotion
@@ -154,6 +155,12 @@ export async function library(recipe, out, reuse) {
       }
     }
     await save(tmp, title, entries);
-    return { out, entries: entries.length, ...counts };
+    const masters = entries.filter((entry) => entry.keepRig).length;
+    return {
+      out,
+      entries: entries.length,
+      ...counts,
+      ...(masters && { masters, notice: 'Contains editable models. Use deliver for game files.' }),
+    };
   });
 }

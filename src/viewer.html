@@ -273,6 +273,73 @@
       position: absolute;
       object-fit: contain;
     }
+    .viewport {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      overflow: auto;
+    }
+    .viewport canvas {
+      position: static;
+      flex: none;
+      margin: auto;
+    }
+    .viewport.exact canvas,
+    .proof canvas {
+      max-width: none;
+      max-height: none;
+    }
+    .proof {
+      overflow: auto;
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .proof canvas {
+      position: static;
+      display: block;
+      margin: auto;
+    }
+    .lineup:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(var(--tile), 1fr));
+      overflow: auto;
+      gap: 4px;
+      margin: 8px 0 12px;
+    }
+    .lineup button {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #202e34;
+      color: var(--muted);
+      font:
+        12px/2 ui-monospace,
+        monospace;
+    }
+    .lineup.light button {
+      background: #d8d7c8;
+      color: #1c282b;
+    }
+    .lineup button[aria-pressed='true'],
+    .lineup button:focus-visible {
+      box-shadow: inset 0 -3px var(--warm);
+      font-weight: bold;
+    }
+    .lineup.light button[aria-pressed='true'] {
+      box-shadow: inset 0 -3px #11484a;
+    }
+    .lineup canvas {
+      display: block;
+      margin: auto;
+      position: static;
+      max-height: none;
+      max-width: none;
+    }
+    .proof small {
+      display: block;
+      padding: 5px 0;
+      color: var(--muted);
+    }
     .flag {
       position: absolute;
       top: 12px;
@@ -487,7 +554,16 @@
           <p class="eyebrow" id="context"></p>
           <h1 id="heading"></h1>
         </div>
-        <button id="pin" aria-pressed="false">Pin for comparison</button>
+        <div class="row">
+          <a
+            id="moment"
+            target="_blank"
+            rel="noopener"
+            title="Open these takes, angle and time in a new tab"
+            >Link to moment</a
+          >
+          <button id="pin" aria-pressed="false">Pin for comparison</button>
+        </div>
       </div>
       <nav aria-label="View settings">
         <div class="row">
@@ -501,6 +577,11 @@
           </select>
         </div>
         <div class="row">
+          <button id="directions" aria-pressed="false">All views</button>
+          <button id="proof" aria-pressed="false">1× check</button>
+          <button id="onion" aria-pressed="false" title="Previous pose in blue, next pose in amber">
+            Onion skin
+          </button>
           <button id="pivot" aria-pressed="false">Pivot</button>
           <button id="light" aria-pressed="false">Light ground</button>
           <select id="zoom" aria-label="Zoom">
@@ -566,7 +647,12 @@
       const text = [];
       if (parts(pinned)[0] !== parts(current)[0])
         text.push('Different assets. Check scale and pivot.');
-      if (pinned.frames !== current.frames || pinned.duration !== current.duration)
+      if (
+        pinned.loop !== current.loop ||
+        pinned.duration !== current.duration ||
+        JSON.stringify(pinned.times) !== JSON.stringify(current.times) ||
+        JSON.stringify(pinned.sourceTimes) !== JSON.stringify(current.sourceTimes)
+      )
         text.push('Different timing. Compare the sample times on each plate.');
       if (pinned.sockets.join() !== current.sockets.join()) text.push('Socket lists differ.');
       if ($('sync').value === 'phase') text.push('Phase matched. Playback speeds may differ.');
@@ -580,6 +666,11 @@
     };
     document.title = title + ' · Motion library';
     $('title').textContent = title;
+    if(entries.some(entry => entry.keepRig)) {
+      const note=document.createElement('p');
+      note.textContent='Contains editable models. Use deliver to export game files.';
+      $('title').after(note);
+    }
     $('total').textContent =
       new Set(entries.map(filters.asset)).size + ' assets  /  ' + entries.length + ' takes';
     for (const [field, get] of Object.entries(filters)) {
@@ -736,7 +827,10 @@
         const marks = node('dd', undefined, 'actions');
         for (const { name, frame } of item.markers) {
           const mark = node('button', name + ' · ' + frame);
-          mark.onclick = () => jump(item, frame - 1);
+          mark.onclick = () => {
+            jump(item, frame - 1);
+            $('panes').scrollIntoView({ block: 'start' });
+          };
           marks.append(mark);
         }
         list.append(marks);
@@ -765,7 +859,20 @@
       canvas.width = canvas.height = item.size;
       canvas.setAttribute('aria-label', item.id);
       const label = node('span', 'Loading…', 'flag');
-      plate.append(canvas, label);
+      const viewport = node('div', undefined, 'viewport');
+      viewport.append(canvas);
+      plate.append(viewport, label);
+      const proof = node('div', undefined, 'proof');
+      const strip = node('canvas');
+      strip.width = 3 * item.size;
+      strip.height = item.size;
+      strip.setAttribute(
+        'aria-label',
+        item.id + ' at native size on dark and light grounds, with silhouette',
+      );
+      proof.append(node('small', '1×   ·   Dark / Light / Silhouette'), strip);
+      const ghost = node('canvas');
+      ghost.width = ghost.height = item.size;
       const legend = node('div', undefined, 'legend row between');
       legend.append(
         node('h2', item.name + ' / ' + display(item)),
@@ -774,10 +881,40 @@
           length(item) ? showTime(item.duration) + (item.loop ? ' · Loop' : ' · Once') : 'Still',
         ),
       );
-      panel.append(plate, legend);
+      const lineup = node('div', undefined, 'lineup');
+      lineup.style.setProperty('--tile', item.size + 'px');
+      const views = Array.from($('direction').options, (option, i) => {
+        const pick = node('button');
+        const tile = node('canvas');
+        tile.width = tile.height = item.size;
+        pick.append(tile, node('span', option.textContent));
+        pick.onclick = () => {
+          $('direction').value = String(i);
+          refresh();
+          // The APNG link depends on the selected column.
+          $('details').replaceChildren(...panes.map((p) => details(p.item)));
+        };
+        lineup.append(pick);
+        return tile;
+      });
+      panel.append(plate, proof, legend, lineup);
       $('panes').append(panel);
       $('details').append(details(item));
-      const pane = { item, canvas, image, plate, label, ctx: canvas.getContext('2d'), frame: -1 };
+      const pane = {
+        item,
+        lineup,
+        views,
+        viewport,
+        proof,
+        strip,
+        ghost,
+        canvas,
+        image,
+        plate,
+        label,
+        ctx: canvas.getContext('2d'),
+        frame: -1,
+      };
       image.onload = () => {
         pane.ready = true;
         render();
@@ -816,8 +953,16 @@
       for (const p of panes) {
         p.plate.classList.toggle('light', $('light').ariaPressed === 'true');
         const zoom = +$('zoom').value;
+        p.lineup.hidden = $('directions').ariaPressed !== 'true';
+        p.lineup.classList.toggle('light', $('light').ariaPressed === 'true');
+        for (const [i, tile] of p.views.entries())
+          tile.parentNode.setAttribute('aria-pressed', i === +$('direction').value);
+        p.proof.hidden = $('proof').ariaPressed !== 'true';
+        p.viewport.classList.toggle('exact', zoom > 0);
         const width = zoom ? p.item.size * zoom + 'px' : '100%';
         p.canvas.style.width = p.canvas.style.height = width;
+        p.viewport.scrollLeft = (p.viewport.scrollWidth - p.viewport.clientWidth) / 2;
+        p.viewport.scrollTop = (p.viewport.scrollHeight - p.viewport.clientHeight) / 2;
         p.frame = -1;
       }
       render();
@@ -836,7 +981,51 @@
         if (!p.ready || p.frame === frame) continue;
         p.frame = frame;
         ctx.clearRect(0, 0, n, n);
-        ctx.drawImage(image, +$('direction').value * n, frame * n, n, n, 0, 0, n, n);
+        const column = +$('direction').value * n;
+        const draw = (target, row, x = 0) =>
+          target.drawImage(image, column, row * n, n, n, x, 0, n, n);
+        // Keep a clean, unscaled reference even while inspecting the neighbours or pivot.
+        if (!p.lineup.hidden) {
+          for (const [i, tile] of p.views.entries()) {
+            const facing = tile.getContext('2d');
+            facing.clearRect(0, 0, n, n);
+            facing.drawImage(image, i * n, frame * n, n, n, 0, 0, n, n);
+          }
+        }
+        if (!p.proof.hidden) {
+          const ref = p.strip.getContext('2d');
+          ref.clearRect(0, 0, 3 * n, n);
+          draw(ref, frame, 2 * n);
+          ref.globalCompositeOperation = 'source-in';
+          ref.fillStyle = '#16191b';
+          ref.fillRect(0, 0, 3 * n, n);
+          ref.globalCompositeOperation = 'destination-over';
+          ref.fillStyle = '#dcd9cc';
+          ref.fillRect(n, 0, 2 * n, n);
+          ref.fillStyle = '#202a31';
+          ref.fillRect(0, 0, n, n);
+          ref.globalCompositeOperation = 'source-over';
+          draw(ref, frame);
+          draw(ref, frame, n);
+        }
+        if ($('onion').ariaPressed === 'true' && item.frames > 1) {
+          const layer = p.ghost.getContext('2d');
+          ctx.globalAlpha = 0.48;
+          for (const delta of [-1, 1]) {
+            if (item.loop && item.frames === 2 && delta === 1) continue;
+            const row = item.loop ? (frame + delta + item.frames) % item.frames : frame + delta;
+            if (row < 0 || row >= item.frames) continue;
+            layer.clearRect(0, 0, n, n);
+            draw(layer, row);
+            layer.globalCompositeOperation = 'source-in';
+            layer.fillStyle = delta < 0 ? '#6dbce6' : '#ffb240';
+            layer.fillRect(0, 0, n, n);
+            layer.globalCompositeOperation = 'source-over';
+            ctx.drawImage(p.ghost, 0, 0);
+          }
+          ctx.globalAlpha = 1;
+        }
+        draw(ctx, frame);
         if ($('pivot').ariaPressed === 'true') {
           const [x, y] = item.pivot;
           ctx.fillStyle = '#ffb240';
@@ -844,11 +1033,31 @@
           ctx.fillRect(x, y - 5, 1, 11);
         }
         label.textContent =
-          frame + 1 + ' / ' + item.frames + '   ·   ' + showTime(item.times[frame]);
+          frame +
+          1 +
+          ' / ' +
+          item.frames +
+          '   ·   ' +
+          (item.sourceTimes
+            ? 'key ' +
+              item.sourceTimes[frame].toFixed(3) +
+              ' s   ·   ' +
+              Math.round(1000 * ((item.times[frame + 1] ?? item.duration) - item.times[frame])) +
+              ' ms'
+            : showTime(item.times[frame]));
       }
       const t = repeating && period && (playing || elapsed > period) ? elapsed % period : elapsed;
       $('time').value = period ? (t / period) * 1000 : 0;
       $('readout').textContent = showTime(t);
+      const moment = new URLSearchParams({
+        view: directions[+$('direction').value],
+        seconds: String(t),
+      });
+      if (panes.length === 2) {
+        moment.set('against', pinned.id);
+        moment.set('sync', $('sync').value);
+      }
+      $('moment').href = '?' + moment + '#' + current.id;
       $('play').textContent = !period
         ? 'Still'
         : playing
@@ -910,13 +1119,20 @@
       schedule();
     };
     $('zoom').onchange = refresh;
-    for (const key of ['light', 'pivot'])
+    for (const key of ['light', 'pivot', 'proof', 'onion', 'directions'])
       $(key).onclick = () => {
         $(key).setAttribute('aria-pressed', $(key).ariaPressed !== 'true');
         refresh();
       };
     document.addEventListener('visibilitychange', schedule);
+    const initial = new URLSearchParams(location.search);
+    const viewIndex = directions.indexOf(initial.get('view'));
+    if (viewIndex >= 0) $('direction').value = String(viewIndex);
+    pinned = entries.find((item) => item !== current && item.id === initial.get('against'));
+    if (pinned && initial.get('sync') === 'phase') $('sync').value = 'phase';
     browse();
     layout();
+    const at = Number(initial.get('seconds'));
+    if (initial.has('seconds') && Number.isFinite(at)) seek(Math.min(period, Math.max(0, at)));
   </script>
 </html>

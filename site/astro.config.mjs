@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'glb-to-2p5d',
-      description: 'Offline orthographic sprite sheets with aligned relighting layers from self-contained GLB scenes',
+      description: 'Bake eight-view sprites from GLB, edit rigged poses and export verified sheets and sockets for Godot',
       disable404Route: true,
       logo: { src: '../docs/mark.svg', replacesTitle: false },
       favicon: '/favicon.svg',

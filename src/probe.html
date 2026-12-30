@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motion probe · glb-to-2p5d</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --line: #344149;
+      --dim: #adbabe;
+      --a: #5bdbd1;
+      --b: #ffb665;
+    }
+    body {
+      margin: 0;
+      background: #0e1418;
+      color: #eef1ec;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(1180px, 94%);
+      margin: 30px auto;
+    }
+    header,
+    nav,
+    .scrub,
+    .metrics,
+    .keys,
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header,
+    nav,
+    .scrub {
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: 27px;
+      letter-spacing: -0.04em;
+      font-weight: 610;
+      margin: 4px 0;
+    }
+    small,
+    figcaption,
+    dt {
+      font:
+        12px ui-monospace,
+        monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    small,
+    a,
+    .rgb {
+      color: var(--a);
+    }
+    p,
+    details,
+    .legend,
+    label {
+      color: var(--dim);
+    }
+    p {
+      margin: 5px 0 14px;
+    }
+    nav,
+    .scrub,
+    details {
+      border-top: 1px solid var(--line);
+      padding: 15px 0;
+    }
+    button,
+    select {
+      border: 1px solid #43545c;
+      border-radius: 4px;
+      color: inherit;
+      background: #19252b;
+      font: inherit;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    select {
+      margin-left: 5px;
+      color: #fff;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--a);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    #play {
+      min-width: 80px;
+      color: var(--a);
+    }
+    input {
+      flex: 1;
+      min-width: 100px;
+      accent-color: var(--a);
+    }
+    output,
+    dd,
+    code {
+      font-family: ui-monospace, monospace;
+    }
+    output {
+      min-width: 12ch;
+      text-align: right;
+    }
+    .panels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    figure {
+      margin: 0;
+      background: #202c32;
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+    figcaption {
+      background: #151e23;
+      padding: 10px 14px;
+    }
+    figure div {
+      display: grid;
+      place-items: safe center;
+      height: min(30vw, 350px);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    canvas {
+      image-rendering: pixelated;
+      display: block;
+      cursor: zoom-in;
+    }
+    .legend {
+      margin: 10px 0 18px;
+      gap: 22px;
+      font-size: 13px;
+    }
+    .alpha {
+      color: var(--b);
+    }
+    .metrics {
+      border-block: 1px solid var(--line);
+      margin: 0;
+      padding: 15px 0;
+      gap: 20px;
+    }
+    .metrics div {
+      flex: auto;
+    }
+    dd {
+      font-size: 22px;
+      margin: 4px 0 0;
+    }
+    #controls {
+      margin-top: 14px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    #notice {
+      color: var(--b);
+    }
+    #notice:empty {
+      display: none;
+    }
+    #checks {
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    #checks input {
+      min-width: auto;
+    }
+    #checks select {
+      max-width: 67vw;
+    }
+    #readout {
+      display: block;
+      margin: 10px 0 5px;
+      color: var(--a);
+    }
+    #limit {
+      margin: 0;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    #readout,
+    #window {
+      font-size: 14px;
+    }
+    #angles:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(117px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    #angles button {
+      text-align: left;
+      font-size: 13px;
+      padding: 4px 8px;
+    }
+    #angles button[aria-pressed='true'] {
+      border-color: var(--a);
+      color: var(--a);
+    }
+    #angles output {
+      display: block;
+      font-size: 14px;
+      min-width: 0;
+    }
+    #picker {
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    #picker input {
+      min-width: 0;
+      flex: none;
+    }
+    #picker input[type='number'] {
+      width: 4.5em;
+      padding: 4px;
+    }
+    #picker output {
+      font-size: 14px;
+    }
+    #pinRange {
+      margin-top: 9px;
+    }
+    #pinStats,
+    #readout,
+    #angles output {
+      text-align: left;
+    }
+    #pinStats {
+      display: block;
+      margin: 7px 0 0;
+      color: var(--b);
+    }
+    #pinStats:empty {
+      display: none;
+    }
+    body.pinning #sample {
+      cursor: crosshair;
+    }
+    .drawing {
+      position: relative;
+      display: block;
+      width: max-content;
+    }
+    #overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    details {
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    summary {
+      cursor: pointer;
+    }
+    @media (max-width: 790px) {
+      .panels {
+        grid-template-columns: 1fr;
+      }
+      figure div {
+        height: min(86vw, 310px);
+      }
+      main {
+        margin-top: 15px;
+      }
+      dd {
+        font-size: 17px;
+      }
+      .metrics div {
+        min-width: 40%;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>glb-to-2p5d / Offline review</small>
+        <h1>Motion probe</h1>
+      </div>
+      <div class="keys">
+        <a
+          id="moment"
+          target="_blank"
+          rel="noopener"
+          title="Open this track, angle and frame in a new tab"
+          >Link to frame</a
+        >
+        <a href="probe.json">Raw measurements</a>
+      </div>
+    </header>
+    <p id="summary"></p>
+    <nav>
+      <div class="keys">
+        <label
+          >View
+          <select id="view"></select
+        ></label>
+        <label
+          >Zoom
+          <select id="zoom">
+            <option value="1">1× native</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+            <option value="4">4×</option>
+            <option value="6">6×</option>
+            <option value="8">8×</option>
+            <option value="12">12×</option>
+          </select></label
+        >
+        <button id="focus" title="Center all panels on the largest byte change">Find peak</button>
+      </div>
+      <output id="sourceTime"></output>
+    </nav>
+    <p id="notice" role="status"></p>
+    <div class="panels">
+      <figure>
+        <figcaption id="reference">Source</figcaption>
+        <div><canvas id="source" aria-label="Reference at this angle"></canvas></div>
+      </figure>
+      <figure>
+        <figcaption id="subject">Sample</figcaption>
+        <div>
+          <span class="drawing">
+            <canvas id="sample" aria-label="Sample at this angle"></canvas>
+            <svg id="overlay" aria-hidden="true"></svg>
+          </span>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Changed pixels</figcaption>
+        <div><canvas id="difference" aria-label="Per-pixel differences"></canvas></div>
+      </figure>
+    </div>
+    <div class="legend">
+      <span class="rgb">■ Color only</span><span class="alpha">■ Coverage changed</span
+      ><span>Click a pixel to magnify all three views.</span>
+    </div>
+    <div class="scrub">
+      <button id="play">Play</button>
+      <button id="prev" aria-label="Previous frame">←</button>
+      <input id="frame" type="range" min="1" step="1" aria-label="Frame" />
+      <button id="next" aria-label="Next frame">→</button>
+      <output id="count"></output>
+    </div>
+    <section id="picker" hidden>
+      <div class="keys">
+        <label><input type="checkbox" id="pinMode" /> Pin a surface</label>
+        <button id="second" hidden>Measure to another point</button>
+        <output id="pinNote"
+          >Select a point in the middle panel to follow it through the clip.</output
+        >
+      </div>
+      <div id="pinRange" hidden>
+        <div class="keys">
+          <label>First frame <input id="pinFirst" type="number" min="1" value="1" /></label>
+          <label>Last frame <input id="pinLast" type="number" min="1" /></label>
+          <button id="pinPeak">Max drift</button>
+          <a id="savePin" download="surface-check.json">Save check</a>
+        </div>
+      </div>
+      <output id="pinStats"></output>
+    </section>
+    <section id="checks" hidden>
+      <div class="keys">
+        <label
+          >Track
+          <select id="track"></select
+        ></label>
+        <output id="window"></output>
+        <button id="jump"></button>
+        <button id="other" hidden></button>
+        <button id="locate">Magnify track</button>
+        <label><input type="checkbox" id="guides" checked /> Show guides</label>
+      </div>
+      <output id="readout"></output>
+      <p id="limit"></p>
+      <div id="angles"></div>
+    </section>
+    <dl class="metrics">
+      <div>
+        <dt>Max travel</dt>
+        <dd id="metres"></dd>
+      </div>
+      <div>
+        <dt>Max projection</dt>
+        <dd id="pixels"></dd>
+      </div>
+      <div>
+        <dt>Pixels changed</dt>
+        <dd id="delta"></dd>
+      </div>
+      <div>
+        <dt>Coverage changes</dt>
+        <dd id="edges"></dd>
+      </div>
+      <div>
+        <dt>Peak RGBA change</dt>
+        <dd id="peak"></dd>
+      </div>
+    </dl>
+    <p id="controls"></p>
+    <details>
+      <summary>Method and source warnings</summary>
+      <p>
+        The two images share the same camera and lighting. Travel measures the largest vertex
+        displacement after deformation. Projection includes hidden vertices. The last three columns
+        measure changes in the final lit tile before paint. One changed byte is enough to light up a
+        pixel. Judge the action at native size.
+      </p>
+      <p>Source SHA-256 <code id="digest"></code></p>
+      <ul id="warnings"></ul>
+    </details>
+  </main>
+  <script type="application/json" id="data">
+    <!--PROBE-->
+  </script>
+  <script type="application/json" id="pins">
+    <!--PINS-->
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const report = JSON.parse($('data').textContent);
+    const { rows, plan, animation } = report,
+      n = rows.length,
+      size = plan.size;
+    const views = Object.keys(rows[0].views);
+    const controls = report.comparison === 'overrides-vs-source';
+    $('summary').textContent =
+      (animation.name || 'Static pose') +
+      ' · ' +
+      size +
+      ' px tile · ' +
+      plan.elevation +
+      '° elevation · ' +
+      plan.pixelsPerMeter.toFixed(2) +
+      ' px/m';
+    $('reference').textContent = controls ? 'Source pose' : 'Rest pose';
+    $('subject').textContent = controls ? 'With controls' : 'Clip sample';
+    $('digest').textContent = report.source;
+    for (const warning of report.warnings) {
+      const li = document.createElement('li');
+      li.textContent = warning;
+      $('warnings').append(li);
+    }
+    for (const v of views) $('view').add(new Option(v.replaceAll('_', ' '), v));
+    $('frame').max = n;
+    const omitted = plan.omitTransmission?.length
+      ? 'Diagnostic only. Both views omit transmission material ' +
+        plan.omitTransmission.join(', ') +
+        '.'
+      : '';
+    $('notice').textContent = omitted;
+    const images = new Map();
+    let frame = 0,
+      playback = null;
+    const checks = report.checks;
+    const pins = JSON.parse($('pins').textContent);
+    const mm = (value) => (Math.abs(value) < 0.000005 ? 0 : value * 1000).toFixed(2) + ' mm';
+    const percent = (value) => (value * 100).toFixed(1) + '%';
+    const currentTrack = () => checks.tracks[$('track').selectedIndex];
+    if (checks) {
+      $('checks').hidden = false;
+      for (const t of checks.tracks) $('track').add(new Option(t.name));
+      $('track').onchange = () => {
+        const { first, last } = currentTrack();
+        move(frame >= first - 1 && frame < last ? frame : first - 1);
+      };
+      $('guides').onchange = () => show();
+      for (const [i, v] of views.entries()) {
+        const button = document.createElement('button');
+        button.append(v.replaceAll('_', ' '), document.createElement('output'));
+        button.onclick = () => {
+          $('view').selectedIndex = i;
+          $('view').onchange();
+        };
+        $('angles').append(button);
+      }
+    }
+    // Keep thin fractional guides separate from the nearest-neighbour pixels.
+    function shape(tag, attributes) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+      el.setAttribute('vector-effect', 'non-scaling-stroke');
+      $('overlay').append(el);
+    }
+    function dot([cx, cy], color = '#ffb665', r = 3) {
+      shape('circle', {
+        cx,
+        cy,
+        r: r / Number($('zoom').value),
+        fill: color,
+        stroke: '#10161b',
+        'stroke-width': 1.1,
+      });
+    }
+    function line(points, color) {
+      shape('polyline', {
+        points: points.map((p) => p.join(',')).join(' '),
+        stroke: color,
+        fill: 'none',
+        'stroke-width': 1.5,
+      });
+    }
+    function guides(t, col) {
+      const xy = (key, i = frame) => checks.frames[i][key].screen[col];
+      const cyan = '#5bdbd1';
+      if (t.kind === 'span') {
+        const path = [],
+          dots = [];
+        for (let i = t.first - 1; i < t.last; i++) {
+          if (i > t.first - 1) for (const via of checks.frames[i][t.tip].via) path.push(via[col]);
+          path.push(xy(t.tip, i));
+          dots.push(xy(t.tip, i));
+        }
+        line(path, cyan);
+        for (const p of dots) dot(p, cyan, 2.4);
+        line([xy(t.base), xy(t.tip)], '#ffb665');
+        dot(xy(t.base), cyan);
+        dot(xy(t.tip));
+      } else if (t.kind === 'shift') {
+        line([xy(t.left), xy(t.right)], cyan);
+        dot(xy(t.left), cyan);
+        dot(xy(t.right), cyan);
+        dot(xy(t.point));
+      } else if (t.kind === 'gap') {
+        line([xy(t.a), xy(t.b)], cyan);
+        dot(xy(t.a));
+        dot(xy(t.b), cyan);
+      } else if (t.kind === 'grip') {
+        dot(xy(t.hand), cyan, 5);
+        dot(xy(t.handle));
+      } else {
+        dot(xy(t.point));
+      }
+    }
+    function showTrack(col) {
+      const t = currentTrack();
+      const { first, last, kind, samples } = t;
+      const s = samples[frame - first + 1];
+      $('locate').disabled = !s;
+      $('locate').onclick = () => {
+        const [x, y] = checks.frames[frame][t.point ?? t.hand ?? t.a ?? t.tip].screen[col];
+        focusPixel(x - 0.5, y - 0.5);
+      };
+      $('window').textContent = 'Frames ' + first + '–' + last;
+      $('angles').hidden = kind !== 'span';
+      $('other').hidden = true;
+      const jump = (label, score, button = $('jump')) => {
+        const best = samples.reduce((a, b, i) => (score(b) > score(samples[a]) ? i : a), 0);
+        button.hidden = false;
+        button.textContent = label + ' · ' + (best + first);
+        button.onclick = () => move(best + first - 1);
+      };
+      const print = (note, read) => {
+        $('limit').textContent = note;
+        $('readout').textContent = s ? read() : 'Outside this window';
+      };
+      if (kind === 'span') {
+        jump('Shortest projection', (r) => -r.pixels[col]);
+        jump('Largest arc minus chord', (r) => (r.arc === null ? -1 : r.arc - r.chord), $('other'));
+        Array.from($('angles').children).forEach((b, i) => {
+          b.setAttribute('aria-pressed', String(i === col));
+          b.lastChild.textContent = s ? s.pixels[i].toFixed(2) + ' px' : '—';
+        });
+        print(
+          'Teal follows the source tip between drawings. Amber marks the current span. Projection includes hidden points.',
+          () =>
+            s.pixels[col].toFixed(2) +
+            ' px projected · ' +
+            mm(s.length) +
+            ' long' +
+            (s.arc === null
+              ? ''
+              : ' · From prior drawing ' +
+                mm(s.chord) +
+                ' straight / ' +
+                mm(s.arc) +
+                ' along source'),
+        );
+      } else if (kind === 'plant') {
+        jump('Max drift', (r) => r.drift);
+        jump('Farthest from floor', (r) => Math.abs(r.height), $('other'));
+        const space = t.surface
+          ? 'Relative to ' + t.surface
+          : t.travel
+            ? 'With travel [' + t.travel.join(', ') + '] m/s'
+            : 'In world space';
+        print(
+          space +
+            '. Height is signed from ' +
+            (t.floorY ?? 0) +
+            ' m. The dot follows the original marker.',
+          () =>
+            mm(s.drift) +
+            ' horizontal drift · ' +
+            mm(s.height) +
+            ' height · ' +
+            mm(s.path) +
+            ' horizontal path',
+        );
+      } else if (kind === 'gap') {
+        jump('Farthest apart', (r) => r.gap);
+        jump('Closest together', (r) => -r.gap, $('other'));
+        print(
+          'Straight-line distance between two markers. It cannot distinguish a gap from penetration.',
+          () =>
+            mm(s.gap) +
+            ' apart · ' +
+            s.pixels[col].toFixed(3) +
+            ' px projected · ' +
+            mm(s.change) +
+            ' change since frame ' +
+            first,
+        );
+      } else if (kind === 'grip') {
+        jump('Max drift', (r) => r.drift);
+        jump('Max rotation', (r) => r.degrees, $('other'));
+        print(
+          (t.linked ? 'Linked nodes can move together by construction. ' : '') +
+            'These anchors cannot establish finger contact.',
+          () =>
+            mm(s.gap) +
+            ' gap · ' +
+            mm(s.drift) +
+            ' relative drift · ' +
+            s.degrees.toFixed(2) +
+            '° relative rotation',
+        );
+      } else {
+        jump('Farthest from midpoint', (r) =>
+          r.fraction === null ? -1 : Math.abs(r.fraction - 0.5),
+        );
+        print(
+          'Left is 0% and right is 100%. The marker position alone cannot tell us which foot carries weight.',
+          () =>
+            s.fraction === null
+              ? 'Support points coincide in plan view'
+              : percent(s.fraction) +
+                ' across stance · ' +
+                mm(s.width) +
+                ' stance · ' +
+                mm(s.offAxis) +
+                ' off axis',
+        );
+      }
+      if (s && $('guides').checked && !$('pinMode').checked) guides(t, col);
+    }
+    // Geometry stays local. Only decompress the clicked tile and the posed
+    // positions needed to follow its triangle. No GLB loader or network access.
+    async function decode(block, Type) {
+      const bytes = Uint8Array.from(atob(block), (c) => c.charCodeAt(0));
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+      const buffer = await new Response(stream).arrayBuffer();
+      if (new Uint8Array(new Uint32Array([1]).buffer)[0] !== 1) {
+        const data = new DataView(buffer);
+        for (let i = 0; i < buffer.byteLength; i += 4) data.setUint32(i, data.getUint32(i, true));
+      }
+      return new Type(buffer);
+    }
+    let picked,
+      other,
+      adding = false,
+      poses,
+      pending = 0;
+    const promptPin =
+      'Click a visible point in the middle panel. The marker follows the surface even when hidden.';
+    if (pins) {
+      $('picker').hidden = false;
+      $('pinLast').value = $('pinLast').max = $('pinFirst').max = n;
+      $('pinMode').onchange = () => {
+        stop();
+        pending++;
+        adding = false;
+        $('checks').hidden = !checks || $('pinMode').checked;
+        document.body.classList.toggle('pinning', $('pinMode').checked);
+        $('pinNote').textContent = $('pinMode').checked
+          ? promptPin
+          : 'Enable to select a point in the middle panel.';
+        show();
+      };
+      $('pinFirst').oninput = $('pinLast').oninput = () => show();
+      $('second').onclick = () => {
+        stop();
+        pending++;
+        adding = !other && !adding;
+        other = null;
+        show();
+      };
+    }
+    async function pick(x, y) {
+      stop();
+      const id = ++pending;
+      const index = frame * views.length + $('view').selectedIndex;
+      if (!adding) picked = other = null;
+      show();
+      $('pinNote').textContent = 'Locating surface…';
+      try {
+        const hits = await decode(pins.tiles[index], Uint32Array);
+        if (id !== pending) return;
+        const at = 2 * (y * size + x);
+        if (!hits[at]) {
+          $('pinNote').textContent = 'No surface here. Click inside the silhouette.';
+          return;
+        }
+        const face = hits[at] - 1,
+          packed = hits[at + 1];
+        const u = packed & 65535,
+          v = packed >>> 16;
+        const weights = [65535 - u - v, u, v].map((k) => k / 65535);
+        const { part, start } = pins.parts.findLast((m) => m.start <= face);
+        const triangle = face - start;
+        if (!poses) {
+          const indices = await decode(pins.indices, Uint32Array);
+          const positions = [];
+          for (const block of pins.positions) {
+            if (id !== pending) return;
+            positions.push(await decode(block, Float32Array));
+          }
+          poses = { indices, positions };
+        }
+        if (id !== pending) return;
+        const corners = poses.indices.slice(face * 3, face * 3 + 3);
+        const path = poses.positions.map((xyz) =>
+          [0, 1, 2].map(
+            (axis) =>
+              weights.reduce((sum, w, i) => sum + w * xyz[corners[i] * 3 + axis], 0) * plan.scale,
+          ),
+        );
+        let name = adding ? 'target' : 'surface';
+        while (plan.sockets.some((s) => s.name === name)) name += '_';
+        const marker = { path, pin: { name, part, triangle, weights } };
+        if (adding) other = marker;
+        else picked = marker;
+        adding = false;
+        show();
+      } catch {
+        if (id === pending)
+          $('pinNote').textContent =
+            'Cannot read the geometry. Open the complete file in a browser with DecompressionStream support.';
+      }
+    }
+    function projectPin(position, col) {
+      const { right, up } = pins.views[col];
+      const xyz = position.map((m, i) => m - plan.origin[i] * plan.scale);
+      const dot = (axis) => axis.reduce((sum, k, i) => sum + k * xyz[i], 0) * plan.pixelsPerMeter;
+      return [plan.pivot[0] + dot(right), plan.pivot[1] - dot(up)];
+    }
+    function drawPin(col) {
+      const active = picked && $('pinMode').checked;
+      $('second').hidden = !active;
+      $('second').textContent = adding
+        ? 'Cancel second point'
+        : other
+          ? 'Remove second point'
+          : 'Measure to another point';
+      $('pinRange').hidden = !active || n === 1;
+      $('pinStats').textContent = '';
+      if (!active) return;
+      const { path, pin } = picked;
+      const describe = (p) => 'Part ' + p.part + ' · Triangle ' + p.triangle;
+      $('pinNote').textContent = adding
+        ? 'Change angle or frame if needed, then click the second point.'
+        : describe(pin) +
+          (other ? ' to ' + describe(other.pin) : '') +
+          ' · Markers also appear through occluders.';
+      const a = projectPin(path[frame], col);
+      if (other) {
+        const b = projectPin(other.path[frame], col);
+        line([a, b], '#5bdbd1');
+        dot(b, '#5bdbd1');
+      }
+      dot(a);
+      const first = Number($('pinFirst').value),
+        last = Number($('pinLast').value);
+      const valid =
+        Number.isInteger(first) &&
+        Number.isInteger(last) &&
+        first >= 1 &&
+        last <= n &&
+        last > first;
+      $('pinPeak').disabled = $('savePin').hidden = !valid || adding;
+      const gaps =
+        other && path.map((p, i) => Math.hypot(...p.map((v, j) => v - other.path[i][j])));
+      if (n === 1 || !valid) {
+        $('pinStats').textContent =
+          n === 1
+            ? gaps
+              ? mm(gaps[0]) + ' apart'
+              : 'XYZ · ' + path[frame].map(mm).join(' / ')
+            : 'Choose two or more frames in ascending order.';
+        return;
+      }
+      const [x, y, z] = path[first - 1];
+      const drift = gaps ?? path.map((p) => Math.hypot(p[0] - x, p[2] - z));
+      const peak = drift
+        .slice(first - 1, last)
+        .reduce((a, d, i) => (d > drift[a] ? i + first - 1 : a), first - 1);
+      $('pinPeak').textContent = (gaps ? 'Farthest apart · ' : 'Max drift · ') + (peak + 1);
+      $('pinPeak').onclick = () => move(peak);
+      $('pinStats').textContent =
+        frame < first - 1 || frame >= last
+          ? 'Outside this window'
+          : gaps
+            ? mm(gaps[frame]) +
+              ' apart · ' +
+              mm(gaps[frame] - gaps[first - 1]) +
+              ' change since frame ' +
+              first
+            : mm(drift[frame]) +
+              ' horizontal drift · ' +
+              mm(path[frame][1] - y) +
+              ' vertical change · ' +
+              mm(path[frame][1]) +
+              ' world height';
+      const config = {
+        source: report.source,
+        pins: other ? [pin, other.pin] : [pin],
+        tracks: [
+          other
+            ? { kind: 'gap', name: 'Surface distance', a: pin.name, b: other.pin.name, first, last }
+            : { kind: 'plant', name: 'Surface', point: pin.name, first, last },
+        ],
+      };
+      $('savePin').href =
+        'data:application/json;charset=utf-8,' +
+        encodeURIComponent(JSON.stringify(config, null, 2));
+    }
+    function updateLink() {
+      const canvas = $('sample'),
+        panel = canvas.closest('div');
+      const zoom = Number($('zoom').value);
+      const moment = new URLSearchParams({
+        view: $('view').value,
+        frame: String(frame + 1),
+        zoom: String(zoom),
+      });
+      if (checks) moment.set('track', String($('track').selectedIndex + 1));
+      if (panel.scrollWidth > panel.clientWidth)
+        moment.set('x', ((panel.scrollLeft + panel.clientWidth / 2) / zoom).toFixed(2));
+      if (panel.scrollHeight > panel.clientHeight)
+        moment.set('y', ((panel.scrollTop + panel.clientHeight / 2) / zoom).toFixed(2));
+      $('moment').href = '?' + moment;
+    }
+    const show = () => {
+      const col = $('view').selectedIndex,
+        row = rows[frame],
+        v = row.views[views[col]];
+      $('frame').value = frame + 1;
+      $('moment').hidden = $('pinMode').checked;
+      $('count').textContent = 'Frame ' + (frame + 1) + ' / ' + n;
+      $('sourceTime').textContent =
+        'Source ' +
+        row.sourceSeconds.toFixed(4) +
+        ' s' +
+        (plan.poses ? ' · Hold ' + plan.poses[frame].holdMs + ' ms' : '');
+      $('metres').textContent = (row.maxMetres * 1000).toFixed(3) + ' mm';
+      $('pixels').textContent = v.maxPixels.toFixed(3) + ' px';
+      $('delta').textContent = v.changedPixels;
+      $('edges').textContent = v.coverageChanges;
+      $('peak').textContent = v.peakByteDelta + ' / 255';
+      $('focus').disabled = !v.peakAt;
+      const overrides = new Map();
+      for (const m of [...(plan.morphs || []), ...(plan.poses?.[frame].morphs || [])])
+        overrides.set(JSON.stringify([m.mesh, m.target]), m);
+      $('controls').textContent =
+        row.movedVertices.toLocaleString('en-US') +
+        ' vertices moved' +
+        Array.from(
+          overrides.values(),
+          (m) => '  ·  ' + m.mesh + ' / ' + m.target + ' = ' + m.weight,
+        ).join('');
+      for (const [canvas, img] of images) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(img, col * size, frame * size, size, size, 0, 0, size, size);
+        canvas.style.width = size * Number($('zoom').value) + 'px';
+      }
+      $('overlay').replaceChildren();
+      if (checks) showTrack(col);
+      if (pins) drawPin(col);
+      updateLink();
+    };
+    function stop() {
+      if (playback !== null) cancelAnimationFrame(playback);
+      playback = null;
+      $('play').textContent = 'Play';
+    }
+    function move(index) {
+      stop();
+      frame = index;
+      show();
+    }
+    function center(x, y) {
+      const zoom = Number($('zoom').value);
+      show();
+      for (const canvas of images.keys()) {
+        const panel = canvas.closest('div');
+        panel.scrollLeft = (x + 0.5) * zoom - panel.clientWidth / 2;
+        panel.scrollTop = (y + 0.5) * zoom - panel.clientHeight / 2;
+      }
+      updateLink();
+    }
+    function focusPixel(x, y) {
+      stop();
+      $('zoom').value = 12;
+      center(x, y);
+    }
+    $('focus').onclick = () => focusPixel(...rows[frame].views[$('view').value].peakAt);
+    $('view').onchange = $('zoom').onchange = () => center((size - 1) / 2, (size - 1) / 2);
+    $('frame').oninput = () => move(Number($('frame').value) - 1);
+    $('prev').onclick = () => move((frame + n - 1) % n);
+    $('next').onclick = () => move((frame + 1) % n);
+    $('play').onclick = () => {
+      if (playback !== null) return stop();
+      const start = performance.now();
+      $('play').textContent = 'Pause';
+      function tick() {
+        let t = (performance.now() - start) / 1000;
+        if (animation.loop) t %= animation.duration;
+        else if (t >= animation.duration) return move(n - 1);
+        const i = animation.times.findLastIndex((s) => s <= t);
+        if (i !== frame) {
+          frame = i;
+          show();
+        }
+        playback = requestAnimationFrame(tick);
+      }
+      tick();
+    };
+    document.addEventListener('visibilitychange', stop);
+    for (const button of ['prev', 'play', 'next', 'frame']) $(button).disabled = n === 1;
+    async function load() {
+      for (const canvas of document.querySelectorAll('canvas')) {
+        const img = new Image();
+        img.src = canvas.id + '.png';
+        await img.decode();
+        if (img.width !== size * views.length || img.height !== size * n)
+          throw Error('Wrong dimensions');
+        canvas.width = canvas.height = size;
+        images.set(canvas, img);
+        canvas.onclick = (e) => {
+          const zoom = Number($('zoom').value);
+          const x = Math.min(size - 1, Math.floor(e.offsetX / zoom)),
+            y = Math.min(size - 1, Math.floor(e.offsetY / zoom));
+          if (canvas.id === 'sample' && $('pinMode').checked) pick(x, y);
+          else focusPixel(x, y);
+        };
+        const panel = canvas.closest('div');
+        panel.onscroll = () => {
+          for (const other of images.keys())
+            if (other !== canvas) {
+              other.closest('div').scrollLeft = panel.scrollLeft;
+              other.closest('div').scrollTop = panel.scrollTop;
+            }
+          if (canvas.id === 'sample') updateLink();
+        };
+      }
+      $('overlay').setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+      const panel = $('sample').closest('div');
+      const fit = Math.min(panel.clientHeight, panel.clientWidth);
+      // One zoom across all samples, including generous transparent margins.
+      const extent = pins ? Math.min(size, pins.extent + 6) : size;
+      $('zoom').value = [6, 4, 3, 2, 1].find((z) => extent * z <= fit - 16) || 1;
+      const initial = new URLSearchParams(location.search);
+      if (Array.from($('zoom').options).some((o) => o.value === initial.get('zoom')))
+        $('zoom').value = initial.get('zoom');
+      if (views.includes(initial.get('view'))) $('view').value = initial.get('view');
+      const index = Number(initial.get('track')) - 1;
+      if (checks?.tracks[index]) $('track').selectedIndex = index;
+      const at = Number(initial.get('frame')) - 1;
+      move(
+        rows[at]
+          ? at
+          : rows.reduce((best, r, i) => (r.maxMetres > rows[best].maxMetres ? i : best), 0),
+      );
+      if (checks && !rows[at]) $('jump').click();
+      const target = (key) => {
+        const value = Number(initial.get(key));
+        return (initial.has(key) && value >= 0 && value <= size ? value : size / 2) - 0.5;
+      };
+      center(target('x'), target('y'));
+      if (checks && initial.get('detail') === '1') $('locate').click();
+      document.body.dataset.ready = 'true';
+    }
+    load().catch(() => {
+      $('notice').textContent =
+        'Cannot open comparison sheets. Keep all three PNGs beside this page.';
+    });
+  </script>
+</html>

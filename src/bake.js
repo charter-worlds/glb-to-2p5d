@@ -1,17 +1,26 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import pkg from '../package.json' with { type: 'json' };
+import { applyPaint } from './paint.js';
 import { stage } from './storage.js';
 import { REVISION, Vector3 } from 'three';
 import sharp from 'sharp';
-import { hash, loadModel, timeline, snapshot } from './model.js';
+import { hash, loadModel, sampleRows } from './model.js';
 import { plan, directions, basis } from './plan.js';
 import { motionFiles } from './sprite-motion.js';
 import { raster, layers, finishDepth } from './raster.js';
+import { visibleParts } from './transmission.js';
+import { motionDrive } from './drive.js';
+import { saveRig } from './rig.js';
 
-export const tool = { version: pkg.version, three: REVISION, sharp: sharp.versions.sharp };
+export const tool = {
+  version: pkg.version,
+  three: REVISION,
+  sharp: sharp.versions.sharp,
+  sampler: 2,
+};
 
-function resolveSockets(model, p) {
+export function resolveSockets(model, p) {
   return p.sockets.map((s) => {
     const matches = [];
     model.scene.traverse((node) => {
@@ -24,48 +33,58 @@ function resolveSockets(model, p) {
 }
 
 // Screen attachment positions stay fractional. A projection does not establish visibility.
-function projectSockets(bindings, p, i) {
-  const b = basis(p, i);
+export function projectPoint(position, p, b) {
   const dot = (v, axis) => v.x * axis[0] + v.y * axis[1] + v.z * axis[2];
+  const v = position
+    .clone()
+    .sub(new Vector3(...p.origin))
+    .multiplyScalar(p.scale);
+  return [
+    p.pivot[0] + p.pixelsPerMeter * dot(v, b.right),
+    p.pivot[1] - p.pixelsPerMeter * dot(v, b.up),
+    dot(v, b.toward),
+  ];
+}
+
+export function projectSockets(bindings, p, i) {
+  const b = basis(p, i);
   return Object.fromEntries(
-    bindings.map(({ name, node, offset }) => {
-      const v = offset
-        .clone()
-        .applyMatrix4(node.matrixWorld)
-        .sub(new Vector3(...p.origin))
-        .multiplyScalar(p.scale);
-      return [
-        name,
-        [
-          p.pivot[0] + p.pixelsPerMeter * dot(v, b.right),
-          p.pivot[1] - p.pixelsPerMeter * dot(v, b.up),
-          dot(v, b.toward),
-        ],
-      ];
-    }),
+    bindings.map(({ name, node, offset }) => [
+      name,
+      projectPoint(offset.clone().applyMatrix4(node.matrixWorld), p, b),
+    ]),
   );
 }
 
-export function render(model, p) {
+export function render(model, p, drive) {
+  const { meshes, warnings } = visibleParts(model, p.omitTransmission);
   const bindings = resolveSockets(model, p);
   const sockets = [];
-  const timelineData = timeline(model, p);
-  const { times, duration, name } = timelineData;
   const range = { min: Infinity, max: -Infinity },
     tiles = [];
-  for (const time of times) {
-    timelineData.pose(time);
-    const parts = model.meshes.map(snapshot);
-    for (let i = 0; i < 8; i++) {
-      tiles.push(raster(parts, p, i, range));
-      if (bindings.length) sockets.push(projectSockets(bindings, p, i));
-    }
-  }
+  const animation = sampleRows(
+    model,
+    meshes,
+    p,
+    (parts) => {
+      for (let i = 0; i < directions.length; i++) {
+        tiles.push(raster(parts, p, i, range));
+        if (bindings.length) sockets.push(projectSockets(bindings, p, i));
+      }
+    },
+    motionDrive(model, p, drive),
+  );
   for (const tile of tiles) finishDepth(tile, range);
-  return { tiles, range, sockets, animation: { name, duration, loop: p.loop, times } };
+  return {
+    warnings,
+    tiles,
+    range,
+    sockets,
+    animation,
+  };
 }
 
-function sheet(tiles, size, layer, cols) {
+export function sheet(tiles, size, layer, cols) {
   const width = cols * size,
     height = (tiles.length / cols) * size;
   const raw = Buffer.alloc(width * height * 4);
@@ -78,13 +97,26 @@ function sheet(tiles, size, layer, cols) {
   return sharp(raw, { raw: { width, height, channels: 4 } });
 }
 
-export async function bake(source, destination, input = {}, { spriteMotion = false } = {}) {
+export async function bake(
+  source,
+  destination,
+  input = {},
+  { spriteMotion = false, keepRig = false, drive, expectedSource } = {},
+) {
   const p = plan(input);
+  if (drive !== undefined && !keepRig) throw Error('Motion drives need --keep-rig');
+  if (keepRig && p.paint) throw Error('Keep the rig on a clean bake before painting');
   if (spriteMotion && (p.clip === undefined || p.frames < 2))
     throw Error('Sprite Motion needs a clip and at least two frames in the plan.');
   return stage(destination, async (tmp) => {
-    const model = await loadModel(source);
-    const { tiles, range, sockets, animation } = render(model, p);
+    const model = await loadModel(source, p);
+    if (expectedSource && model.info.sha256 !== expectedSource) throw Error('Rig source changed');
+    const { tiles, range, sockets, animation, warnings } = render(model, p, drive);
+    model.info.warnings.push(...warnings);
+    if (p.paint) {
+      const clean = await sheet(tiles, p.size, 'lit', directions.length).raw().toBuffer();
+      applyPaint(tiles, p, animation, model.info.sha256, clean);
+    }
     const files = {};
     async function save(name, bytes) {
       await writeFile(join(tmp, name), bytes);
@@ -93,6 +125,7 @@ export async function bake(source, destination, input = {}, { spriteMotion = fal
     async function png(name, img) {
       await save(name, await img.png({ compressionLevel: 9 }).toBuffer());
     }
+    if (keepRig) await saveRig(model, source, p, animation, drive, save);
     if (spriteMotion) {
       await mkdir(join(tmp, 'motion'));
       for (const [name, bytes] of motionFiles(tiles, p, animation)) await save(name, bytes);
@@ -109,6 +142,7 @@ export async function bake(source, destination, input = {}, { spriteMotion = fal
     );
     const manifest = {
       format: 'glb-to-2p5d/1',
+      ...(keepRig && { rig: 'rig.json' }),
       source: model.info,
       tool,
       projection: 'orthographic',

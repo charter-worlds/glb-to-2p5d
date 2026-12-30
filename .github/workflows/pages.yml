@@ -31,6 +31,9 @@ jobs:
       - name: Check the offline library in Chrome
         run: node site/scripts/check-viewer.mjs
       - run: npm run coverage
+        env:
+          PLAYWRIGHT_CORE: ${{ github.workspace }}/site/node_modules/playwright-core/index.mjs
+          CHROME_CHANNEL: chrome
       - name: Measure line coverage and check the source patch
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}

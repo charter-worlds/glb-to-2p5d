@@ -3,10 +3,11 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { hash } from './model.js';
-import { directions, plan } from './plan.js';
+import { directions, plan, timing } from './plan.js';
 import { layers } from './raster.js';
 import { digest } from './recipe.js';
 import { inside } from './storage.js';
+import { readRig } from './rig.js';
 
 const framing = [
   'size',
@@ -55,10 +56,7 @@ function describe(m, revision) {
     throw Error('Invalid pack manifest');
   const p = plan(m.plan);
   const clip = clipFor(m, p);
-  const times = Array.from(
-    { length: p.frames },
-    (_, i) => (clip.seconds * i) / Math.max(1, p.loop ? p.frames : p.frames - 1),
-  );
+  const clock = timing(p, clip.seconds);
   const spriteMotion = Object.hasOwn(m.files, project);
   if (
     m.projection !== 'orthographic' ||
@@ -67,8 +65,9 @@ function describe(m, revision) {
     m.rows !== p.frames ||
     m.animation.loop !== p.loop ||
     (m.animation.name ?? null) !== clip.name ||
-    (m.animation.duration ?? 0) !== clip.seconds ||
-    !same(m.animation.times, times) ||
+    (m.animation.duration ?? 0) !== clock.duration ||
+    !same(m.animation.times, clock.times) ||
+    !same(m.animation.sourceTimes, clock.sourceTimes) ||
     (spriteMotion && p.frames < 2) ||
     !same(m.godot?.offset, [p.size / 2 - p.pivot[0], p.pivot[1] - p.size / 2]) ||
     m.godot.pixelSize !== 1 / p.pixelsPerMeter
@@ -80,8 +79,7 @@ function describe(m, revision) {
     tool: m.tool,
     clipIndex: clip.index,
     clip: clip.name,
-    duration: clip.seconds,
-    times,
+    ...clock,
     frames: p.frames,
     loop: p.loop,
     size: p.size,
@@ -89,6 +87,7 @@ function describe(m, revision) {
     pixelsPerMeter: p.pixelsPerMeter,
     sockets: p.sockets.map((s) => s.name),
     spriteMotion,
+    ...(m.rig === 'rig.json' && { keepRig: true }),
   };
 }
 
@@ -98,6 +97,10 @@ export async function readPack(dir, destination) {
   const manifest = JSON.parse(raw.toString('utf8'));
   const data = describe(manifest, hash(raw));
   const names = [...layers.map((layer) => layer + '.png'), 'review.png'];
+  if (manifest.rig !== undefined) {
+    await readRig(dir);
+    names.push('rig.glb', 'rig.json');
+  }
   if (data.frames > 1) names.push('turnaround.png');
   if (data.spriteMotion) names.push(project, ...directions.map((d) => 'motion/' + d + '.png'));
   if (!same(names.sort(), Object.keys(manifest.files).sort()))
@@ -121,5 +124,5 @@ export async function readPack(dir, destination) {
     }
     if (destination) await writeFile(join(destination, name), bytes);
   }
-  return { data, settings: plan(manifest.plan) };
+  return { data, settings: plan(manifest.plan), manifest };
 }

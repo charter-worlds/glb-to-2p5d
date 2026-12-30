@@ -36,3 +36,39 @@ static func sample_pose(sprite: Sprite3D, direction: int, row: int) -> bool:
         return false
     sprite.frame_coords = Vector2i(direction, row)
     return true
+
+## Use playback starts, including individually timed holds. Source key times are for editing.
+static func sample_time(sprite: Sprite3D, info: Dictionary, direction: int, seconds: float) -> bool:
+    if not is_finite(seconds) or seconds < 0.0:
+        return false
+    var animation: Dictionary = info.get("animation", {})
+    var times: Array = animation.get("times", [])
+    if times.is_empty() or times.size() != sprite.vframes or times[0] != 0:
+        return false
+    var duration := float(animation.get("duration", 0.0))
+    if not is_finite(duration) or duration < 0.0:
+        return false
+    if animation.get("loop", false):
+        if duration <= 0.0:
+            return false
+        seconds = fposmod(seconds, duration)
+    var row := 0
+    for i in range(1, times.size()):
+        var start := float(times[i])
+        if not is_finite(start) or start <= times[i - 1] or start > duration:
+            return false
+        if seconds >= start:
+            row = i
+    return sample_pose(sprite, direction, row)
+
+## Return the current attachment in the billboard's right/up/toward basis.
+## The shader rotates the sprite, not its children. Null means no usable point.
+static func socket_local(sprite: Sprite3D, info: Dictionary, socket: String) -> Variant:
+    var table: Array = info.get("sockets", [])
+    var pivot: Array = info.get("pivot", [])
+    if table.size() != sprite.hframes * sprite.vframes or pivot.size() != 2:
+        return null
+    var point: Variant = table[sprite.frame].get(socket)
+    if typeof(point) != TYPE_ARRAY or point.size() != 3:
+        return null
+    return Vector3((point[0] - pivot[0]) * sprite.pixel_size, (pivot[1] - point[1]) * sprite.pixel_size, point[2])
