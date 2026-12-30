@@ -1,13 +1,13 @@
 {
   "name": "glb-to-2p5d",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "author": "mcp-tool-shop <64996768+mcp-tool-shop@users.noreply.github.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/charter-worlds/glb-to-2p5d.git"
   },
-  "homepage": "https://github.com/charter-worlds/glb-to-2p5d#readme",
+  "homepage": "https://charter-worlds.github.io/glb-to-2p5d/",
   "bugs": "https://github.com/charter-worlds/glb-to-2p5d/issues",
   "keywords": [
     "glb",
@@ -46,6 +46,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "coverage": "node --experimental-test-coverage --test-coverage-include=\"src/*.js\" --test --test-reporter=lcov --test-reporter-destination=coverage.lcov",
     "verify": "node --check src/cli.js && node --test && node src/cli.js --help && npm pack --dry-run --json",
     "demo": "node examples/demo.js"
   },

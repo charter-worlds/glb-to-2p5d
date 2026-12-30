@@ -31,6 +31,15 @@ test('64 pixels is a physical reference. All views preserve the pivot and relati
   assert.deepEqual(plan({ size: 128 }).pivot, [64, 112]);
 });
 
+test('default pivots land on pixel edges for every supported tile size', () => {
+  for (let size = 16; size <= 512; size++) {
+    const { pivot } = plan({ size });
+    assert.deepEqual(pivot, [Math.round(size / 2), Math.round((size * 7) / 8)]);
+  }
+  assert.deepEqual(plan({ size: 101, pivot: [20, 90] }).pivot, [20, 90]);
+  assert.throws(() => plan({ size: 101, pivot: [50.5, 90] }), /integer pivot/);
+});
+
 function box(hex, z) {
   const mesh = new Mesh(new BoxGeometry(0.5, 0.5, 0.1), new MeshStandardMaterial({ color: hex }));
   mesh.position.z = z;

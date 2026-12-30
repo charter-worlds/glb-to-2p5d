@@ -1,10 +1,13 @@
 # Release verification
 
-Version 1.0.0, checked on Robot, 30 December 2026.
+Version 1.0.1 · 30 December 2026
 
-- Shipcheck audit counted 23 checks, 14 documented exclusions and zero unchecked items. Hard gates A through D passed.
-- Separate checks passed for security documentation, published files, secrets, declared Node engines, dependency scanning, package contents and version.
-- Nine Node tests passed with Godot 4.7 configured. The optional native test checks the sprite sheet, registration, scale and animation selection.
-- The supported release artifact is the GitHub tarball. The manual npm release workflow requires trusted publishing enrollment. It does not prove registry publication.
+| Check | Result |
+| --- | --- |
+| Shipcheck audit | 26 checked, 11 documented exclusions, zero unchecked. Hard gates A–D passed. |
+| Package | The installable tarball includes the CLI, Godot reader, example, offline guide, license and localized READMEs. |
+| Registration | Regression tests cover default pivots for all 497 permitted tile sizes. Fractional overrides are rejected. |
+| Dependencies | Both npm trees audited clean. Dependabot covers Actions and both manifests. |
+| Website | Seven handbook pages, search, the interactive case and all eight directions verified. |
 
-See [the gate record](SHIP_GATE.md) for scope.
+See [the gate record](SHIP_GATE.md), [CI](https://github.com/charter-worlds/glb-to-2p5d/actions/workflows/ci.yml) and the [source line coverage report](https://charter-worlds.github.io/glb-to-2p5d/coverage/). The GitHub archive is the supported install path. The separate registry workflow requires manual enrollment.

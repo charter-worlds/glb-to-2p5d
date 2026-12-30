@@ -1,6 +1,6 @@
 # From a GLB to a sprite
 
-Use a trusted, self-contained GLB 2.0 master. Start with `npm ci` in a checkout. For a GitHub release, install the attached tarball with `npm install --global ./glb-to-2p5d-1.0.0.tgz` and use `glb-to-2p5d` in place of `node src/cli.js`.
+Use a trusted, self-contained GLB 2.0 master. Start with `npm ci` in a checkout. For a GitHub release, install the attached tarball with `npm install --global ./glb-to-2p5d-1.0.1.tgz` and use `glb-to-2p5d` in place of `node src/cli.js`.
 
 ```sh
 node src/cli.js inspect porter.glb
@@ -32,7 +32,7 @@ This example assumes the scene contains a clip named Idle and a single node name
 ```
 
 - Axes are glTF +Y up, +Z forward. The camera looks down from the horizon by the elevation in degrees. Front is the source heading measured from +Z toward +X. The eight columns always start facing the camera, followed by turns toward screen left. Camera yaw locates those columns in a world. A 35° elevation gives a 1.743:1 floor diamond at 45° yaw. Use 30° for a 2:1 diamond.
-- Scale is metres per source unit. The default pixelsPerMeter is 64 divided by (1.75 × cos 35°), also for props. Set it explicitly for a different scale. Tile sizes range from 16 to 512 pixels. Pivot uses integer pixel edges from the tile's upper left. It defaults to half width and seven eighths height. Increase size for a crest or move the pivot up for a deep prop. Out-of-bounds vertices and empty views fail the entire bake.
+- Scale is metres per source unit. The default pixelsPerMeter is 64 divided by (1.75 × cos 35°), also for props. Set it explicitly for a different scale. Tile sizes range from 16 to 512 pixels. Pivot uses integer pixel edges from the tile's upper left. It defaults to half width and seven eighths height, rounded to the nearest integer with ties rounded up. For size 101 this gives [51, 88]. Increase size for a crest or move the pivot up for a deep prop. Out-of-bounds vertices and empty views fail the entire bake.
 - Sample counts 1–4 specify the number of samples per axis. Coverage keeps fractional edge alpha. Cutout uses a half-coverage threshold. Use `"edge": "cutout"` for a hard edge. Transparent pixels have zero RGB. Use nearest filtering without mipmaps at native scale.
 - Set clip by exact name or numeric index. A single sample uses time zero. A loop uses i × duration / frames. One-shots include both endpoints when there are multiple frames. Select 1–64 frames, up to 8 megapixels total. The converter preserves source root motion. Verify stance and loop seams visually.
 - A socket samples a node or bone and a node-local offset. Its output is fractional tile X, tile Y, and signed metres toward camera. Entries and silhouette bounds are row-major. Socket positions alone do not determine whether an object is hidden behind the body.

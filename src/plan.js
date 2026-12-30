@@ -31,7 +31,8 @@ export function plan(input = {}) {
   for (const key of Object.keys(input))
     if (!Object.hasOwn(defaults, key)) throw Error('Unknown plan key: ' + key);
   const p = { ...defaults, ...input };
-  if ('size' in input && !('pivot' in input)) p.pivot = [p.size / 2, (p.size * 7) / 8];
+  if ('size' in input && !('pivot' in input))
+    p.pivot = [Math.round(p.size / 2), Math.round((p.size * 7) / 8)];
   for (const [key, lo, hi] of [
     ['size', 16, 512],
     ['samples', 1, 4],
