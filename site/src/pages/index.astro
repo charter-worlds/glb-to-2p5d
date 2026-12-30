@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import BaseLayout from '@mcptoolshop/site-theme/components/BaseLayout.astro';
+import Section from '@mcptoolshop/site-theme/components/Section.astro';
+import CodeCardGrid from '@mcptoolshop/site-theme/components/CodeCardGrid.astro';
+import { config } from '../site-config';
+import CaseViewer from '../components/CaseViewer.astro';
+const { hero } = config;
+---
+<BaseLayout {...config} nav={[{href:'#workflow',label:'Quick start'}]}>
+  <div class="lead">
+    <div class="intro">
+      <p class="eyebrow">{hero.badge} &nbsp; / &nbsp; v1.0.1</p>
+      <h1>{hero.headline}<br/><span>{hero.headlineAccent}</span></h1>
+      <p class="pitch">{hero.description}</p>
+      <div class="actions">
+        <a class="start" href={hero.primaryCta.href}>{hero.primaryCta.label} →</a>
+        <a href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+      </div>
+      <p class="spec">Node.js 22.12+ &nbsp; · &nbsp; Windows, macOS, Linux</p>
+    </div>
+    <CaseViewer/>
+  </div>
+  {config.sections.map(s =>
+    <Section id={s.id} title={s.title} subtitle={s.subtitle}>
+      <div class="downloads">
+        <a href={config.packageUrl}>GitHub release →</a>
+        <a href="case.tar.gz" download>Download example ↓</a>
+        <a href="handbook/godot/">Use in Godot →</a>
+      </div>
+      <CodeCardGrid cards={s.cards}/>
+    </Section>
+  )}
+</BaseLayout>
+<style>
+  .lead {display:grid;grid-template-columns: 1fr 1.08fr; align-items:center;gap:clamp(24px,4.4vw,72px);padding:clamp(30px,6vw,80px) 0 3rem;border-block:1px solid #293840}
+  .intro {min-width:0}
+  .eyebrow,.spec {font: 500 .8rem/1.6 ui-monospace,monospace}
+  .eyebrow {text-transform:uppercase;letter-spacing:.12em;color:#82e3d3}
+  h1 {font-size:clamp(2.7rem,4.75vw,3.65rem);letter-spacing:-.062em;font-weight:700;line-height:1.07;margin:1.45rem 0}
+  h1 span{color:#ffcc85}
+  .pitch {font-size:1.12rem;line-height:1.65;max-width:39ch;color:#c4d1d5}
+  .spec {color:#afc2c7;margin-top:1.2rem}
+  .actions,.downloads {display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem; font-size:.94rem;font-weight:650}
+  .actions{margin-top:2rem}
+  .actions .start {color:#172223;background:#ffcc85;border-radius:7px;padding:.83rem 1.1rem}
+  .downloads {margin:0 0 1.4rem;color:#89e4d3}
+  a:hover {text-decoration:underline;text-underline-offset:.25rem}
+  @media(max-width:850px){.lead {grid-template-columns:1fr;gap:2.2rem}.pitch {max-width:60ch}.spec {font-size:.74rem}}
+  @media(max-width:420px){h1{font-size:clamp(2rem,10vw,2.55rem)}.actions{gap:.85rem}.actions a{font-size:.86rem}}
+</style>

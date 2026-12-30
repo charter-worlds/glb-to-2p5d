@@ -2,28 +2,59 @@
   <a href="README.ja.md">日本語</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.md">English</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
 </p>
 
+<p align="center">
+  <img src="docs/mark.svg" width="120" alt="">
+</p>
+
 # glb-to-2p5d
 
-Créez une animation GLB et transformez-la en huit sprites orthographiques avec une échelle fixe et un point de pivot commun. Fonctionne hors ligne sur Windows, macOS et Linux avec Node.js 22.12 ou une version ultérieure et npm.
+<p align="center">
+  <a href="https://github.com/charter-worlds/glb-to-2p5d/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/charter-worlds/glb-to-2p5d/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://charter-worlds.github.io/glb-to-2p5d/coverage/"><img alt="Line coverage" src="https://charter-worlds.github.io/glb-to-2p5d/coverage.svg"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-2e766d"></a>
+  <a href="https://charter-worlds.github.io/glb-to-2p5d/"><img alt="Website" src="https://img.shields.io/badge/website-Charter_Worlds-234756"></a>
+</p>
 
-## Démarrage rapide
+Créez une animation GLB et décomposez-la en huit directions de sprites orthographiques. Chaque image conserve la même échelle et le même point de pivot, de sorte que les pieds d’un personnage restent fixes lorsque la caméra tourne.
 
-À partir d’une copie du code source, exécutez la démo pour créer un conteneur mobile et ses feuilles de sprites.
+![Huit vues de l’exemple de caisse](docs/turnaround.png)
+
+## Installation
+
+Utilisez Node.js 22.12 ou une version ultérieure et npm sur Windows, macOS ou Linux. Installez directement la [version GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1).
+
+```sh
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+glb-to-2p5d --version
+```
+
+## Créez votre première feuille
+
+Choisissez un fichier GLB autonome avec des textures PNG ou JPEG intégrées. Inspectez d’abord le modèle, puis créez un nouveau paquet.
+
+```sh
+glb-to-2p5d inspect model.glb
+glb-to-2p5d bake model.glb --out sprites
+```
+
+Ouvrez `sprites/review.png` pour vérifier la silhouette. Utilisez `sprites/lit.png` dans votre jeu. Le manifeste enregistre les temps, les points d’attache projetés et les hachages. Les feuilles d’albédo, de normales, de masque et de profondeur partagent la même grille.
+
+Pour un exemple complet, exécutez les commandes suivantes à partir d’un dépôt source. La démonstration affiche le chemin d’accès à son aperçu.
 
 ```sh
 npm ci
 npm run demo
-node src/cli.js inspect model.glb
-node src/cli.js bake model.glb --out sprites --plan examples/actor.json
 npm run verify
 ```
 
-Utilisez un fichier GLB autonome avec des textures PNG ou JPEG intégrées. Omettez le plan pour la pose par défaut. Le [guide](docs/guide.md) couvre l’animation, les sockets, les limites des matériaux, Godot et Charter Worlds. Consultez les [versions](https://github.com/charter-worlds/glb-to-2p5d/releases) pour les paquets installables.
+Le [manuel](https://charter-worlds.github.io/glb-to-2p5d/handbook/) explique l’animation, le cadrage et Godot. Le [guide hors ligne](docs/guide.md) comprend le format du plan et les limites des matériaux.
 
 ## Modèle de menace
 
-Utilisez des ressources locales fiables. L’interface en ligne de commande lit votre modèle et le plan facultatif, et écrit uniquement un nouveau répertoire de sortie et des fichiers de préparation temporaires à côté. Elle n’écrase jamais un paquet existant. Aucun réseau, compte, télémétrie, identifiant ou autorisation spéciale n’est requis pour la conversion. Les scènes volumineuses peuvent épuiser la mémoire. Les vérifications de fichiers ne fournissent pas de bac à sable.
+Utilisez des ressources locales fiables. Le convertisseur lit le modèle et le plan facultatif, puis crée un nouveau répertoire et des fichiers temporaires à côté. Il refuse une destination existante. La conversion s’effectue hors ligne, sans télémétrie, informations d’identification ou autorisations élevées. Les scènes volumineuses peuvent épuiser la mémoire. Les vérifications de fichiers ne fournissent pas de bac à sable.
 
 ## Assistance
 
-La série actuelle 1.x est maintenue sous licence MIT. Consultez la section [sécurité](SECURITY.md) et le [journal des modifications](CHANGELOG.md). Les droits d’auteur des ressources restent la propriété de leurs détenteurs.
+La série 1.x actuelle est maintenue sous la [licence MIT](LICENSE). Les droits d’auteur des ressources restent la propriété de leurs détenteurs. Consultez la [politique de sécurité](SECURITY.md) et le [journal des modifications](CHANGELOG.md).
+
+Créé par <a href="https://mcp-tool-shop.github.io/">MCP Tool Shop</a>

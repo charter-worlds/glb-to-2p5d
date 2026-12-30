@@ -1,0 +1,7 @@
+{
+  "pivot": [48, 71],
+  "clip": "Unlatch",
+  "frames": 8,
+  "loop": true,
+  "sockets": [{ "name": "handle", "node": "lid", "offset": [0, 0.21, 0.36] }]
+}

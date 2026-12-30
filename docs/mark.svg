@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="640" height="640" role="img" aria-label="A packed case turning into a row of pixels">
+  <rect x="2" y="2" width="156" height="156" rx="34" fill="#13262f"/>
+  <g fill="none" stroke="#59c9bc" stroke-width="4">
+    <path d="M20 49V30h19m82 0h19v19M20 111v19h19m82 0h19v-19"/>
+  </g>
+  <path d="m33 62 47-25 47 25-47 25z" fill="#ffdb92"/>
+  <path d="m33 67 45 24v37L33 104z" fill="#df884a"/>
+  <path d="m82 91 45-24v37l-45 24z" fill="#af513c"/>
+  <path d="M50 53 97 78l11-6-47-25zm50 33v17l10-6V81z" fill="#fff4cc"/>
+  <path d="m44 83 20 11v12L44 95z" fill="#13262f"/>
+  <path d="M109 101h25v20h-25zm10-18h15v19h-15z" fill="#13262f"/>
+  <path fill="#59c9bc" d="M114 105h8v8h-8zm10-16h10v10h-10zm10-13h6v6h-6z"/>
+</svg>

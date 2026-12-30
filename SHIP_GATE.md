@@ -44,7 +44,7 @@
 - [x] `[all]` Version in manifest matches git tag
 - [x] `[all]` Dependency scanning runs in CI (ecosystem-appropriate)
 - [x] `[all]` No known high/critical vulnerabilities in any dependency tree, and Dependabot alerts are enabled
-- [ ] `[all]` SKIP: Optional automated dependency PRs deferred. CI runs npm audit.
+- [x] `[all]` Dependabot covers both npm projects and GitHub Actions. CI runs npm audit.
 - [x] `[npm]` OIDC workflow and provenance flag checked. Registry enrolment is a separate operator action.
 - [x] `[npm]` **Every publishable package** passes `npx @mcptoolshop/shipcheck pack` — `npm pack --dry-run` on each workspace package includes README.md + LICENSE and all `files[]` entries resolve (executed check, not a manual attestation; in a monorepo it verifies all packages, not just the root)
 - [x] `[npm]` `engines.node` set · `[pypi]` `python_requires` set
@@ -54,9 +54,9 @@
 
 ## E. Identity (soft gate — does not block ship)
 
-- [ ] `[all]` SKIP: Brand art deferred
+- [x] `[all]` Repository logo in the README and handbook
 - [x] `[all]` Translations (polyglot-mcp, 8 languages)
-- [ ] `[org]` SKIP: Dedicated site deferred
+- [x] `[org]` Landing page, interactive example and searchable Starlight handbook
 - [x] `[all]` GitHub repo metadata: description, homepage, topics
 
 ---
