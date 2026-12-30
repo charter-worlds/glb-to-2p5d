@@ -324,6 +324,8 @@ test('saved V3 prop becomes a rotating pair of sockets with the right scale, dep
   const text = await readFile(f('review/index.html'), 'utf8');
   const cells = JSON.parse(text.match(/id="data">(.+)<\/script>/)[1]).cells;
   const project = place(cells[15].project);
+  assert.deepEqual(cells[15].bounds, (await json(f('raw/manifest.json'))).boundsXYXYExclusive[15]);
+  assert.equal(project.characters[0].skeleton.bones.length,4);
   await writeFile(f('placed.json'), JSON.stringify(project));
   const m = JSON.parse(
     cli(

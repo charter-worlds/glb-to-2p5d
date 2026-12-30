@@ -24,6 +24,8 @@ glb-to-2p5d pose editable --key 1 --view front_right --out open-lid
 
 In `preview/index.html`, step to row 4. Select **handle** and **2× around attachment**. Switch between front and side. The trace follows the attachment across all eight drawings in playback order. The depth readout increases toward the camera. **Save Sprite Motion pose** downloads the current drawing with its projected skeleton. The review file contains the drawings and joint data. Keep it with the working files.
 
+The default overlay omits joints outside the drawing's bounding box. Select **All nodes** to inspect control roots. Saving a pose always includes every node.
+
 ### Choose a time
 
 | Selector | Use it when | What it samples |

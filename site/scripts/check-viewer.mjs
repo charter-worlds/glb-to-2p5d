@@ -127,6 +127,12 @@ try {
   await field('zoom').selectOption('2');
   await field('next').click();
   await posePage.waitForFunction(() => document.getElementById('row').textContent === '1 / 7');
+  await field('all').check();
+  await posePage.waitForFunction(() => {
+    const [shown, total] = document.getElementById('count').textContent.split(' / ').map(Number);
+    return shown > 0 && shown === total;
+  });
+  await field('all').uncheck();
   assert.ok(await posePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const [saved] = await Promise.all([posePage.waitForEvent('download'), field('save').click()]);
   const character = JSON.parse(await readFile(await saved.path(), 'utf8')).characters[0];

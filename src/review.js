@@ -34,7 +34,8 @@ export async function review(dir, out) {
             .png()
             .toBuffer();
           const project = placementProject(p, editorSkeleton(pose, p), png);
-          const cell = JSON.stringify({ project, sockets: pose.sockets });
+          const bounds = m.boundsXYXYExclusive[cells.length];
+          const cell = JSON.stringify({ project, sockets: pose.sockets, bounds });
           length += cell.length;
           if (length > 128 * 1024 * 1024)
             throw Error('Review exceeds 128 MiB. Use fewer rows or export a single pose.');

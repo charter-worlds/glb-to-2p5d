@@ -34,10 +34,10 @@ a{color:#f8c784}
 <section>
 <canvas id="stage" width="1024" height="1024" aria-label="Current drawing and projected joints"></canvas>
 <aside>
-<div class="line"><label><input type="checkbox" id="bones" checked> Rig</label><label><input type="checkbox" id="trail" checked> Trace</label></div>
+<div class="line"><label><input type="checkbox" id="bones" checked> Rig</label><label><input type="checkbox" id="all"> All nodes</label><label><input type="checkbox" id="trail" checked> Trace</label></div>
 <select aria-label="Attachment" id="marker"></select>
 <select aria-label="Zoom" id="zoom"><option value="1">Full tile</option><option value="2">2× around attachment</option><option value="4">4× around attachment</option></select>
-<dl><dt>ROW</dt><dd id="row"></dd><dt>SOURCE</dt><dd id="time"></dd><dt>PIXELS</dt><dd id="xy"></dd><dt>DEPTH</dt><dd id="depth"></dd></dl>
+<dl><dt>ROW</dt><dd id="row"></dd><dt>SOURCE</dt><dd id="time"></dd><dt>PIXELS</dt><dd id="xy"></dd><dt>DEPTH</dt><dd id="depth"></dd><dt>NODES</dt><dd id="count"></dd></dl>
 <p>The amber trace follows the selected attachment in playback order. Positive depth points toward the camera.</p>
 <button id="save">Save Sprite Motion pose</button>
 <p>Open this pose in Sprite Motion v3. Place a prop and save the project, then use <code>attach</code> with the original pack.</p>
@@ -84,9 +84,16 @@ async function draw(){
    context.translate(-(xy?.[0]??size/2),-(xy?.[1]??size/2));
  }
  context.imageSmoothingEnabled=false;context.drawImage(image,0,0);
+ $('all').disabled=!$('bones').checked;
+ $('count').textContent='Hidden';
  if($('bones').checked){
-   const joints=new Map(skeleton.bones.map(b=>[b.name,point(b.head)]));
-   for(const bone of skeleton.bones) if(joints.has(bone.parent)) line([joints.get(bone.parent),joints.get(bone.name)],'#89dcd5ba',2.5);
+   // Control roots can be far outside the painted area. Keep their transforms
+   // and the entire hierarchy in the saved pose, even when hidden here.
+   const [x0,y0,x1,y1]=item.bounds??[0,0,size,size];
+   const joints=new Map(skeleton.bones.map(b=>[b.name,point(b.head)]).filter(([, [x,y]])=>
+     $('all').checked||(x>=x0&&x<x1&&y>=y0&&y<y1)));
+   $('count').textContent=joints.size+' / '+skeleton.bones.length;
+   for(const bone of skeleton.bones) if(joints.has(bone.name)&&joints.has(bone.parent)) line([joints.get(bone.parent),joints.get(bone.name)],'#89dcd5ba',2.5);
    for(const joint of joints.values())circle(joint,4,'#adf9f1')
  }
  if(xy){
@@ -125,7 +132,7 @@ $('next').onclick=()=>seek((row+1)%rows);
 $('prev').onclick=()=>seek((row+rows-1)%rows);
 $('scrub').oninput=e=>seek(Number(e.target.value));
 $('camera').onchange=e=>{column=Number(e.target.value);draw()};
-for(const id of ['bones','trail','marker','zoom'])$(id).onchange=draw;
+for(const id of ['bones','all','trail','marker','zoom'])$(id).onchange=draw;
 $('save').onclick=()=>{
  stop();const a=document.createElement('a');
  a.download=directions[column]+'-row-'+row+'.sprite-motion.project.json';
