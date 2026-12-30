@@ -1,0 +1,36 @@
+name: npm release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing verified public release tag
+        type: string
+        required: true
+permissions: {}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Validate tag
+        run: '[[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: test "$RELEASE_TAG" = "v$(node src/cli.js --version)"
+      - run: npm audit --audit-level=high
+      - run: npm run verify
+      - run: npm pack
+      - run: npm publish glb-to-2p5d-*.tgz --access public --provenance

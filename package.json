@@ -1,0 +1,56 @@
+{
+  "name": "glb-to-2p5d",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "mcp-tool-shop <64996768+mcp-tool-shop@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/charter-worlds/glb-to-2p5d.git"
+  },
+  "homepage": "https://github.com/charter-worlds/glb-to-2p5d#readme",
+  "bugs": "https://github.com/charter-worlds/glb-to-2p5d/issues",
+  "keywords": [
+    "glb",
+    "godot",
+    "sprite-sheet",
+    "glTF",
+    "pixel-art",
+    "2.5d"
+  ],
+  "files": [
+    "src",
+    "integrations",
+    "examples",
+    "docs",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "README.md",
+    "README.ja.md",
+    "README.zh.md",
+    "README.es.md",
+    "README.fr.md",
+    "README.hi.md",
+    "README.it.md",
+    "README.pt-BR.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "description": "Offline orthographic sprite sheets with aligned relighting layers from self-contained GLB scenes",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "glb-to-2p5d": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify": "node --check src/cli.js && node --test && node src/cli.js --help && npm pack --dry-run --json",
+    "demo": "node examples/demo.js"
+  },
+  "dependencies": {
+    "sharp": "0.35.6",
+    "three": "0.188.0"
+  }
+}

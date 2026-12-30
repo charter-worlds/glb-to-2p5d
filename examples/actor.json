@@ -1,0 +1,11 @@
+{
+  "size": 96,
+  "pivot": [48, 84],
+  "origin": [0, 0, 0],
+  "scale": 1,
+  "front": 0,
+  "cameraYaw": 45,
+  "elevation": 35,
+  "samples": 3,
+  "edge": "coverage"
+}

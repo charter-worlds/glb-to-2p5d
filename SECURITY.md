@@ -1,0 +1,7 @@
+# Security policy
+
+The latest 1.x release is supported. Use [private vulnerability reporting](https://github.com/charter-worlds/glb-to-2p5d/security/advisories/new) for a confidential report. Include the release, runtime, expected result and a minimal rights-cleared reproduction. We aim to acknowledge reports within seven days.
+
+This is an offline conversion utility for trusted models. No telemetry or network access is needed. Run as a regular user. Files are decoded in process with Three.js and Sharp. The limits on input length, texture dimensions and output size do not bound the cost of every possible scene. Review untrusted files separately. Avoid output directories that other users can change while a bake is in progress.
+
+The manifest records model metadata and hashes. Review it and your asset licenses before distribution.
