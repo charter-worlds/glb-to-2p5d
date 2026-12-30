@@ -51,6 +51,20 @@ The manifest records SHA-256 hashes, camera, sample times, warnings, projected m
 
 This is a CPU triangle renderer with supersampled nearest texture reads. It accepts opaque or masked geometry with embedded PNG or JPEG. Use the Facet PNG master, or a baked Armature GLB with its original clip names. External files, BLEND, Draco, meshopt, Basis and instancing are unsupported. Materials are reduced to core channels. The output omits tangent normal detail, metalness, colored emission and cast shadows. It does not simulate a full PBR renderer. Keep rights and license records with the source asset.
 
+## Sprite Motion v3
+
+For animated image references in [Sprite Motion](https://github.com/mcp-tool-shop-org/sprite-motion), add `--sprite-motion` when baking. Choose a clip by exact name or zero-based index and at least two frames. For the bundled case, run `npm run demo` and use the `case.glb` next to the generated `pack` directory.
+
+```sh
+node src/cli.js bake case.glb --plan examples/case-plan.json --out case-motion --sprite-motion
+```
+
+Save your current work first. In the v3 placement editor, choose **Load project** and open `case-motion/sprite-motion.project.json`. The eight character cards each embed one animated direction. To see one view in an existing project, use **Upload sprite** with a file such as `motion/front_left.png`. Uploading a single image uses the editor's current placement settings. The generated project also restores the projected pivot and scale.
+
+The transparent [animated PNGs](https://www.w3.org/TR/png-3/) use the lit layer. A loop repeats continuously. A one-shot reaches the last sample and holds. Browsers can impose minimum frame delays or restart a one-shot on reload. An image reader without animation support shows the first pose. Use `manifest.json` and the sheet for frame-accurate playback or attachment coordinates.
+
+The project is a visual reference. Its origin is the projected tile pivot, with X right and Z up, in projected metres. It carries no editable rig or weapon animation. Do not use a tilted image to recover 3D joint positions. Keep the original GLB and manifest. Save a copy of large projects to disk because browser autosave has a size limit.
+
 ## Godot 4
 
 Copy `integrations/godot/orthographic_pack.gd` into your project. Pass a real directory containing raw PNGs and the manifest. For an exported game stage the raw files as external data or in user storage. The loader expects trusted pack data. It draws the lit sheet unshaded on a camera-facing Sprite3D. Use an orthographic camera matching the plan.

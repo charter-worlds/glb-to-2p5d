@@ -4,6 +4,7 @@ import { REVISION, Vector3 } from 'three';
 import sharp from 'sharp';
 import { hash, loadModel, timeline, snapshot } from './model.js';
 import { plan, directions, basis } from './plan.js';
+import { motionFiles } from './sprite-motion.js';
 import { raster, layers, finishDepth } from './raster.js';
 
 async function requireFresh(path) {
@@ -83,21 +84,29 @@ function sheet(tiles, size, layer, cols) {
   return sharp(raw, { raw: { width, height, channels: 4 } });
 }
 
-export async function bake(source, destination, input = {}) {
+export async function bake(source, destination, input = {}, { spriteMotion = false } = {}) {
   const p = plan(input),
     dir = resolve(destination);
+  if (spriteMotion && (p.clip === undefined || p.frames < 2))
+    throw Error('Sprite Motion needs a clip and at least two frames in the plan.');
   await requireFresh(dir);
   const model = await loadModel(source);
   const { tiles, range, sockets, animation } = render(model, p);
   await mkdir(dirname(dir), { recursive: true });
   const tmp = await mkdtemp(join(dirname(dir), '.sprite-'));
   const files = {};
-  async function png(name, img) {
-    const bytes = await img.png({ compressionLevel: 9 }).toBuffer();
+  async function save(name, bytes) {
     await writeFile(join(tmp, name), bytes);
     files[name] = hash(bytes);
   }
+  async function png(name, img) {
+    await save(name, await img.png({ compressionLevel: 9 }).toBuffer());
+  }
   try {
+    if (spriteMotion) {
+      await mkdir(join(tmp, 'motion'));
+      for (const [name, bytes] of motionFiles(tiles, p, animation)) await save(name, bytes);
+    }
     for (const layer of layers) await png(layer + '.png', sheet(tiles, p.size, layer, 8));
     const first = tiles.slice(0, 8);
     if (p.frames > 1) await png('turnaround.png', sheet(first, p.size, 'lit', 8));
