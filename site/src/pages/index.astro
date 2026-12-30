@@ -10,7 +10,7 @@ const { hero } = config;
 <BaseLayout {...config} nav={[{href:'#workflow',label:'Quick start'}]}>
   <div class="lead">
     <div class="intro">
-      <p class="eyebrow">{hero.badge} &nbsp; / &nbsp; v1.0.1</p>
+      <p class="eyebrow">{hero.badge} &nbsp; / &nbsp; v1.0.2</p>
       <h1>{hero.headline}<br/><span>{hero.headlineAccent}</span></h1>
       <p class="pitch">{hero.description}</p>
       <div class="actions">
@@ -25,6 +25,7 @@ const { hero } = config;
     <Section id={s.id} title={s.title} subtitle={s.subtitle}>
       <div class="downloads">
         <a href={config.packageUrl}>GitHub release →</a>
+        <a href="library/">Try the motion library →</a>
         <a href="case.tar.gz" download>Download example ↓</a>
         <a href="handbook/godot/">Use in Godot →</a>
       </div>

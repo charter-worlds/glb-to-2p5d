@@ -12,9 +12,16 @@ glb-to-2p5d --help
 glb-to-2p5d --version
 glb-to-2p5d inspect model.glb
 glb-to-2p5d bake model.glb --out sprites --plan plan.json
+glb-to-2p5d bake model.glb --out animated --plan clip.json --sprite-motion
+glb-to-2p5d recipe model.glb > motions.json
+glb-to-2p5d library motions.json --out first
+glb-to-2p5d library motions.json --out second --reuse first
+glb-to-2p5d verify second
 ```
 
 `inspect` reads the default scene and prints metadata as JSON. `bake` accepts `-o` for the required new directory and `-p` for an optional JSON plan. Omitting the plan selects a single rest pose. Use a different output directory for each attempt.
+
+Use [Motion libraries](../library/) to build several packs in one operation, check an existing collection or compare revisions. The Sprite Motion option requires at least two frames from a named or indexed clip. The exported project contains eight animated image references with the original scale and pivot.
 
 ## Plan limits
 

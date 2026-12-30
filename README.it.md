@@ -21,10 +21,10 @@ Crea un modello GLB animato e trasformalo in otto sprite con orientamenti ortogr
 
 ## Installazione
 
-Utilizza Node.js 22.12 o versioni successive e npm su Windows, macOS o Linux. Installa direttamente la [versione GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1).
+Utilizza Node.js 22.12 o versioni successive e npm su Windows, macOS o Linux. Installa direttamente la [versione GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2).
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 

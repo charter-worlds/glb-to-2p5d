@@ -21,10 +21,10 @@
 
 ## インストール
 
-Windows、macOS、またはLinuxで、Node.js 22.12以降とnpmを使用します。直接、[GitHubリリース](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1)をインストールします。
+Windows、macOS、またはLinuxで、Node.js 22.12以降とnpmを使用します。直接、[GitHubリリース](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2)をインストールします。
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 

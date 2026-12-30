@@ -21,10 +21,10 @@ Créez une animation GLB et décomposez-la en huit directions de sprites orthogr
 
 ## Installation
 
-Utilisez Node.js 22.12 ou une version ultérieure et npm sur Windows, macOS ou Linux. Installez directement la [version GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1).
+Utilisez Node.js 22.12 ou une version ultérieure et npm sur Windows, macOS ou Linux. Installez directement la [version GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2).
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 

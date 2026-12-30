@@ -21,10 +21,10 @@
 
 ## इंस्टॉल करें
 
-विंडोज, macOS या लिनक्स पर Node.js 22.12 या उसके बाद के संस्करण और npm का उपयोग करें। [GitHub रिलीज़](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1) को सीधे इंस्टॉल करें।
+विंडोज, macOS या लिनक्स पर Node.js 22.12 या उसके बाद के संस्करण और npm का उपयोग करें। [GitHub रिलीज़](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2) को सीधे इंस्टॉल करें।
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 

@@ -21,10 +21,10 @@ Bake an animated GLB into eight orthographic sprite directions. Each frame keeps
 
 ## Install
 
-Use Node.js 22.12 or newer and npm on Windows, macOS or Linux. Install the [GitHub release](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1) directly.
+Use Node.js 22.12 or newer and npm on Windows, macOS or Linux. Install the [GitHub release](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2) directly.
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 

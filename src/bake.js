@@ -1,5 +1,7 @@
-import { mkdir, mkdtemp, lstat, rename, rm, writeFile } from 'node:fs/promises';
-import { join, dirname, resolve } from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import pkg from '../package.json' with { type: 'json' };
+import { stage } from './storage.js';
 import { REVISION, Vector3 } from 'three';
 import sharp from 'sharp';
 import { hash, loadModel, timeline, snapshot } from './model.js';
@@ -7,15 +9,7 @@ import { plan, directions, basis } from './plan.js';
 import { motionFiles } from './sprite-motion.js';
 import { raster, layers, finishDepth } from './raster.js';
 
-async function requireFresh(path) {
-  try {
-    await lstat(path);
-  } catch (e) {
-    if (e.code === 'ENOENT') return;
-    throw e;
-  }
-  throw Error('Output already exists. Choose a new directory.');
-}
+export const tool = { version: pkg.version, three: REVISION, sharp: sharp.versions.sharp };
 
 function resolveSockets(model, p) {
   return p.sockets.map((s) => {
@@ -85,24 +79,20 @@ function sheet(tiles, size, layer, cols) {
 }
 
 export async function bake(source, destination, input = {}, { spriteMotion = false } = {}) {
-  const p = plan(input),
-    dir = resolve(destination);
+  const p = plan(input);
   if (spriteMotion && (p.clip === undefined || p.frames < 2))
     throw Error('Sprite Motion needs a clip and at least two frames in the plan.');
-  await requireFresh(dir);
-  const model = await loadModel(source);
-  const { tiles, range, sockets, animation } = render(model, p);
-  await mkdir(dirname(dir), { recursive: true });
-  const tmp = await mkdtemp(join(dirname(dir), '.sprite-'));
-  const files = {};
-  async function save(name, bytes) {
-    await writeFile(join(tmp, name), bytes);
-    files[name] = hash(bytes);
-  }
-  async function png(name, img) {
-    await save(name, await img.png({ compressionLevel: 9 }).toBuffer());
-  }
-  try {
+  return stage(destination, async (tmp) => {
+    const model = await loadModel(source);
+    const { tiles, range, sockets, animation } = render(model, p);
+    const files = {};
+    async function save(name, bytes) {
+      await writeFile(join(tmp, name), bytes);
+      files[name] = hash(bytes);
+    }
+    async function png(name, img) {
+      await save(name, await img.png({ compressionLevel: 9 }).toBuffer());
+    }
     if (spriteMotion) {
       await mkdir(join(tmp, 'motion'));
       for (const [name, bytes] of motionFiles(tiles, p, animation)) await save(name, bytes);
@@ -120,7 +110,7 @@ export async function bake(source, destination, input = {}, { spriteMotion = fal
     const manifest = {
       format: 'glb-to-2p5d/1',
       source: model.info,
-      tool: { three: REVISION, sharp: sharp.versions.sharp },
+      tool,
       projection: 'orthographic',
       plan: p,
       animation,
@@ -139,7 +129,11 @@ export async function bake(source, destination, input = {}, { spriteMotion = fal
       alpha: 'straight',
       layers,
       depth: { ...range, units: 'metres from origin toward camera', white: 'near' },
-      maskChannels: { r: 'ambient occlusion (default 1)', g: 'roughness', b: 'emissive peak, clamped' },
+      maskChannels: {
+        r: 'ambient occlusion (default 1)',
+        g: 'roughness',
+        b: 'emissive peak, clamped',
+      },
       normals: 'linear RGB, 2*rgb-1, right/up/toward camera',
       color: 'sRGB albedo and lit, linear data elsewhere',
       charter: {
@@ -152,11 +146,6 @@ export async function bake(source, destination, input = {}, { spriteMotion = fal
       files,
     };
     await writeFile(join(tmp, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-    await requireFresh(dir);
-    await rename(tmp, dir);
     return manifest;
-  } catch (e) {
-    await rm(tmp, { force: true, recursive: true });
-    throw e;
-  }
+  });
 }

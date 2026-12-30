@@ -21,10 +21,10 @@ Asse um modelo GLB animado em oito direções ortográficas de sprite. Cada quad
 
 ## Instalação
 
-Use o Node.js 22.12 ou versão mais recente e o npm no Windows, macOS ou Linux. Instale a [versão GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1) diretamente.
+Use o Node.js 22.12 ou versão mais recente e o npm no Windows, macOS ou Linux. Instale a [versão GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2) diretamente.
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 
