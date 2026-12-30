@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.2] - 2026-12-30
+
+### Added
+
+- Organize GLB clips and existing packs by asset, motion and take. Generate a recipe, build a portable library, reuse unchanged bakes and verify the result.
+- Search tags and review states offline. Pin two takes, compare their timing and step through all eight directions. Tie each approval or rejection to the exact pack revision.
+- Export animated PNG references and a Sprite Motion v3 project from a clip with `bake --sprite-motion`.
+- Try the library on the handbook site or with the bundled cargo case. Chrome tests cover file access, downloads, timing and mobile layout.
+
+### Compatibility
+
+- Existing one-pack commands and the Godot reader remain supported. New manifests include the converter version in the tool metadata. Older version 1 packs can be imported directly.
+
 ## [1.0.1] - 2026-12-30
 
 ### Fixed

@@ -1,7 +1,7 @@
 import type { SiteConfig } from '@mcptoolshop/site-theme';
 
 const repoUrl = 'https://github.com/charter-worlds/glb-to-2p5d';
-const release = repoUrl + '/releases/tag/v1.0.1';
+const release = repoUrl + '/releases/tag/v1.0.2';
 
 export const config = {
   title: 'glb-to-2p5d · Orthographic sprites from GLB',
@@ -11,7 +11,7 @@ export const config = {
   repoUrl,
   handbookUrl: 'handbook/',
   packageUrl: release,
-  packageLabel: 'v1.0.1',
+  packageLabel: 'v1.0.2',
   footerText: 'MIT · Built by <a href="https://mcp-tool-shop.github.io/">MCP Tool Shop</a>',
   hero: {
     badge: 'Offline sprite baker',
@@ -26,7 +26,7 @@ export const config = {
       kind: 'code-cards',
       id: 'workflow',
       title: 'Try the case',
-      subtitle: 'Install v1.0.1 from GitHub, then unpack the example and run these commands inside its example directory.',
+      subtitle: 'Install v1.0.2 from GitHub, then unpack the example and run these commands inside its example directory.',
       cards: [
         { title: 'Check the clip', code: 'glb-to-2p5d inspect case.glb' },
         { title: 'Render the eight poses', code: 'glb-to-2p5d bake case.glb --plan case-plan.json --out my-pack' },

@@ -21,10 +21,10 @@
 
 ## 安装
 
-在 Windows、macOS 或 Linux 上使用 Node.js 22.12 或更高版本和 npm。直接安装 [GitHub 发布版](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1)。
+在 Windows、macOS 或 Linux 上使用 Node.js 22.12 或更高版本和 npm。直接安装 [GitHub 发布版](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2)。
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 

@@ -21,10 +21,10 @@ Hornea un GLB animado en ocho direcciones de sprites ortográficas. Cada fotogra
 
 ## Instalación
 
-Utilice Node.js 22.12 o una versión más reciente y npm en Windows, macOS o Linux. Instale la [versión GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1) directamente.
+Utilice Node.js 22.12 o una versión más reciente y npm en Windows, macOS o Linux. Instale la [versión GitHub](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2) directamente.
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 

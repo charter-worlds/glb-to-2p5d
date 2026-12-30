@@ -7,14 +7,14 @@ sidebar:
 
 ## Install the GitHub package
 
-Use Node.js 22.12 or newer with npm on Windows, macOS or Linux. The command downloads a versioned archive from [GitHub Releases](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.1). You need a connection to install dependencies. Conversion itself runs locally.
+Use Node.js 22.12 or newer with npm on Windows, macOS or Linux. The command downloads a versioned archive from [GitHub Releases](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2). You need a connection to install dependencies. Conversion itself runs locally.
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.1/glb-to-2p5d-1.0.1.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
 glb-to-2p5d --version
 ```
 
-Expect `1.0.1`. To verify the download first, save the tarball and `SHA256SUMS.txt` from the same release. Compare the tarball's SHA-256 with its entry. Use `Get-FileHash` on Windows or `shasum -a 256` on macOS. You can install the verified local file with `npm install --global ./glb-to-2p5d-1.0.1.tgz`.
+Expect `1.0.2`. To verify the download first, save the tarball and `SHA256SUMS.txt` from the same release. Compare the tarball's SHA-256 with its entry. Use `Get-FileHash` on Windows or `shasum -a 256` on macOS. You can install the verified local file with `npm install --global ./glb-to-2p5d-1.0.2.tgz`.
 
 ## Run the case
 
@@ -33,7 +33,7 @@ The full sheet is 768 × 768 pixels. The review shows only the first pose. Open 
 
 ## Work from source
 
-From a checkout of the [v1.0.1 source](https://github.com/charter-worlds/glb-to-2p5d/tree/v1.0.1), run the following commands.
+From a checkout of the [v1.0.2 source](https://github.com/charter-worlds/glb-to-2p5d/tree/v1.0.2), run the following commands.
 
 ```sh
 npm ci

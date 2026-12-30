@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>Motion library</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --base: #11191d;
+      --panel: #182226;
+      --key: #a8eace;
+      --muted: #a4b5bb;
+      --line: #344348;
+      --ink: #f2f4ee;
+      --warm: #f5c27c;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--base);
+      color: var(--ink);
+      font:
+        15px/1.45 system-ui,
+        sans-serif;
+    }
+    button,
+    input,
+    select,
+    a {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    a,
+    select {
+      cursor: pointer;
+    }
+    input,
+    button,
+    select,
+    .link {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 6px;
+      padding: 7px 11px;
+      min-height: 36px;
+      font-size: 14px;
+    }
+    button:hover,
+    a:hover,
+    select:hover {
+      border-color: var(--key);
+      color: var(--key);
+    }
+    :focus-visible {
+      outline: 2px solid var(--warm);
+      outline-offset: 2px;
+    }
+    button[aria-pressed='true'],
+    .primary,
+    .primary:hover {
+      background: var(--key);
+      color: var(--base);
+      font-weight: 650;
+    }
+    button:disabled,
+    input:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    header,
+    .row,
+    .actions,
+    nav,
+    .transport {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 15px 24px;
+      border-bottom: 1px solid var(--line);
+      justify-content: space-between;
+    }
+    header svg {
+      color: var(--key);
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+    }
+    header a,
+    small,
+    .quiet,
+    dt,
+    output {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    h1 {
+      font-size: clamp(19px, 2vw, 27px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 550;
+    }
+    h3,
+    .eyebrow {
+      font:
+        600 11px/1.6 ui-monospace,
+        monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    main {
+      display: grid;
+      grid-template-columns: clamp(275px, 25vw, 365px) minmax(0, 1fr);
+      height: calc(100dvh - 60px);
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-right: 1px solid var(--line);
+      padding: 22px 15px 0;
+      background: #141e22;
+      min-height: 0;
+    }
+    #search {
+      width: 100%;
+      background: #0e171b;
+    }
+    .filters {
+      display: grid;
+      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .filters select {
+      width: 100%;
+      min-width: 0;
+      padding-inline: 6px;
+    }
+    #items {
+      overflow: auto;
+      scrollbar-width: thin;
+      padding: 0 4px 12px;
+      flex: 1;
+    }
+    #items h3 {
+      margin: 15px 0 6px;
+    }
+    #items h3:first-child {
+      margin-top: 0;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      padding: 8px;
+      width: 100%;
+      background: transparent;
+      border-color: transparent;
+      margin-bottom: 4px;
+    }
+    .item:hover {
+      background: #1e2c30;
+    }
+    .item[aria-current='true'] {
+      background: #223d38;
+      border-color: #578a78;
+    }
+    .thumb {
+      width: 52px;
+      height: 52px;
+      overflow: hidden;
+      border-radius: 4px;
+      flex: none;
+      background: #26343c;
+    }
+    .thumb img {
+      width: 400%;
+      image-rendering: pixelated;
+    }
+    .item b,
+    .item small {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    .item i {
+      margin-left: auto;
+      font-style: normal;
+      color: var(--muted);
+    }
+    i.approved,
+    .approved {
+      color: var(--key);
+    }
+    i.rejected,
+    .rejected {
+      color: #ffac99;
+    }
+    i.changed,
+    .changed,
+    .cue {
+      color: var(--warm);
+    }
+    article {
+      min-width: 0;
+      overflow: auto;
+      padding: 24px clamp(16px, 3vw, 44px) 44px;
+    }
+    .between {
+      justify-content: space-between;
+    }
+    .top {
+      margin: 0 0 19px;
+    }
+    .top .eyebrow {
+      color: var(--key);
+      margin-bottom: 3px;
+    }
+    #panes {
+      display: grid;
+      gap: 13px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    }
+    .pane {
+      min-width: 0;
+    }
+    .plate {
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #3d5055;
+      border-radius: 10px;
+      background-color: #202e34;
+      background-image:
+        linear-gradient(#ffffff06 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+      background-size: 24px 24px;
+      height: clamp(275px, 41vh, 550px);
+    }
+    .plate.light {
+      background-color: #d8d7c8;
+    }
+    .plate.light .flag {
+      background: #1c282b;
+    }
+    canvas {
+      image-rendering: pixelated;
+      max-height: 100%;
+      max-width: 100%;
+      position: absolute;
+      object-fit: contain;
+    }
+    .flag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      color: var(--key);
+      background: #101a1ecc;
+      border-radius: 4px;
+      font:
+        12px/1.4 ui-monospace,
+        monospace;
+      padding: 4px 8px;
+    }
+    .legend {
+      margin: 9px 0;
+      justify-content: space-between;
+    }
+    .legend small,
+    output {
+      font-variant-numeric: tabular-nums;
+    }
+    nav {
+      justify-content: space-between;
+      margin: 6px 0 12px;
+    }
+    .transport {
+      border-block: 1px solid var(--line);
+      padding: 13px 0;
+      margin: 11px 0 0;
+      gap: 7px;
+    }
+    .transport button {
+      min-width: 38px;
+    }
+    #play {
+      min-width: 78px;
+    }
+    #time {
+      min-width: 100px;
+      flex: 1;
+      accent-color: var(--key);
+      padding: 0;
+    }
+    #readout {
+      font:
+        13px ui-monospace,
+        monospace;
+      margin-inline: 5px;
+    }
+    #details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 16px;
+      padding-top: 19px;
+    }
+    .meta {
+      min-width: 0;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 5px 18px;
+      margin: 10px 0;
+    }
+    dd {
+      margin: 0;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 9px 0;
+    }
+    code {
+      display: block;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      color: var(--key);
+      user-select: all;
+    }
+    button {
+      overflow-wrap: anywhere;
+    }
+    #notice {
+      padding: 7px 0;
+      color: var(--warm);
+      font-size: 13px;
+    }
+    #notice:empty {
+      display: none;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 760px) {
+      header {
+        padding: 12px 14px;
+      }
+      .brand {
+        font-size: 16px;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+      aside {
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        gap: 8px;
+      }
+      #items {
+        flex: auto;
+        max-height: 155px;
+      }
+      .item {
+        padding: 4px;
+      }
+      .thumb {
+        width: 40px;
+        height: 40px;
+      }
+      article {
+        padding: 16px 12px;
+        overflow: visible;
+      }
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .plate {
+        height: 260px;
+      }
+      #panes.pair {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .pair .plate {
+        height: 185px;
+      }
+      .flag {
+        left: 5px;
+        top: 5px;
+        font-size: 10px;
+      }
+      .pair h2 {
+        font-size: 15px;
+      }
+      .transport {
+        flex-wrap: wrap;
+      }
+      #time {
+        width: 100%;
+        flex-basis: 100%;
+        order: -1;
+      }
+      .transport select {
+        padding-inline: 3px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+  <header>
+    <div class="row brand">
+      <svg
+        viewBox="0 0 34 34"
+        width="30"
+        height="30"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.1"
+        aria-hidden="true"
+      >
+        <path d="m2 10 15-7 15 7-15 7zM2 17l15 7 15-7M2 24l15 7 15-7" /></svg
+      >Motion library
+    </div>
+    <div class="row"><small id="total"></small><a href="library.json">Library JSON</a></div>
+  </header>
+  <main>
+    <aside aria-label="Browse takes">
+      <h1 id="title"></h1>
+      <input
+        type="search"
+        id="search"
+        aria-label="Search takes"
+        placeholder="Find an asset, clip or tag…"
+      />
+      <div class="filters">
+        <select id="kind" aria-label="Asset kind"></select
+        ><select id="asset" aria-label="Asset"></select>
+        <select id="tag" aria-label="Tag"></select
+        ><select id="status" aria-label="Approval"></select>
+      </div>
+      <div class="row between">
+        <output id="results"></output><button id="clear">Clear filters</button>
+      </div>
+      <div id="items"></div>
+    </aside>
+    <article>
+      <div class="row between top">
+        <div>
+          <p class="eyebrow" id="context"></p>
+          <h1 id="heading"></h1>
+        </div>
+        <button id="pin" aria-pressed="false">Pin for comparison</button>
+      </div>
+      <nav aria-label="View settings">
+        <div class="row">
+          <select id="direction" aria-label="Direction"></select>
+          <select id="layer" aria-label="Sheet layer">
+            <option value="lit">Lit</option>
+            <option value="albedo">Albedo</option>
+            <option value="normal">Normals</option>
+            <option value="mask">Mask</option>
+            <option value="depth">Depth</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="pivot" aria-pressed="false">Pivot</button>
+          <button id="light" aria-pressed="false">Light ground</button>
+          <select id="zoom" aria-label="Zoom">
+            <option value="0">Fit</option>
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+      </nav>
+      <div id="panes"></div>
+      <div id="notice" role="status"></div>
+      <div class="transport">
+        <button id="play" class="primary">Pause</button
+        ><button id="prev" aria-label="Previous frame">‹</button>
+        <button id="next" aria-label="Next frame">›</button>
+        <input id="time" type="range" min="0" max="1000" value="0" step="1" aria-label="Timeline" />
+        <output id="readout"></output>
+        <select id="speed" aria-label="Speed">
+          <option value=".25">¼×</option>
+          <option value=".5">½×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+        <select id="sync" aria-label="Comparison timing">
+          <option value="seconds">Real time</option>
+          <option value="phase">Match phase</option>
+        </select>
+      </div>
+      <div id="details"></div>
+    </article>
+  </main>
+  <script type="application/json" id="data">
+    <!--LIBRARY-->
+  </script>
+  <script>
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    const { title, entries, directions } = JSON.parse($('data').textContent);
+    const node = (tag, text, name) => {
+      const el = document.createElement(tag);
+      if (text !== undefined) el.textContent = text;
+      if (name) el.className = name;
+      return el;
+    };
+    const parts = (item) => item.id.split('/');
+    const length = (item) => (item.frames > 1 ? item.duration : 0);
+    const showTime = (n) => n.toFixed(2) + ' s';
+    const display = (item) => parts(item).slice(1).join(' / ');
+    const autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = entries.find((x) => x.id === location.hash.slice(1)) || entries[0];
+    let pinned,
+      panes = [],
+      playing = autoplay,
+      elapsed = 0,
+      previous = 0;
+    let period = 0,
+      repeating = false,
+      raf;
+    function notices(pair) {
+      if (!pair) return '';
+      const text = [];
+      if (parts(pinned)[0] !== parts(current)[0])
+        text.push('Different assets. Check scale and pivot.');
+      if (pinned.frames !== current.frames || pinned.duration !== current.duration)
+        text.push('Different timing. Compare the sample times on each plate.');
+      if (pinned.sockets.join() !== current.sockets.join()) text.push('Socket lists differ.');
+      if ($('sync').value === 'phase') text.push('Phase matched. Playback speeds may differ.');
+      return text.join(' ');
+    }
+    const filters = {
+      kind: (e) => e.kind,
+      asset: (e) => parts(e)[0],
+      tag: (e) => e.tags,
+      status: (e) => e.status,
+    };
+    document.title = title + ' · Motion library';
+    $('title').textContent = title;
+    $('total').textContent =
+      new Set(entries.map(filters.asset)).size + ' assets  /  ' + entries.length + ' takes';
+    for (const [field, get] of Object.entries(filters)) {
+      const select = $(field);
+      select.add(
+        new Option(
+          'All ' + { kind: 'kinds', asset: 'assets', tag: 'tags', status: 'states' }[field],
+          '',
+        ),
+      );
+      for (const value of [...new Set(entries.flatMap(get))].sort())
+        select.add(new Option(value, value));
+      select.onchange = browse;
+    }
+    directions.forEach((d, i) => $('direction').add(new Option(d.replaceAll('_', ' '), i)));
+    $('search').oninput = browse;
+    $('clear').onclick = () => {
+      for (const key of [...Object.keys(filters), 'search']) $(key).value = '';
+      browse();
+    };
+    function browse() {
+      const words = $('search').value.toLowerCase().trim().split(/\s+/);
+      const matches = entries.filter((e) => {
+        const text = [
+          e.id,
+          e.name,
+          e.kind,
+          e.clip,
+          e.note,
+          e.status,
+          ...e.tags,
+          ...e.markers.map((marker) => marker.name),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return (
+          words.every((w) => text.includes(w)) &&
+          Object.entries(filters).every(
+            ([k, get]) => !$(k).value || [get(e)].flat().includes($(k).value),
+          )
+        );
+      });
+      const list = $('items');
+      list.replaceChildren();
+      $('results').textContent = matches.length + ' of ' + entries.length + ' takes';
+      if (!matches.length)
+        list.append(node('p', 'No matches. Try a shorter search or clear filters.', 'quiet'));
+      if (matches.length && !matches.includes(current)) select(matches[0]);
+      let last;
+      for (const item of matches) {
+        const asset = parts(item)[0];
+        if (last !== asset) list.append(node('h3', item.name + '  /  ' + item.kind));
+        last = asset;
+        const b = node('button', undefined, 'item');
+        const box = node('span', undefined, 'thumb'),
+          img = node('img');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.src = item.path + '/review.png';
+        box.append(img);
+        const text = node('span');
+        text.append(
+          node('b', display(item)),
+          node(
+            'small',
+            item.frames > 1 ? item.frames + ' frames · ' + (item.loop ? 'loop' : 'once') : 'Still',
+          ),
+        );
+        const mark = node(
+          'i',
+          item.status === 'approved'
+            ? '✓'
+            : item.status === 'changed'
+              ? '◆'
+              : item.status === 'rejected'
+                ? '×'
+                : '·',
+          item.status,
+        );
+        mark.title = item.status;
+        b.append(box, text, mark);
+        b.dataset.id = item.id;
+        b.setAttribute('aria-current', item === current);
+        b.onclick = () => select(item);
+        list.append(b);
+      }
+    }
+    function select(item) {
+      current = item;
+      location.hash = item.id;
+      for (const btn of $('items').children)
+        if (btn.dataset.id) btn.setAttribute('aria-current', btn.dataset.id === item.id);
+      elapsed = 0;
+      playing = autoplay;
+      layout();
+    }
+    window.onhashchange = () => {
+      const item = entries.find((e) => e.id === location.hash.slice(1));
+      if (item && item !== current) select(item);
+    };
+    function details(item) {
+      const block = node('section', undefined, 'meta');
+      const list = node('dl');
+      for (const [key, value] of [
+        ['Clip', item.clipIndex === null ? 'Bind pose' : '#' + item.clipIndex + '  ' + item.clip],
+        [
+          'Framing',
+          item.size +
+            ' px · pivot ' +
+            item.pivot.join(', ') +
+            ' · ' +
+            item.pixelsPerMeter.toFixed(2) +
+            ' px/m',
+        ],
+        ['Sockets', item.sockets.join(', ')],
+        ['Tags', item.tags.join('   ·   ')],
+        ['Notes', item.note],
+      ])
+        if (value) list.append(node('dt', key), node('dd', value));
+      const links = node('div', undefined, 'actions');
+      const link = (caption, path, download = false) => {
+        const a = node('a', caption, 'link');
+        a.href = item.path + '/' + path;
+        if (download && location.protocol !== 'file:')
+          a.download = parts(item).join('-') + '.' + path;
+        else {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+        links.append(a);
+      };
+      link('Manifest', 'manifest.json');
+      link('Sheet', $('layer').value + '.png');
+      if (item.spriteMotion) {
+        link('Sprite Motion', 'sprite-motion.project.json', true);
+        link('Animated PNG', 'motion/' + directions[+$('direction').value] + '.png');
+        if (location.protocol === 'file:') {
+          const copy = node('button', 'Copy project path');
+          copy.onclick = async () => {
+            const url = new URL(item.path + '/sprite-motion.project.json', location.href);
+            const path = decodeURIComponent(url.pathname).replace(/^\/(?=[A-Za-z]:\/)/, '');
+            try {
+              await navigator.clipboard.writeText(url.host ? '//' + url.host + path : path);
+              copy.textContent = 'Path copied';
+            } catch {
+              copy.replaceWith(node('code', item.path + '/sprite-motion.project.json'));
+            }
+          };
+          links.append(copy);
+        }
+      }
+      if (item.markers.length) {
+        list.append(node('dt', 'Markers'));
+        const marks = node('dd', undefined, 'actions');
+        for (const { name, frame } of item.markers) {
+          const mark = node('button', name + ' · ' + frame);
+          mark.onclick = () => jump(item, frame - 1);
+          marks.append(mark);
+        }
+        list.append(marks);
+      }
+      const info = node('details');
+      info.append(
+        node('summary', 'Revision and source'),
+        node('small', 'Revision · copy to approved or rejected in your recipe'),
+        node('code', item.revision),
+        node('small', 'Source GLB'),
+        node('code', item.source),
+      );
+      if (item.status === 'changed')
+        info.append(
+          node('small', item.approved ? 'Approved revision' : 'Rejected revision'),
+          node('code', item.approved || item.rejected),
+        );
+      block.append(node('h3', item.id + '  ·  ' + item.status, item.status), list, links, info);
+      return block;
+    }
+    function makePane(item) {
+      const panel = node('section', undefined, 'pane');
+      const plate = node('div', undefined, 'plate');
+      const canvas = node('canvas'),
+        image = new Image();
+      canvas.width = canvas.height = item.size;
+      canvas.setAttribute('aria-label', item.id);
+      const label = node('span', 'Loading…', 'flag');
+      plate.append(canvas, label);
+      const legend = node('div', undefined, 'legend row between');
+      legend.append(
+        node('h2', item.name + ' / ' + display(item)),
+        node(
+          'small',
+          length(item) ? showTime(item.duration) + (item.loop ? ' · Loop' : ' · Once') : 'Still',
+        ),
+      );
+      panel.append(plate, legend);
+      $('panes').append(panel);
+      $('details').append(details(item));
+      const pane = { item, canvas, image, plate, label, ctx: canvas.getContext('2d'), frame: -1 };
+      image.onload = () => {
+        pane.ready = true;
+        render();
+      };
+      image.onerror = () => {
+        label.textContent = 'Sheet missing · run verify';
+      };
+      image.src = item.path + '/' + $('layer').value + '.png';
+      return pane;
+    }
+    function layout() {
+      const pair = pinned && pinned !== current;
+      $('heading').textContent = current.id;
+      $('context').textContent = pair
+        ? 'Comparing takes'
+        : pinned
+          ? 'Pinned · select another take'
+          : current.kind;
+      $('pin').textContent = pinned ? 'Unpin comparison' : 'Pin for comparison';
+      $('pin').setAttribute('aria-pressed', Boolean(pinned));
+      $('panes').classList.toggle('pair', Boolean(pair));
+      $('panes').replaceChildren();
+      $('details').replaceChildren();
+      panes = (pair ? [pinned, current] : [current]).map(makePane);
+      period = Math.max(...panes.map((p) => length(p.item)));
+      repeating = panes.every((p) => !length(p.item) || p.item.loop);
+      if (!period) playing = false;
+      if (!pair) $('sync').value = 'seconds';
+      $('sync').disabled = !pair;
+      $('notice').textContent = notices(pair);
+      for (const id of ['time', 'play', 'prev', 'next', 'speed']) $(id).disabled = !period;
+      refresh();
+      schedule();
+    }
+    function refresh() {
+      for (const p of panes) {
+        p.plate.classList.toggle('light', $('light').ariaPressed === 'true');
+        const zoom = +$('zoom').value;
+        const width = zoom ? p.item.size * zoom + 'px' : '100%';
+        p.canvas.style.width = p.canvas.style.height = width;
+        p.frame = -1;
+      }
+      render();
+    }
+    function sample(item) {
+      if (!length(item)) return 0;
+      let t = $('sync').value === 'phase' ? (elapsed / period) * item.duration : elapsed;
+      if (item.loop && (playing || t > item.duration || elapsed > period)) t %= item.duration;
+      return item.times.findLastIndex((time) => time <= t + 1e-8);
+    }
+    function render() {
+      for (const p of panes) {
+        const { item, ctx, image, label } = p,
+          n = item.size;
+        const frame = sample(item);
+        if (!p.ready || p.frame === frame) continue;
+        p.frame = frame;
+        ctx.clearRect(0, 0, n, n);
+        ctx.drawImage(image, +$('direction').value * n, frame * n, n, n, 0, 0, n, n);
+        if ($('pivot').ariaPressed === 'true') {
+          const [x, y] = item.pivot;
+          ctx.fillStyle = '#ffb240';
+          ctx.fillRect(x - 5, y, 11, 1);
+          ctx.fillRect(x, y - 5, 1, 11);
+        }
+        label.textContent =
+          frame + 1 + ' / ' + item.frames + '   ·   ' + showTime(item.times[frame]);
+      }
+      const t = repeating && period && (playing || elapsed > period) ? elapsed % period : elapsed;
+      $('time').value = period ? (t / period) * 1000 : 0;
+      $('readout').textContent = showTime(t);
+      $('play').textContent = !period
+        ? 'Still'
+        : playing
+          ? 'Pause'
+          : elapsed === period
+            ? 'Replay'
+            : 'Play';
+    }
+    function tick(now) {
+      if (previous) elapsed += ((now - previous) * +$('speed').value) / 1000;
+      previous = now;
+      if (elapsed >= period && !repeating) {
+        elapsed = period;
+        playing = false;
+      }
+      render();
+      if (playing) raf = requestAnimationFrame(tick);
+    }
+    function schedule() {
+      cancelAnimationFrame(raf);
+      previous = 0;
+      render();
+      if (playing && !document.hidden) raf = requestAnimationFrame(tick);
+    }
+    function seek(t) {
+      playing = false;
+      elapsed = t;
+      schedule();
+    }
+    function jump(item, frame) {
+      const factor = $('sync').value === 'phase' && length(item) ? period / item.duration : 1;
+      seek(item.times[frame] * factor);
+    }
+    function step(delta) {
+      const item = length(current) ? current : pinned;
+      const index = sample(item) + delta;
+      const frame = item.loop
+        ? (index + item.frames) % item.frames
+        : Math.max(0, Math.min(item.frames - 1, index));
+      jump(item, frame);
+    }
+    $('next').onclick = () => step(1);
+    $('prev').onclick = () => step(-1);
+    $('time').oninput = () => seek((period * +$('time').value) / 1000);
+    $('play').onclick = () => {
+      if (!playing && elapsed === period) elapsed = 0;
+      playing = !playing;
+      schedule();
+    };
+    $('pin').onclick = () => {
+      pinned = pinned ? null : current;
+      elapsed = 0;
+      layout();
+    };
+    $('direction').onchange = $('layer').onchange = layout;
+    $('sync').onchange = () => {
+      elapsed = 0;
+      $('notice').textContent = notices(panes.length === 2);
+      schedule();
+    };
+    $('zoom').onchange = refresh;
+    for (const key of ['light', 'pivot'])
+      $(key).onclick = () => {
+        $(key).setAttribute('aria-pressed', $(key).ariaPressed !== 'true');
+        refresh();
+      };
+    document.addEventListener('visibilitychange', schedule);
+    browse();
+    layout();
+  </script>
+</html>

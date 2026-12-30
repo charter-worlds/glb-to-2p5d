@@ -1,0 +1,77 @@
+{
+  "format": "glb-to-2p5d/recipe-1",
+  "title": "Cargo workshop",
+  "assets": [
+    {
+      "id": "case",
+      "name": "Equipment case",
+      "kind": "Prop",
+      "source": "case.glb",
+      "tags": [
+        "cargo"
+      ],
+      "plan": {
+        "pivot": [
+          48,
+          71
+        ],
+        "sockets": [
+          {
+            "name": "handle",
+            "node": "lid",
+            "offset": [
+              0,
+              0.21,
+              0.36
+            ]
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "unlatch",
+          "clip": "Unlatch",
+          "frames": 8,
+          "loop": true,
+          "spriteMotion": true,
+          "tags": [
+            "hinge"
+          ],
+          "note": "Check the handle at the top of the lift.",
+          "markers": [
+            {
+              "name": "Lid up",
+              "frame": 5
+            }
+          ]
+        },
+        {
+          "id": "unlatch",
+          "take": "smooth",
+          "clip": 0,
+          "frames": 17,
+          "loop": false,
+          "spriteMotion": true,
+          "tags": [
+            "hinge",
+            "detail"
+          ],
+          "note": "A single cycle with both endpoints.",
+          "markers": [
+            {
+              "name": "Lid up",
+              "frame": 9
+            },
+            {
+              "name": "Settled",
+              "frame": 17
+            }
+          ]
+        },
+        {
+          "id": "closed"
+        }
+      ]
+    }
+  ]
+}

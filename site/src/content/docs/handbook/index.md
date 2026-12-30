@@ -20,5 +20,6 @@ A sprite sheet has two axes. Read across a row to turn the model and down a colu
 ## Pick a starting point
 
 - [Bake the example](./getting-started/) with the GitHub release or a source checkout.
+- [Compare and organize a motion library](./library/) with your original models or existing packs.
 - [Read the output layers](./layers/) if you need unlit color or depth.
 - [Check the command reference](./reference/) for limits, unsupported materials and failure recovery.

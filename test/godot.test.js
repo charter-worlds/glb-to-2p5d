@@ -39,7 +39,7 @@ func _initialize():
     );
     const output = execFileSync(
       process.env.GODOT_BIN,
-      ['--headless', '--path', dir, '--script', 'res://test.gd', '--quit-after', '120'],
+      ['--headless', '--rendering-driver', 'dummy', '--path', dir, '--script', 'res://test.gd', '--quit-after', '120'],
       { timeout: 30000, encoding: 'utf8' },
     );
     assert.match(output, /GODOT_PACK_OK/);

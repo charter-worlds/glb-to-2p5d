@@ -7,7 +7,7 @@ sidebar:
 
 ## Prepare the files
 
-1. Download the [reader for v1.0.1](https://github.com/charter-worlds/glb-to-2p5d/blob/v1.0.1/integrations/godot/orthographic_pack.gd) and save the raw script at `res://orthographic_pack.gd`.
+1. Download the [reader for v1.0.2](https://github.com/charter-worlds/glb-to-2p5d/blob/v1.0.2/integrations/godot/orthographic_pack.gd) and save the raw script at `res://orthographic_pack.gd`.
 2. Open the project's user data folder in Godot. Copy the example's `pack` folder there as `case`. The reader needs raw files at `user://case/manifest.json` and `user://case/lit.png`.
 3. Add a Node3D with a child called Sprite3D and an orthographic Camera3D pointed at the case. Match the bake elevation and yaw. Attach this script to the Node3D.
 
