@@ -14,14 +14,18 @@ for (const record of readFileSync('coverage.lcov', 'utf8').split('end_of_record'
 }
 assert(files.has('src/plan.js') && files.has('src/raster.js'), 'Missing renderer coverage');
 const results = [];
+// Do not round a partial result up to a perfect badge.
+const ratio = (hit, total) => hit === total ? '100%' : Math.min(99.99, 100 * hit / total).toFixed(2) + '%';
+assert.equal(ratio(5024, 5026), '99.96%');
+assert.equal(ratio(1, 1), '100%');
 let total = 0, hit = 0;
 for (const [name, lines] of [...files].sort()) {
   const covered = [...lines.values()].filter(count => count > 0).length;
   total += lines.size;
   hit += covered;
-  results.push([name, covered, lines.size, (100 * covered / lines.size).toFixed(1) + '%']);
+  results.push([name, covered, lines.size, ratio(covered, lines.size)]);
 }
-const percent = (100 * hit / total).toFixed(1) + '%';
+const percent = ratio(hit, total);
 results.push(['Total', hit, total, percent]);
 const summary = ['| File | Covered | Lines | Coverage |', '|---|---:|---:|---:|',
   ...results.map(row => '| ' + row.join(' | ') + ' |')].join('\n');

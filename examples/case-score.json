@@ -1,0 +1,34 @@
+{
+  "source": "Replace with the sha256 from inspect. The demo fills this in.",
+  "plan": { "pivot": [48, 71] },
+  "actions": [
+    {
+      "id": "open",
+      "clip": "Unlatch",
+      "beats": [
+        { "name": "shut", "at": 0, "holdMs": 100 },
+        { "name": "lift", "at": 0.25, "holdMs": 100 },
+        { "name": "look", "at": 0.5, "holdMs": 180, "sync": true },
+        { "name": "lower", "at": 0.75, "holdMs": 80 },
+        { "name": "rest", "at": 1, "holdMs": 200, "sync": true }
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "source",
+      "reference": "Original hinge animation",
+      "intent": "Lift the lid all the way.",
+      "layers": []
+    },
+    {
+      "id": "peek",
+      "reference": "Rehearsal, second take",
+      "intent": "Hesitate before opening the lid just far enough to see inside.",
+      "holds": { "shut": 140, "lift": 60 },
+      "layers": [
+        { "node": "lid", "keys": { "shut": [0, 0, 0], "look": [35, 0, 0], "rest": [0, 0, 0] } }
+      ]
+    }
+  ]
+}

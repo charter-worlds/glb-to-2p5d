@@ -17,10 +17,15 @@ function chunk(type, ...parts) {
 function animate(tiles, column, size, animation) {
   const { times, duration, loop } = animation;
   const count = times.length;
-  const step = duration / (loop ? count : count - 1);
-  const denominator = Math.min(60000, Math.floor(65535 / step));
-  const numerator = Math.round(step * denominator);
-  if (!denominator || !numerator) throw Error('Frame interval is outside animated PNG timing limits');
+  let denominator = 1000,
+    numerator;
+  if (!animation.sourceTimes) {
+    const step = duration / (loop ? count : count - 1);
+    denominator = Math.min(60000, Math.floor(65535 / step));
+    numerator = Math.round(step * denominator);
+    if (!denominator || !numerator)
+      throw Error('Frame interval is outside animated PNG timing limits');
+  }
   const chunks = [
     Buffer.from('89504e470d0a1a0a', 'hex'),
     chunk('IHDR', u32(size), u32(size), Buffer.from([8, 6, 0, 0, 0])),
@@ -35,8 +40,14 @@ function animate(tiles, column, size, animation) {
     control.writeUInt32BE(seq++, 0);
     control.writeUInt32BE(size, 4);
     control.writeUInt32BE(size, 8);
-    // A one-shot already reaches its last pose at duration. Leave it on screen.
-    control.writeUInt16BE(!loop && i === count - 1 ? 0 : numerator, 20);
+    if (animation.sourceTimes) {
+      // Selected poses have explicit exposure, including the final one-shot frame.
+      const end = times[i + 1] ?? duration;
+      control.writeUInt16BE(Math.round((end - times[i]) * 1000), 20);
+    } else {
+      // The legacy one-shot reaches its last sample at duration.
+      control.writeUInt16BE(!loop && i === count - 1 ? 0 : numerator, 20);
+    }
     control.writeUInt16BE(denominator, 22);
     chunks.push(chunk('fcTL', control));
     const pixels = tiles[i * directions.length + column].output.lit;

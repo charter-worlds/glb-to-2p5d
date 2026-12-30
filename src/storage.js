@@ -1,5 +1,6 @@
 import { lstat, mkdir, mkdtemp, readFile, rename, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 
 async function requireFresh(path) {
   try {
@@ -11,6 +12,26 @@ async function requireFresh(path) {
   throw Error('Output already exists. Choose a new directory.');
 }
 
+// A Windows reader can briefly hold the staged directory open. Retry only
+// the final rename, checking the destination again after each wait.
+export async function moveFresh(tmp, dir, move = rename, platform = process.platform) {
+  const waits = [15, 40, 100, 200];
+  for (let i = 0; ; i++) {
+    await requireFresh(dir);
+    try {
+      return await move(tmp, dir);
+    } catch (error) {
+      if (
+        platform !== 'win32' ||
+        !['EPERM', 'EBUSY', 'EACCES'].includes(error.code) ||
+        i === waits.length
+      )
+        throw error;
+      await delay(waits[i]);
+    }
+  }
+}
+
 // Stage on the target volume. A failed batch never publishes earlier moves.
 export async function stage(destination, write) {
   const dir = resolve(destination);
@@ -19,8 +40,7 @@ export async function stage(destination, write) {
   const tmp = await mkdtemp(join(dirname(dir), '.sprite-'));
   try {
     const result = await write(tmp);
-    await requireFresh(dir);
-    await rename(tmp, dir);
+    await moveFresh(tmp, dir);
     return result;
   } catch (error) {
     await rm(tmp, { recursive: true, force: true });

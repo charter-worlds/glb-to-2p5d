@@ -1,6 +1,6 @@
 {
   "name": "glb-to-2p5d",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "MIT",
   "author": "mcp-tool-shop <64996768+mcp-tool-shop@users.noreply.github.com>",
   "repository": {
@@ -37,7 +37,7 @@
     "access": "public"
   },
   "type": "module",
-  "description": "Offline orthographic sprite sheets with aligned relighting layers from self-contained GLB scenes",
+  "description": "Bake eight-view sprites from GLB, edit rigged poses and export verified sheets and sockets for Godot",
   "engines": {
     "node": ">=22.12.0"
   },

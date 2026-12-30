@@ -34,7 +34,7 @@ function list(values, name) {
   return values;
 }
 
-const timing = ['clip', 'frames', 'loop'];
+const perMotion = ['clip', 'frames', 'loop', 'poses', 'paint'];
 export function parseRecipe(input) {
   fields(input, ['format', 'title', 'assets']);
   if (input.format !== undefined && input.format !== 'glb-to-2p5d/recipe-1')
@@ -50,8 +50,8 @@ export function parseRecipe(input) {
     plan(shared);
     if ('spriteMotion' in asset && typeof asset.spriteMotion !== 'boolean')
       throw Error('Expected boolean spriteMotion');
-    if (timing.some((k) => k in shared))
-      throw Error('Set clip, frames and loop on individual motions');
+    if (perMotion.some((k) => k in shared))
+      throw Error('Set clip, frames, loop, poses and paint on individual motions');
     for (const motion of list(asset.motions, 'motions')) {
       fields(motion, [
         'id',
@@ -64,7 +64,8 @@ export function parseRecipe(input) {
         'source',
         'pack',
         'spriteMotion',
-        ...timing,
+        'morphs',
+        ...perMotion,
       ]);
       const {
         id: move,
@@ -100,13 +101,14 @@ export function parseRecipe(input) {
         rejected: motion.rejected ?? null,
       };
       if (pack !== undefined) {
-        if (['source', 'spriteMotion', ...timing].some((k) => k in motion))
+        if (['source', 'spriteMotion', 'morphs', ...perMotion].some((k) => k in motion))
           throw Error('A pack already has its own bake settings: ' + id);
         jobs.set(id, { meta, pack: label(pack), shared });
       } else {
         const source = label(motion.source === undefined ? asset.source : motion.source);
         const settings = { ...shared };
-        for (const k of timing) if (k in motion) settings[k] = motion[k];
+        if ('morphs' in motion) settings.morphs = motion.morphs;
+        for (const k of perMotion) if (k in motion) settings[k] = motion[k];
         jobs.set(id, { meta, source, settings: plan(settings), spriteMotion });
       }
     }

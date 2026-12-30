@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.md">English</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
+  <a href="README.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
 </p>
 
 <p align="center">
@@ -15,20 +15,20 @@
   <a href="https://charter-worlds.github.io/glb-to-2p5d/"><img alt="Website" src="https://img.shields.io/badge/website-Charter_Worlds-234756"></a>
 </p>
 
-アニメーション化されたGLBファイルを、8方向の等角投影スプライトに変換します。各フレームでスケールとピボットを同じにすることで、カメラが回転してもキャラクターの足が地面にしっかりと固定された状態を保ちます。
+GLBファイルを8つの正投影図に変換します。アニメーション作業用に編集可能なリグを保持し、各フレームでプロップがどこに配置されるかを確認し、レビュー済みのフレームをゲームに送信します。
 
-![例となるコンテナの8つのビュー](docs/turnaround.png)
+![サンプルカーゴケースの8つのビュー](docs/turnaround.png)
 
 ## インストール
 
-Windows、macOS、またはLinuxで、Node.js 22.12以降とnpmを使用します。直接、[GitHubリリース](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2)をインストールします。
+Windows、macOS、またはLinuxで、Node.js 22.12以降とnpmを使用します。[GitHubリリース](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.3)を直接インストールします。
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.3/glb-to-2p5d-1.0.3.tgz
 glb-to-2p5d --version
 ```
 
-## 最初のスプライトシートを作成
+## 最初のフレームを作成
 
 PNGまたはJPEGテクスチャが埋め込まれた、独立したGLBファイルを選択します。まずモデルを調べてから、新しいパックを作成します。
 
@@ -37,24 +37,27 @@ glb-to-2p5d inspect model.glb
 glb-to-2p5d bake model.glb --out sprites
 ```
 
-`sprites/review.png`を開いてシルエットを確認します。ゲームで`sprites/lit.png`を使用します。マニフェストファイルには、タイミング、投影されたアタッチメントポイント、およびハッシュが記録されます。アルベド、ノーマル、マスク、および深度のスプライトシートは、同じグリッドを共有します。
+`sprites/review.png`を開いてシルエットを確認します。ゲームで`sprites/lit.png`を使用します。マニフェストには、タイミング、投影されたアタッチメントポイント、ハッシュが記録されます。アルベド、ノーマル、マスク、深度のフレームは同じグリッドを共有します。
 
-完全な例については、ソースコードをチェックアウトした後、次のコマンドを実行します。デモでは、プレビューへのパスが出力されます。
+## 移動するアタッチメントを追跡
+
+[インタラクティブなケース](https://charter-worlds.github.io/glb-to-2p5d/poses/)を試すか、[サンプル](https://charter-worlds.github.io/glb-to-2p5d/case.tar.gz)を解凍し、サンプルディレクトリ内で次のコマンドを実行します。
 
 ```sh
-npm ci
-npm run demo
-npm run verify
+glb-to-2p5d bake case.glb --plan case-plan.json --keep-rig --out editable
+glb-to-2p5d review editable --out preview
+glb-to-2p5d deliver editable --out game
+glb-to-2p5d verify game --runtime
 ```
 
-[ハンドブック](https://charter-worlds.github.io/glb-to-2p5d/handbook/)では、アニメーション、フレーム、およびGodotエンジンについて説明します。[オフラインガイド](docs/guide.md)には、プランの形式とマテリアルの制限が含まれています。
+`preview` → `index.html`を開きます。蓋が開くときの取っ手の動きを確認します。カメラを変更し、フレームを順番に確認し、Sprite Motion用にポーズを保存します。[ハンドブック](https://charter-worlds.github.io/glb-to-2p5d/handbook/)には、配置をリグに戻す方法が説明されています。[オフラインガイド](docs/guide.md)には、モーションカーブ、手描きの修正、ライブラリ、Godotについて説明されています。
 
 ## 脅威モデル
 
-信頼できるローカルアセットを使用します。コンバーターは、モデルとオプションのプランを読み込み、その横に新しいディレクトリと一時ファイルを作成します。既存の宛先は拒否されます。変換は、テレメトリ、認証情報、または特権なしでオフラインで実行されます。大規模なシーンでは、メモリが不足する可能性があります。ファイルチェックは、サンドボックスを提供しません。
+信頼できるローカルアセットを使用します。変換では、提供されたファイルを読み取り、新しいディレクトリに書き込みます。テレメトリ、認証情報、または管理者権限なしでオフラインで実行されます。大規模なシーンでは、メモリが不足する可能性があります。`--keep-rig`オプションを使用すると、完全なGLBがパックにコピーされます。編集可能なパックと作業ライブラリは非公開にしてください。ゲームファイルには`deliver`を使用します。
 
 ## サポート
 
-現在の1.xシリーズは、[MITライセンス](LICENSE)のもとでメンテナンスされています。アセットの権利は、それぞれの所有者に帰属します。[セキュリティポリシー](SECURITY.md)と[変更履歴](CHANGELOG.md)を参照してください。
+現在の1.xシリーズは、[MITライセンス](LICENSE)に基づいて維持されます。アセットの権利は、それぞれの所有者に帰属します。[セキュリティポリシー](SECURITY.md)と[変更履歴](CHANGELOG.md)を参照してください。
 
-<a href="https://mcp-tool-shop.github.io/">MCP Tool Shop</a>
+Built by <a href="https://mcp-tool-shop.github.io/">MCP Tool Shop</a>

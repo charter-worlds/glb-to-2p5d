@@ -1,0 +1,50 @@
+{
+  "title": "A second look",
+  "source": "Replace with the sha256 from inspect. The demo fills this in.",
+  "durationMs": 4800,
+  "fps": 30,
+  "loop": true,
+  "plan": { "pivot": [48, 71], "sockets": [{ "name": "handle", "node": "lid", "offset": [0, 0.21, 0.36] }] },
+  "views": ["front_left", "left"],
+  "chapters": [
+    { "ms": 0, "label": "Open" },
+    { "ms": 1800, "label": "Wait" },
+    { "ms": 3100, "label": "Look again" }
+  ],
+  "poses": {
+    "shut": { "clip": "Unlatch", "at": 0 },
+    "ajar": { "clip": "Unlatch", "at": 0.18 },
+    "open": { "clip": "Unlatch", "at": 0.5 }
+  },
+  "takes": [
+    {
+      "person": "first",
+      "style": "tentative",
+      "keys": [
+        { "ms": 0, "pose": "shut" },
+        { "ms": 490, "pose": "ajar", "stop": true },
+        { "ms": 1150, "pose": "open", "turn": { "lid": [22, 0, 0] } },
+        { "ms": 1800, "pose": "ajar" },
+        { "ms": 2720, "pose": "ajar" },
+        { "ms": 3100, "pose": "open" },
+        { "ms": 4150, "pose": "ajar" },
+        { "ms": 4800, "pose": "shut" }
+      ]
+    },
+    {
+      "person": "second",
+      "style": "decisive",
+      "keys": [
+        { "ms": 0, "pose": "shut" },
+        { "ms": 370, "pose": "open" },
+        { "ms": 1550, "pose": "open" },
+        { "ms": 1800, "pose": "shut" },
+        { "ms": 2870, "pose": "shut" },
+        { "ms": 3100, "pose": "ajar" },
+        { "ms": 3800, "pose": "ajar" },
+        { "ms": 4090, "pose": "shut" },
+        { "ms": 4800, "pose": "shut" }
+      ]
+    }
+  ]
+}

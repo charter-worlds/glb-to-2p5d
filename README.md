@@ -15,16 +15,16 @@
   <a href="https://charter-worlds.github.io/glb-to-2p5d/"><img alt="Website" src="https://img.shields.io/badge/website-Charter_Worlds-234756"></a>
 </p>
 
-Bake an animated GLB into eight orthographic sprite directions. Each frame keeps the same scale and pivot, so a character's feet stay planted as the camera turns.
+Bake a GLB into eight orthographic views. Keep an editable rig for animation work, check where a prop lands in each drawing and send the reviewed sheets to your game.
 
 ![Eight views of the example cargo case](docs/turnaround.png)
 
 ## Install
 
-Use Node.js 22.12 or newer and npm on Windows, macOS or Linux. Install the [GitHub release](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2) directly.
+Use Node.js 22.12 or newer and npm on Windows, macOS or Linux. Install the [GitHub release](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.3) directly.
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.3/glb-to-2p5d-1.0.3.tgz
 glb-to-2p5d --version
 ```
 
@@ -39,19 +39,22 @@ glb-to-2p5d bake model.glb --out sprites
 
 Open `sprites/review.png` to check the silhouette. Use `sprites/lit.png` in your game. The manifest records timings, projected attachment points and hashes. Albedo, normal, mask and depth sheets share the same grid.
 
-For a complete example, run the following commands from a source checkout. The demo prints the path to its preview.
+## Follow a moving attachment
+
+Try the [interactive case](https://charter-worlds.github.io/glb-to-2p5d/poses/) or unpack the [example](https://charter-worlds.github.io/glb-to-2p5d/case.tar.gz) and run these commands inside the example directory.
 
 ```sh
-npm ci
-npm run demo
-npm run verify
+glb-to-2p5d bake case.glb --plan case-plan.json --keep-rig --out editable
+glb-to-2p5d review editable --out preview
+glb-to-2p5d deliver editable --out game
+glb-to-2p5d verify game --runtime
 ```
 
-The [handbook](https://charter-worlds.github.io/glb-to-2p5d/handbook/) walks through animation, framing and Godot. The [offline guide](docs/guide.md) includes the plan format and material limits.
+Open `preview` → `index.html`. Follow the handle as the lid opens. Change cameras, step through the drawings and save a pose for Sprite Motion. The [handbook](https://charter-worlds.github.io/glb-to-2p5d/handbook/) explains how to bring a placement back into the rig. The [offline guide](docs/guide.md) covers motion curves, hand-painted corrections, libraries and Godot.
 
 ## Threat model
 
-Use trusted local assets. The converter reads the model and optional plan, then writes a new directory and temporary files beside it. It refuses an existing destination. Conversion runs offline without telemetry, credentials or elevated permissions. Large scenes can exhaust memory. File checks do not provide a sandbox.
+Use trusted local assets. Conversion reads the supplied files and writes to a fresh directory. It runs offline without telemetry, credentials or elevated permissions. Large scenes can exhaust memory. The `--keep-rig` option copies the complete GLB into the pack. Keep editable packs and working libraries private. Use `deliver` for game files.
 
 ## Support
 

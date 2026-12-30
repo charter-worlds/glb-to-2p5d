@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.3] - 2026-12-30
+
+### Added
+
+- Keep the original GLB with an editable pack. Choose an exact animation key, a drawing or an arbitrary time. Reopen a take, fit optional Armature rotation curves and render it from eight cameras.
+- Review each pose offline. Follow an attachment in depth and save a matching Sprite Motion v3 project. Return a prop placement as grip and tip sockets on the original joint.
+- Deliver a pack or the approved revisions of a library. The exporter copies the reviewed render layers and writes a runtime manifest. Verify that folder independently and read the current socket in Godot.
+- Probe contact, mark a mesh surface, compare directed takes and rehearse a continuous sequence. Set individual pose holds, morph targets, lighting and hand-painted color corrections.
+
+### Compatibility
+
+- Plain bakes still omit the source model. Editable packs include it and any library importing them contains it too.
+- The existing animated Sprite Motion export remains a playback reference. Use the pose project for placement. Returning a placement saves coordinates, with no prop pixels or geometry added to the actor.
+- Runtime exports retain the version 1 Godot grid and playback fields. Keep the editable pack for future changes.
+
 ## [1.0.2] - 2026-12-30
 
 ### Added

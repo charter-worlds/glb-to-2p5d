@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.ja.md">日本語</a> | <a href="README.md">English</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
+  <a href="README.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
 </p>
 
 <p align="center">
@@ -15,43 +15,46 @@
   <a href="https://charter-worlds.github.io/glb-to-2p5d/"><img alt="Website" src="https://img.shields.io/badge/website-Charter_Worlds-234756"></a>
 </p>
 
-将一个动画 GLB 烘焙成八个正交视角的精灵图。每个帧都保持相同的比例和中心点，因此角色的脚部在相机旋转时会保持固定。
+将 GLB 烘焙成八个正交视图。保留一个可编辑的骨骼，用于动画制作，检查道具在每个视图中的位置，并将审核后的图表发送到您的游戏中。
 
 ![示例箱子的八个视图](docs/turnaround.png)
 
 ## 安装
 
-在 Windows、macOS 或 Linux 上使用 Node.js 22.12 或更高版本和 npm。直接安装 [GitHub 发布版](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.2)。
+在 Windows、macOS 或 Linux 上使用 Node.js 22.12 或更高版本和 npm。直接安装 [GitHub 发布版](https://github.com/charter-worlds/glb-to-2p5d/releases/tag/v1.0.3)。
 
 ```sh
-npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.2/glb-to-2p5d-1.0.2.tgz
+npm install --global https://github.com/charter-worlds/glb-to-2p5d/releases/download/v1.0.3/glb-to-2p5d-1.0.3.tgz
 glb-to-2p5d --version
 ```
 
-## 烘焙您的第一个图集
+## 烘焙您的第一个图表
 
-选择一个包含嵌入式 PNG 或 JPEG 纹理的自包含 GLB 文件。首先检查模型，然后编写一个新的图集。
+选择一个包含嵌入式 PNG 或 JPEG 纹理的自包含 GLB。首先检查模型，然后编写一个新的包。
 
 ```sh
 glb-to-2p5d inspect model.glb
 glb-to-2p5d bake model.glb --out sprites
 ```
 
-打开 `sprites/review.png` 以检查轮廓。在您的游戏中，使用 `sprites/lit.png`。清单记录了时间、投影的连接点和哈希值。漫反射、法线、遮罩和深度图集共享相同的网格。
+打开 `sprites/review.png` 以检查轮廓。在您的游戏中，使用 `sprites/lit.png`。清单记录了时间、投影的连接点和哈希值。漫反射、法线、遮罩和深度图表共享相同的网格。
 
-要获取完整的示例，请从源代码检出后运行以下命令。演示程序会打印其预览的路径。
+## 跟随移动的连接点
+
+尝试 [交互式示例](https://charter-worlds.github.io/glb-to-2p5d/poses/)，或解压 [示例](https://charter-worlds.github.io/glb-to-2p5d/case.tar.gz)，并在示例目录中运行这些命令。
 
 ```sh
-npm ci
-npm run demo
-npm run verify
+glb-to-2p5d bake case.glb --plan case-plan.json --keep-rig --out editable
+glb-to-2p5d review editable --out preview
+glb-to-2p5d deliver editable --out game
+glb-to-2p5d verify game --runtime
 ```
 
-[手册](https://charter-worlds.github.io/glb-to-2p5d/handbook/) 介绍了动画、帧和 Godot 的使用方法。[离线指南](docs/guide.md) 包含图集格式和材质限制。
+打开 `preview` → `index.html`。跟随手柄，观察盖子的打开过程。更改相机，逐个查看图表，并保存一个姿势用于 Sprite Motion。 [手册](https://charter-worlds.github.io/glb-to-2p5d/handbook/) 解释了如何将一个位置带回到骨骼中。 [离线指南](docs/guide.md) 涵盖了运动曲线、手绘校正、库和 Godot。
 
 ## 威胁模型
 
-使用受信任的本地资源。转换器读取模型和可选的图集，然后在其旁边写入一个新的目录和临时文件。它会拒绝现有的目标目录。转换过程在离线状态下进行，不涉及遥测、凭据或提升的权限。大型场景可能会耗尽内存。文件检查不提供沙盒环境。
+使用受信任的本地资源。转换会读取提供的文件并写入到一个新的目录中。它在离线状态下运行，不使用遥测数据、凭据或需要更高的权限。大型场景可能会耗尽内存。 `--keep-rig` 选项会将完整的 GLB 复制到包中。保留可编辑的包和工作库，并将其保密。对于游戏文件，使用 `deliver`。
 
 ## 支持
 

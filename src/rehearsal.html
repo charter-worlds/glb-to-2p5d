@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Movement rehearsal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    :root {
+      color-scheme: dark;
+      --line: #404848;
+      --ink: #f0ede4;
+      --muted: #afbcb8;
+      --brass: #e6b06c;
+      --cool: #96cabc;
+    }
+    body {
+      margin: 0;
+      background: #121719;
+      color: var(--ink);
+      font:
+        15px/1.45 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(1480px, 95%);
+      margin: auto;
+      padding: 20px 0 32px;
+    }
+    header,
+    nav,
+    .row,
+    .controls,
+    figcaption,
+    .blind,
+    footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px 15px;
+    }
+    header,
+    nav,
+    figcaption,
+    footer {
+      justify-content: space-between;
+    }
+    header {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font:
+        normal clamp(29px, 3vw, 46px)/1.16 Georgia,
+        serif;
+      letter-spacing: -0.02em;
+      margin: 3px 0;
+    }
+    small,
+    output,
+    .eyebrow,
+    time,
+    .mark {
+      font:
+        13px/1.4 ui-monospace,
+        monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .eyebrow,
+    .mark {
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-size: 12px;
+    }
+    small,
+    time,
+    footer,
+    .sub {
+      color: var(--muted);
+    }
+    a {
+      color: var(--cool);
+      text-underline-offset: 4px;
+    }
+    button,
+    select {
+      font: inherit;
+      line-height: 1.2;
+      padding: 8px 11px;
+      background: #21292b;
+      border: 1px solid #465253;
+      color: var(--ink);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    button:hover:not(:disabled),
+    select:hover {
+      border-color: var(--brass);
+    }
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+    label {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    input {
+      accent-color: var(--brass);
+    }
+    nav {
+      padding: 12px 0;
+    }
+    #pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: #1c2326;
+      min-width: 0;
+    }
+    figcaption {
+      padding: 8px 15px 8px 13px;
+      border-bottom: 1px solid #364145;
+      min-height: 53px;
+    }
+    .mark {
+      font-size: 16px;
+      display: inline-block;
+      padding: 2px 10px 2px 0;
+      margin-right: 9px;
+      border-right: 1px solid var(--line);
+    }
+    figure + figure .mark {
+      color: var(--cool);
+    }
+    canvas.stage {
+      display: block;
+      width: 100%;
+      height: clamp(245px, calc(100svh - 412px), 630px);
+    }
+    .controls {
+      padding: 13px 0;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    #play {
+      min-width: 87px;
+      background: var(--brass);
+      color: #171b1c;
+      border-color: var(--brass);
+      font-weight: 620;
+    }
+    #seek {
+      flex: 1;
+      margin: 0 7px;
+      min-width: 95px;
+      cursor: pointer;
+    }
+    #stamp {
+      min-width: 134px;
+      color: #e2dfd5;
+    }
+    #chapters {
+      display: flex;
+      overflow: auto;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    #chapters button {
+      flex: 1;
+      text-align: left;
+      border: 0;
+      background: none;
+      border-top: 2px solid #435055;
+      color: var(--muted);
+      border-radius: 0;
+      white-space: nowrap;
+      padding: 7px 8px;
+    }
+    #chapters button.active {
+      border-color: var(--brass);
+      color: var(--ink);
+      background: #ffffff08;
+    }
+    #chapters time {
+      display: block;
+      font-size: 12px;
+    }
+    #chapters .active time {
+      color: var(--brass);
+    }
+    footer {
+      margin-top: 14px;
+      font-size: 14px;
+    }
+    .blind {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+      margin-top: 12px;
+    }
+    #question {
+      flex: 1;
+      min-width: 220px;
+    }
+    #response {
+      margin-top: 5px;
+      max-width: 90ch;
+      color: var(--cool);
+    }
+    #status {
+      color: var(--brass);
+    }
+    #extras {
+      gap: 12px;
+    }
+    @media (max-width: 950px) {
+      main {
+        width: 96%;
+        padding-top: 12px;
+      }
+      #pair {
+        gap: 5px;
+      }
+      button,
+      select,
+      body {
+        font-size: 13px;
+      }
+      figcaption {
+        padding: 5px 9px;
+      }
+      select {
+        max-width: 100%;
+      }
+      #chapters button {
+        flex: auto;
+      }
+      #stamp {
+        min-width: 105px;
+      }
+      canvas.stage {
+        height: 40vw;
+      }
+      #speed {
+        padding: 6px;
+      }
+    }
+    @media (max-width: 620px) {
+      #pair {
+        grid-template-columns: 1fr;
+      }
+      canvas.stage {
+        height: clamp(205px, 32svh, 310px);
+      }
+      figcaption {
+        min-height: 36px;
+      }
+      main {
+        width: 96%;
+      }
+      .row {
+        gap: 6px;
+      }
+      nav {
+        gap: 6px;
+      }
+      header {
+        padding-bottom: 4px;
+        gap: 5px;
+      }
+      nav label {
+        gap: 2px;
+      }
+      #extras {
+        gap: 5px;
+      }
+      footer small {
+        display: none;
+      }
+      #seek {
+        order: 5;
+        flex-basis: 100%;
+      }
+      #stamp {
+        margin-left: auto;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <div class="eyebrow">Movement rehearsal</div>
+        <h1 id="title"></h1>
+      </div>
+      <div class="row">
+        <small id="meta"></small><a href="rehearsal.glb" download>3D takes ↓</a
+        ><a href="score.json">Score</a>
+      </div>
+    </header>
+    <nav>
+      <div class="row">
+        <label
+          >Compare
+          <select id="mode">
+            <option value="pair">Any two takes</option>
+          </select></label
+        >
+        <label
+          >View
+          <select id="angle"></select
+        ></label>
+      </div>
+      <div id="extras" class="row">
+        <label><input id="mono" type="checkbox" />Silhouettes</label>
+        <label id="pathLabel"><input id="trail" type="checkbox" />Point trail</label>
+        <label><input id="native" type="checkbox" />Native size</label>
+        <label><input id="loop" type="checkbox" checked />Loop</label>
+      </div>
+    </nav>
+    <div id="pair"></div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <button id="prev" aria-label="Previous frame">←</button>
+      <button id="next" aria-label="Next frame">→</button>
+      <input id="seek" type="range" min="0" step="1" aria-label="Playback time" />
+      <output id="stamp"></output>
+      <select id="speed" aria-label="Playback speed">
+        <option value=".25">¼×</option>
+        <option value=".5">½×</option>
+        <option selected value="1">1×</option>
+        <option value="1.5">1½×</option>
+      </select>
+    </div>
+    <div id="chapters"></div>
+    <div class="blind" hidden id="trial">
+      <div id="question"></div>
+      <button id="swap">Switch styles</button><button id="chooseX">X</button
+      ><button id="chooseY">Y</button><button id="unsure">Can’t tell</button
+      ><button id="again">New pair</button>
+    </div>
+    <div id="response" role="status"></div>
+    <footer>
+      <span id="status" aria-live="polite"></span
+      ><small>Space to play or pause · ← → to step</small>
+    </footer>
+  </main>
+  <script type="application/json" id="data">
+    <!--PASSAGE-->
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const {
+      title,
+      frames,
+      duration,
+      fps,
+      views,
+      floor,
+      ppm,
+      sockets,
+      bounds,
+      takes,
+      chapters,
+      loop,
+      size,
+    } = JSON.parse($('data').textContent);
+    $('loop').checked = loop;
+    const label = (s) => s.replaceAll(/[-_]/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
+    const time = (ms) => (ms / 1000).toFixed(2) + ' s';
+    $('title').textContent = document.title = title;
+    $('meta').textContent =
+      time(duration) + '   /   ' + fps + ' fps   /   ' + takes.length + ' takes';
+    $('seek').max = duration;
+    const people = [...new Set(takes.map((t) => t.person))],
+      styles = [...new Set(takes.map((t) => t.style))];
+    const find = (person, style) =>
+      takes.findIndex((t) => t.person === person && t.style === style);
+    const cross = people.length === 2 && styles.length === 2 && takes.length === 4;
+    if (cross) {
+      for (const [name, id] of [
+        ['Same style', 'style'],
+        ['Same person', 'person'],
+        ['Blind comparison', 'blind'],
+      ])
+        $('mode').add(new Option(name, id));
+    }
+    views.forEach((v, i) => $('angle').add(new Option(label(v), i)));
+    $('pathLabel').hidden = !sockets.length;
+    const panes = [0, 1].map((i) => {
+      const fig = document.createElement('figure'),
+        cap = document.createElement('figcaption'),
+        box = document.createElement('div'),
+        tag = document.createElement('span'),
+        name = document.createElement('span'),
+        select = document.createElement('select'),
+        canvas = document.createElement('canvas'),
+        bg = document.createElement('canvas');
+      tag.className = 'mark';
+      canvas.className = 'stage';
+      select.id = 'pick' + i;
+      select.setAttribute('aria-label', 'Take ' + (i + 1));
+      canvas.setAttribute('aria-label', 'Performance ' + (i + 1));
+      box.append(tag, name);
+      cap.append(box, select);
+      fig.append(cap, canvas);
+      $('pair').append(fig);
+      const tile = document.createElement('canvas');
+      tile.width = tile.height = size;
+      return {
+        tag,
+        name,
+        select,
+        canvas,
+        bg,
+        tile,
+        context: canvas.getContext('2d'),
+        index: i % takes.length,
+      };
+    });
+    let elapsed = 0,
+      playing = false,
+      request,
+      start,
+      phase = 0,
+      correct,
+      lesson,
+      trial,
+      serial = 0,
+      ready = false;
+    const mode = () => $('mode').value;
+    const view = () => Number($('angle').value);
+    const counter = () => Math.min(frames - 1, Math.floor((elapsed * fps) / 1000 + 1e-7));
+    const beats = chapters.map((c, i) => {
+      const b = document.createElement('button'),
+        t = document.createElement('time');
+      t.textContent = time(c.ms);
+      b.append(t, c.label);
+      b.onclick = () => seek(c.ms);
+      $('chapters').append(b);
+      return b;
+    });
+    function background(p) {
+      const { canvas, bg } = p,
+        w = canvas.width,
+        h = canvas.height,
+        b = bounds[view()];
+      const scale = $('native').checked
+        ? 1
+        : Math.min(w / (b[2] - b[0] + 24), h / (b[3] - b[1] + 32));
+      const ox = (w - scale * (b[0] + b[2])) / 2,
+        oy = (h - scale * (b[1] + b[3])) / 2;
+      p.world = ([x, y]) => [ox + scale * x, oy + scale * y];
+      p.scale = scale;
+      bg.width = w;
+      bg.height = h;
+      const c = bg.getContext('2d'),
+        g = c.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#202b30');
+      g.addColorStop(0.65, '#303e42');
+      g.addColorStop(1, '#253136');
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+      const [o, x, z] = floor[view()];
+      const grid = (a, b) =>
+        p.world([0, 1].map((k) => o[k] + a * (x[k] - o[k]) + b * (z[k] - o[k])));
+      c.strokeStyle = 'rgba(195,206,196,.09)';
+      c.lineWidth = 1;
+      c.beginPath();
+      for (let k = -14; k <= 14; k++) {
+        c.moveTo(...grid(-14, k));
+        c.lineTo(...grid(14, k));
+        c.moveTo(...grid(k, -14));
+        c.lineTo(...grid(k, 14));
+      }
+      c.stroke();
+      c.strokeStyle = 'rgba(235,194,132,.40)';
+      c.lineWidth = 1.3;
+      for (const a of [-0.55, 0.55])
+        for (const b of [-0.62, 0.62]) {
+          c.beginPath();
+          c.moveTo(...grid(a * 0.75, b));
+          c.lineTo(...grid(a, b));
+          c.lineTo(...grid(a, b * 0.8));
+          c.stroke();
+        }
+      const fog = c.createLinearGradient(0, 0, 0, h);
+      fog.addColorStop(0, 'rgba(24,32,36,.98)');
+      fog.addColorStop(0.44, 'rgba(32,43,48,.88)');
+      fog.addColorStop(0.73, 'rgba(36,46,51,0)');
+      c.fillStyle = fog;
+      c.fillRect(0, 0, w, h);
+    }
+    function layout() {
+      for (const p of panes) {
+        p.canvas.width = Math.max(1, p.canvas.clientWidth);
+        p.canvas.height = Math.max(1, p.canvas.clientHeight);
+        background(p);
+      }
+      draw();
+    }
+    function paint(p, i) {
+      const { canvas, context: c, world, scale, sheet, images } = p;
+      const [page, x, y, w, h, dx, dy, marks] = sheet.frames[i];
+      const take = takes[p.index];
+      c.drawImage(p.bg, 0, 0);
+      for (const mark of marks.slice(0, take.feet)) {
+        const opacity = 0.48 * Math.max(0.1, 1 - mark[2] * 6);
+        c.fillStyle = 'rgba(7,11,13,' + opacity + ')';
+        c.beginPath();
+        c.ellipse(...world(mark), ppm * scale * 0.172, ppm * scale * 0.059, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+      if ($('trail').checked && sockets.length) {
+        const from = Math.max(0, i - Math.ceil(fps * 0.175));
+        for (let n = from + 1; n <= i; n++) {
+          const point = (j) => world(sheet.frames[j][7][take.feet]);
+          c.strokeStyle = 'rgba(250,194,115,' + (n - from) / (i - from) + ')';
+          c.lineWidth = 1.8;
+          c.beginPath();
+          c.moveTo(...point(n - 1));
+          c.lineTo(...point(n));
+          c.stroke();
+        }
+      }
+      c.imageSmoothingEnabled = false;
+      if ($('mono').checked) c.filter = 'brightness(0) invert(94%)';
+      // Reconstruct the source cell first. Rounding an independently cropped
+      // rectangle at fractional zoom can jitter the planted foot by a pixel.
+      const cell = p.tile.getContext('2d');
+      cell.clearRect(0, 0, size, size);
+      cell.drawImage(images[page], x, y, w, h, dx, dy, w, h);
+      const [a, b] = world([0, 0]);
+      c.drawImage(
+        p.tile,
+        Math.round(a),
+        Math.round(b),
+        Math.round(size * scale),
+        Math.round(size * scale),
+      );
+      c.filter = 'none';
+    }
+    function draw() {
+      if (!ready) return;
+      const frame = counter();
+      for (const p of panes) paint(p, frame);
+      $('seek').value = elapsed;
+      $('stamp').textContent = time(elapsed) + ' / ' + time(duration);
+      const active = chapters.findLastIndex((c) => c.ms <= elapsed);
+      beats.forEach((b, i) => b.classList.toggle('active', i === active));
+    }
+    function stop() {
+      cancelAnimationFrame(request);
+      playing = false;
+      $('play').textContent = elapsed >= duration ? 'Replay' : 'Play';
+    }
+    function seek(ms) {
+      elapsed = Math.min(duration, Math.max(0, ms));
+      stop();
+      draw();
+    }
+    function toggle() {
+      if (!ready) return;
+      if (playing) return stop();
+      if (elapsed >= duration) elapsed = 0;
+      playing = true;
+      $('play').textContent = 'Pause';
+      start = performance.now();
+      const tick = (now) => {
+        elapsed += Math.max(0, now - start) * Number($('speed').value);
+        start = now;
+        if (elapsed >= duration) {
+          if ($('loop').checked) elapsed %= duration;
+          else return seek(duration);
+        }
+        draw();
+        request = requestAnimationFrame(tick);
+      };
+      request = requestAnimationFrame(tick);
+    }
+    function configure() {
+      const blind = mode() === 'blind';
+      $('trial').hidden = !blind;
+      if (!blind) $('response').textContent = '';
+      for (const [i, p] of panes.entries()) {
+        const t = takes[p.index];
+        p.tag.textContent = blind && phase ? ['X', 'Y'][i] : ['A', 'B'][i];
+        p.select.hidden = blind || (i === 1 && mode() !== 'pair');
+        p.select.replaceChildren();
+        if (!p.select.hidden) {
+          const options =
+            mode() === 'pair'
+              ? takes.map((t) => label(t.person) + ' · ' + label(t.style))
+              : mode() === 'style'
+                ? styles.map(label)
+                : people.map(label);
+          options.forEach((s, n) => p.select.add(new Option(s, n)));
+          p.select.value =
+            mode() === 'pair'
+              ? p.index
+              : mode() === 'style'
+                ? styles.indexOf(t.style)
+                : people.indexOf(t.person);
+        }
+        p.name.textContent = blind
+          ? label(t.style)
+          : mode() === 'pair'
+            ? ''
+            : label(mode() === 'person' ? t.style : t.person);
+      }
+    }
+    async function refresh(play = false) {
+      const call = ++serial;
+      stop();
+      ready = false;
+      configure();
+      $('play').disabled = true;
+      $('status').textContent = 'Loading drawings…';
+      try {
+        const shared = new Map();
+        for (const p of panes) {
+          p.sheet = takes[p.index].sheets[view()];
+          p.images = [];
+          for (const file of p.sheet.pages) {
+            if (!shared.has(file)) {
+              const img = new Image();
+              img.src = file;
+              shared.set(file, img);
+            }
+            p.images.push(shared.get(file));
+          }
+        }
+        for (const img of shared.values()) {
+          await img.decode();
+          if (call !== serial) return;
+        }
+        ready = true;
+        $('play').disabled = false;
+        $('status').textContent =
+          mode() === 'blind'
+            ? 'Compare the free hand, timing and recovery.'
+            : 'Both takes share one clock. Select a passage to pause at its start.';
+        layout();
+        if (play) toggle();
+      } catch {
+        if (call === serial)
+          $('status').textContent =
+            'A sheet could not load. Keep index.html beside its original PNG files.';
+      }
+    }
+    function pair(value) {
+      if (mode() === 'style') panes.forEach((p, i) => (p.index = find(people[i], styles[value])));
+      if (mode() === 'person') panes.forEach((p, i) => (p.index = find(people[value], styles[i])));
+      refresh(playing);
+    }
+    function trialMode(test) {
+      phase = test ? 1 : 0;
+      if (!test) {
+        lesson = Math.random() < 0.5 ? people : people.slice().reverse();
+        trial = Math.random() < 0.5 ? 0 : 1;
+      }
+      correct = test && Math.random() < 0.5 ? 1 : 0;
+      panes.forEach(
+        (p, i) => (p.index = find(lesson[(i + correct) % 2], styles[test ? 1 - trial : trial])),
+      );
+      $('response').textContent = '';
+      $('question').textContent = test
+        ? 'Both men changed styles. Which one was A?'
+        : 'Learn A and B doing the same passage. Switch styles when ready.';
+      $('swap').hidden = test;
+      for (const k of ['chooseX', 'chooseY', 'unsure']) {
+        $(k).hidden = !test;
+        $(k).disabled = false;
+      }
+      elapsed = 0;
+      refresh(false);
+    }
+    function reveal(i) {
+      if (!ready) return;
+      stop();
+      const result =
+        i === 2 ? 'Uncertain. ' : i === correct ? 'Matched. ' : 'Different performer. ';
+      $('response').textContent =
+        result +
+        'A is ' +
+        ['X', 'Y'][correct] +
+        '. ' +
+        panes
+          .map(
+            (p) =>
+              p.tag.textContent +
+              ' · ' +
+              label(takes[p.index].person) +
+              '. ' +
+              (takes[p.index].note || ''),
+          )
+          .join('  ');
+      for (const k of ['chooseX', 'chooseY', 'unsure']) $(k).disabled = true;
+    }
+    $('swap').onclick = () => trialMode(true);
+    $('again').onclick = () => trialMode(false);
+    ['chooseX', 'chooseY', 'unsure'].forEach((k, i) => ($(k).onclick = () => reveal(i)));
+    $('mode').onchange = () => {
+      if (mode() === 'blind') return trialMode(false);
+      if (mode() === 'pair') panes.forEach((p, i) => (p.index = i % takes.length));
+      pair(0);
+    };
+    panes.forEach(
+      (p) =>
+        (p.select.onchange = () => {
+          const n = Number(p.select.value);
+          if (mode() === 'pair') p.index = n;
+          pair(n);
+        }),
+    );
+    $('angle').onchange = () => refresh(playing);
+    $('mono').onchange = $('trail').onchange = draw;
+    $('native').onchange = layout;
+    $('play').onclick = toggle;
+    $('seek').oninput = () => seek(Number($('seek').value));
+    $('prev').onclick = () => seek(((counter() - 1) * 1000) / fps);
+    $('next').onclick = () => seek(((counter() + 1) * 1000) / fps);
+    document.addEventListener('keydown', (e) => {
+      if (e.target.matches('button,select,input,a') || e.altKey || e.ctrlKey || e.metaKey) return;
+      const b = { ArrowRight: 'next', ArrowLeft: 'prev', ' ': 'play' }[e.key];
+      if (b) {
+        e.preventDefault();
+        $(b).click();
+      }
+    });
+    window.addEventListener('resize', layout);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+    });
+    layout();
+    refresh(!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden);
+  </script>
+</html>

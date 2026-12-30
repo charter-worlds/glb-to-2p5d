@@ -1,24 +1,24 @@
 import type { SiteConfig } from '@mcptoolshop/site-theme';
 
 const repoUrl = 'https://github.com/charter-worlds/glb-to-2p5d';
-const release = repoUrl + '/releases/tag/v1.0.2';
+const release = repoUrl + '/releases/tag/v1.0.3';
 
 export const config = {
   title: 'glb-to-2p5d · Orthographic sprites from GLB',
-  description: 'Offline orthographic sprite sheets with aligned relighting layers from self-contained GLB scenes',
+  description: 'Bake eight-view sprites from GLB, edit rigged poses and export verified sheets and sockets for Godot',
   logoBadge: 'G',
   brandName: 'glb-to-2p5d',
   repoUrl,
   handbookUrl: 'handbook/',
   packageUrl: release,
-  packageLabel: 'v1.0.2',
+  packageLabel: 'v1.0.3',
   footerText: 'MIT · Built by <a href="https://mcp-tool-shop.github.io/">MCP Tool Shop</a>',
   hero: {
     badge: 'Offline sprite baker',
-    headline: 'One model.',
-    headlineAccent: 'Eight directions.',
-    description: 'Turn a GLB into sprite sheets for Godot and other engines. Every pose shares the same scale and pivot. Rotate the cargo case to see how the handle lines up.',
-    primaryCta: { href: 'handbook/getting-started/', label: 'Bake your first sheet' },
+    headline: 'Keep the rig.',
+    headlineAccent: 'Bake eight views.',
+    description: 'Turn an animated GLB into sprite sheets. Follow the handle as the lid opens, save a pose for Sprite Motion and export the finished frames for Godot.',
+    primaryCta: { href: 'poses/', label: 'Try pose review' },
     secondaryCta: { href: 'handbook/', label: 'Read the Handbook' },
   },
   sections: [
@@ -26,10 +26,12 @@ export const config = {
       kind: 'code-cards',
       id: 'workflow',
       title: 'Try the case',
-      subtitle: 'Install v1.0.2 from GitHub, then unpack the example and run these commands inside its example directory.',
+      subtitle: 'Install v1.0.3 from GitHub. Unpack the example, run these commands inside its example directory and open preview/index.html.',
       cards: [
         { title: 'Check the clip', code: 'glb-to-2p5d inspect case.glb' },
-        { title: 'Render the eight poses', code: 'glb-to-2p5d bake case.glb --plan case-plan.json --out my-pack' },
+        { title: 'Keep an editable copy', code: 'glb-to-2p5d bake case.glb --plan case-plan.json --keep-rig --out editable' },
+        { title: 'Inspect the handle', code: 'glb-to-2p5d review editable --out preview' },
+        { title: 'Export game assets', code: 'glb-to-2p5d deliver editable --out game' },
       ],
     },
   ],
