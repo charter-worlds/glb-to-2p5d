@@ -7,7 +7,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -23,7 +23,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -39,7 +39,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
@@ -58,7 +58,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -74,7 +74,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -90,7 +90,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -106,7 +106,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -122,7 +122,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
@@ -142,7 +142,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -166,21 +166,31 @@
       },
       {
         "commits": 1,
-        "lines": 26,
+        "lines": 30,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 3,
+        "commits": 1,
+        "lines": 48,
+        "path": ".github/workflows/codeql.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": ".github/workflows/dependency-review.yml"
+      },
+      {
+        "commits": 1,
         "lines": 61,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 2,
-        "lines": 42,
+        "commits": 1,
+        "lines": 40,
         "path": ".github/workflows/release.yml"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 11,
         "path": ".gitignore"
       },
@@ -190,7 +200,12 @@
         "path": "AGENTS.md"
       },
       {
-        "commits": 4,
+        "commits": 1,
+        "lines": 16,
+        "path": "ART.md"
+      },
+      {
+        "commits": 1,
         "lines": 50,
         "path": "CHANGELOG.md"
       },
@@ -200,63 +215,93 @@
         "path": "LICENSE"
       },
       {
-        "commits": 4,
-        "lines": 111,
+        "commits": 1,
+        "lines": 63,
         "path": "README.es.md"
       },
       {
-        "commits": 4,
-        "lines": 103,
+        "commits": 1,
+        "lines": 63,
         "path": "README.fr.md"
       },
       {
-        "commits": 4,
-        "lines": 109,
+        "commits": 1,
+        "lines": 63,
         "path": "README.hi.md"
       },
       {
-        "commits": 4,
-        "lines": 111,
+        "commits": 1,
+        "lines": 63,
         "path": "README.it.md"
       },
       {
-        "commits": 4,
-        "lines": 113,
+        "commits": 1,
+        "lines": 63,
         "path": "README.ja.md"
       },
       {
-        "commits": 4,
-        "lines": 101,
+        "commits": 1,
+        "lines": 63,
         "path": "README.md"
       },
       {
-        "commits": 4,
-        "lines": 109,
+        "commits": 1,
+        "lines": 63,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 4,
-        "lines": 109,
+        "commits": 1,
+        "lines": 63,
         "path": "README.zh.md"
       },
       {
-        "commits": 4,
-        "lines": 42,
+        "commits": 1,
+        "lines": 16,
         "path": "SCORECARD.md"
       },
       {
-        "commits": 3,
-        "lines": 11,
+        "commits": 1,
+        "lines": 9,
         "path": "SECURITY.md"
       },
       {
-        "commits": 2,
-        "lines": 77,
+        "commits": 1,
+        "lines": 71,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 4,
-        "lines": 610,
+        "commits": 1,
+        "lines": 59,
+        "path": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "atlas/boundaries.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 368,
+        "path": "atlas/page.json"
+      },
+      {
+        "commits": 1,
+        "lines": 761,
+        "path": "atlas/statistics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 5648,
+        "path": "atlas/structure.json"
+      },
+      {
+        "commits": 1,
+        "lines": 590,
         "path": "docs/guide.md"
       },
       {
@@ -300,8 +345,8 @@
         "path": "examples/case.js"
       },
       {
-        "commits": 4,
-        "lines": 64,
+        "commits": 1,
+        "lines": 44,
         "path": "examples/demo.js"
       },
       {
@@ -310,33 +355,38 @@
         "path": "examples/motions.json"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 74,
         "path": "integrations/godot/orthographic_pack.gd"
       },
       {
-        "commits": 4,
-        "lines": 676,
+        "commits": 1,
+        "lines": 664,
         "path": "package-lock.json"
       },
       {
-        "commits": 4,
-        "lines": 73,
+        "commits": 1,
+        "lines": 59,
         "path": "package.json"
       },
       {
-        "commits": 2,
-        "lines": 38,
+        "commits": 1,
+        "lines": 65,
+        "path": "scripts/verify-pack.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 6676,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 29,
+        "commits": 1,
+        "lines": 26,
         "path": "site/package.json"
       },
       {
@@ -345,28 +395,28 @@
         "path": "site/public/favicon.svg"
       },
       {
-        "commits": 2,
-        "lines": 153,
+        "commits": 1,
+        "lines": 151,
         "path": "site/scripts/check-viewer.mjs"
       },
       {
-        "commits": 2,
-        "lines": 53,
+        "commits": 1,
+        "lines": 43,
         "path": "site/scripts/check.mjs"
       },
       {
-        "commits": 2,
-        "lines": 67,
+        "commits": 1,
+        "lines": 63,
         "path": "site/scripts/coverage.mjs"
       },
       {
-        "commits": 3,
-        "lines": 30,
+        "commits": 1,
+        "lines": 28,
         "path": "site/scripts/sample.mjs"
       },
       {
         "commits": 1,
-        "lines": 95,
+        "lines": 96,
         "path": "site/src/components/CaseViewer.astro"
       },
       {
@@ -385,7 +435,7 @@
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 54,
         "path": "site/src/content/docs/handbook/animation.md"
       },
@@ -395,17 +445,17 @@
         "path": "site/src/content/docs/handbook/framing.md"
       },
       {
-        "commits": 3,
-        "lines": 60,
+        "commits": 1,
+        "lines": 44,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 3,
-        "lines": 55,
+        "commits": 1,
+        "lines": 51,
         "path": "site/src/content/docs/handbook/godot.md"
       },
       {
-        "commits": 3,
+        "commits": 1,
         "lines": 26,
         "path": "site/src/content/docs/handbook/index.md"
       },
@@ -415,13 +465,13 @@
         "path": "site/src/content/docs/handbook/layers.md"
       },
       {
-        "commits": 2,
-        "lines": 82,
+        "commits": 1,
+        "lines": 80,
         "path": "site/src/content/docs/handbook/library.md"
       },
       {
-        "commits": 3,
-        "lines": 77,
+        "commits": 1,
+        "lines": 75,
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
@@ -430,13 +480,13 @@
         "path": "site/src/content/docs/handbook/rig.md"
       },
       {
-        "commits": 3,
-        "lines": 57,
+        "commits": 1,
+        "lines": 53,
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 3,
-        "lines": 62,
+        "commits": 1,
+        "lines": 38,
         "path": "site/src/site-config.ts"
       },
       {
@@ -460,8 +510,8 @@
         "path": "src/attach.js"
       },
       {
-        "commits": 3,
-        "lines": 325,
+        "commits": 1,
+        "lines": 187,
         "path": "src/bake.js"
       },
       {
@@ -475,8 +525,8 @@
         "path": "src/checks.js"
       },
       {
-        "commits": 3,
-        "lines": 303,
+        "commits": 1,
+        "lines": 265,
         "path": "src/cli.js"
       },
       {
@@ -486,7 +536,7 @@
       },
       {
         "commits": 1,
-        "lines": 162,
+        "lines": 179,
         "path": "src/deliver.js"
       },
       {
@@ -505,18 +555,18 @@
         "path": "src/drive.js"
       },
       {
-        "commits": 2,
-        "lines": 168,
+        "commits": 1,
+        "lines": 173,
         "path": "src/library.js"
       },
       {
         "commits": 1,
-        "lines": 481,
+        "lines": 522,
         "path": "src/match.html"
       },
       {
-        "commits": 2,
-        "lines": 370,
+        "commits": 1,
+        "lines": 318,
         "path": "src/model.js"
       },
       {
@@ -525,18 +575,18 @@
         "path": "src/morphs.js"
       },
       {
-        "commits": 2,
-        "lines": 148,
+        "commits": 1,
+        "lines": 130,
         "path": "src/pack.js"
       },
       {
         "commits": 1,
-        "lines": 105,
+        "lines": 107,
         "path": "src/paint.js"
       },
       {
         "commits": 1,
-        "lines": 384,
+        "lines": 385,
         "path": "src/passage.js"
       },
       {
@@ -545,8 +595,8 @@
         "path": "src/pins.js"
       },
       {
-        "commits": 3,
-        "lines": 302,
+        "commits": 1,
+        "lines": 298,
         "path": "src/plan.js"
       },
       {
@@ -556,32 +606,32 @@
       },
       {
         "commits": 1,
-        "lines": 1011,
+        "lines": 1063,
         "path": "src/probe.html"
       },
       {
         "commits": 1,
-        "lines": 133,
+        "lines": 137,
         "path": "src/probe.js"
       },
       {
-        "commits": 2,
-        "lines": 270,
+        "commits": 1,
+        "lines": 344,
         "path": "src/raster.js"
       },
       {
-        "commits": 2,
-        "lines": 156,
+        "commits": 1,
+        "lines": 144,
         "path": "src/recipe.js"
       },
       {
         "commits": 1,
-        "lines": 751,
+        "lines": 776,
         "path": "src/rehearsal.html"
       },
       {
         "commits": 1,
-        "lines": 212,
+        "lines": 214,
         "path": "src/rehearse.js"
       },
       {
@@ -591,12 +641,12 @@
       },
       {
         "commits": 1,
-        "lines": 70,
+        "lines": 67,
         "path": "src/review.js"
       },
       {
         "commits": 1,
-        "lines": 144,
+        "lines": 149,
         "path": "src/rig-view.html"
       },
       {
@@ -605,13 +655,13 @@
         "path": "src/rig.js"
       },
       {
-        "commits": 2,
-        "lines": 105,
+        "commits": 1,
+        "lines": 93,
         "path": "src/sprite-motion.js"
       },
       {
-        "commits": 2,
-        "lines": 73,
+        "commits": 1,
+        "lines": 69,
         "path": "src/storage.js"
       },
       {
@@ -620,8 +670,8 @@
         "path": "src/transmission.js"
       },
       {
-        "commits": 2,
-        "lines": 1156,
+        "commits": 1,
+        "lines": 1167,
         "path": "src/viewer.html"
       },
       {
@@ -640,8 +690,8 @@
         "path": "test/direct.test.js"
       },
       {
-        "commits": 3,
-        "lines": 97,
+        "commits": 1,
+        "lines": 93,
         "path": "test/godot.test.js"
       },
       {
@@ -675,13 +725,13 @@
         "path": "test/rehearse.test.js"
       },
       {
-        "commits": 2,
+        "commits": 1,
         "lines": 204,
         "path": "test/render.test.js"
       },
       {
         "commits": 1,
-        "lines": 447,
+        "lines": 449,
         "path": "test/rig.test.js"
       },
       {
@@ -698,16 +748,21 @@
         "commits": 1,
         "lines": 181,
         "path": "test/viewer.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 309,
+        "path": "test/wave-g9-remediation.test.js"
       }
     ]
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T06:45:29.463Z",
+  "generatedAt": "2027-01-02T16:04:12.327Z",
   "generatedFrom": {
-    "commit": "43520cac0e2a526319ce8a41a6a94ca38d4a364d"
+    "commit": "d9beba1ae019bc10892f57b4283ed9f3d5bfec2a"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -719,7 +774,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 28.5,
+    "appliedChangesetLimit": 30,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -728,16 +783,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-30T16:52:35-05:00",
-    "inScopeFiles": 114,
+    "headDate": "2027-01-02T07:17:52-05:00",
+    "inScopeFiles": 120,
     "pinnedStart": null,
-    "priorFloor": null,
-    "qualifyingCommits": 1,
+    "priorFloor": "fallen",
+    "qualifyingCommits": 0,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-03T21:52:35.000Z",
+    "since": "2026-07-06T12:17:52.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

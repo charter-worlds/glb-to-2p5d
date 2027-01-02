@@ -522,7 +522,9 @@
       $('guides').onchange = () => show();
       for (const [i, v] of views.entries()) {
         const button = document.createElement('button');
-        button.append(v.replaceAll('_', ' '), document.createElement('output'));
+        const angleOut = document.createElement('output');
+        angleOut.setAttribute('aria-live', 'off');
+        button.append(v.replaceAll('_', ' '), angleOut);
         button.onclick = () => {
           $('view').selectedIndex = i;
           $('view').onchange();
@@ -812,11 +814,12 @@
       if (!active) return;
       const { path, pin } = picked;
       const describe = (p) => 'Part ' + p.part + ' · Triangle ' + p.triangle;
-      $('pinNote').textContent = adding
+      const noteText = adding
         ? 'Change angle or frame if needed, then click the second point.'
         : describe(pin) +
           (other ? ' to ' + describe(other.pin) : '') +
           ' · Markers also appear through occluders.';
+      if ($('pinNote').textContent !== noteText) $('pinNote').textContent = noteText;
       const a = projectPin(path[frame], col);
       if (other) {
         const b = projectPin(other.path[frame], col);

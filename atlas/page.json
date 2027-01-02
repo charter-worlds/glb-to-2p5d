@@ -41,16 +41,65 @@
     }
   ],
   "changes": {
-    "first": true
+    "fileCounts": {
+      "added": 1,
+      "assigned": 0,
+      "changed": 5,
+      "moved": 0,
+      "parts": 3,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "landing",
+        "sentence": "site/src/components/CaseViewer.astro is now also read by test/inspection-a11y.test.js.",
+        "subjects": [
+          "site/src/components/CaseViewer.astro",
+          "test/inspection-a11y.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/styles/starlight-custom.css is now read by test/wave-g9-remediation.test.js.",
+        "subjects": [
+          "site/src/styles/starlight-custom.css",
+          "test/wave-g9-remediation.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "src/match.html is now also read by test/inspection-a11y.test.js.",
+        "subjects": [
+          "src/match.html",
+          "test/inspection-a11y.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 4 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "counts",
+        "sentence": "1 file added and 5 changed content, across 3 parts.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "43520cac0e2a526319ce8a41a6a94ca38d4a364d",
+      "generatedAt": "2027-01-02T06:45:29.463Z"
+    },
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "43520cac0e2a526319ce8a41a6a94ca38d4a364d",
-  "defaultBranch": "fix/g9-glb-to-2p5d",
-  "derived": "9 parts, mostly JavaScript (53 files), HTML (5), Astro (4), CSS (2), TypeScript (2), GDScript (1) and Python (1). Work enters through 6 doors; CI and Handbook and coverage each reach 4 parts, and CI is followed because it comes first by name. It publishes a package to npm, chosen at run time. It deploys a site to GitHub Pages. People run glb-to-2p5d.",
+  "commit": "d9beba1ae019bc10892f57b4283ed9f3d5bfec2a",
+  "defaultBranch": "main",
+  "derived": "9 parts, mostly JavaScript (54 files), HTML (5), Astro (4), CSS (2), TypeScript (2), GDScript (1) and Python (1). Work enters through 6 doors; CI and Handbook and coverage each reach 4 parts, and CI is followed because it comes first by name. It publishes a package to npm, chosen at run time. It deploys a site to GitHub Pages. People run glb-to-2p5d.",
   "doors": [
     {
       "checks": [],
@@ -80,7 +129,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 16
+          "files": 17
         }
       ],
       "runs": [
@@ -90,7 +139,7 @@
         "test/"
       ],
       "runsCount": 4,
-      "runsMore": 16,
+      "runsMore": 17,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -120,7 +169,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "examples",
@@ -143,7 +192,7 @@
         "test/"
       ],
       "runsCount": 7,
-      "runsMore": 20,
+      "runsMore": 21,
       "sends": [
         "deploys the site on a push to main or by hand"
       ],
@@ -186,7 +235,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "examples",
@@ -299,7 +348,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T06:45:29.463Z",
+  "generatedAt": "2027-01-02T16:04:12.327Z",
   "limits": [
     "5 imports could not be resolved: `test/checks.test.js` imports a path built at run time; `test/direct.test.js` imports a path built at run time; `test/rehearse.test.js` imports a path built at run time; and 2 more.",
     "10 reads use paths built at run time and are not named here.",
@@ -309,7 +358,7 @@
     "2 writes and 1 read go to a temporary directory, not to this repository.",
     "2 reads go to the directory the command is run in (site/), not to this repository.",
     "2 commands are built at run time and not followed, all of them in tests.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -339,7 +388,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 16,
+  "testFiles": 17,
   "testedBy": {
     "examples": 14,
     "integrations": 0,

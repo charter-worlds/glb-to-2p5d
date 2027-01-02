@@ -1,19 +1,23 @@
 # glb-to-2p5d: how it works
 
-Mapped at 2027-01-02 from commit 43520ca by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit d9beba1 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly JavaScript (53 files), HTML (5), Astro (4), CSS (2), TypeScript (2), GDScript (1) and Python (1). Work enters through 6 doors; CI and Handbook and coverage each reach 4 parts, and CI is followed because it comes first by name. It publishes a package to npm, chosen at run time. It deploys a site to GitHub Pages. People run glb-to-2p5d.
+9 parts, mostly JavaScript (54 files), HTML (5), Astro (4), CSS (2), TypeScript (2), GDScript (1) and Python (1). Work enters through 6 doors; CI and Handbook and coverage each reach 4 parts, and CI is followed because it comes first by name. It publishes a package to npm, chosen at run time. It deploys a site to GitHub Pages. People run glb-to-2p5d.
 
-## What changed since the last map
+## What changed since 2027-01-02 (43520ca)
 
-This is the first map.
+- site/src/components/CaseViewer.astro is now also read by test/inspection-a11y.test.js.
+- site/src/styles/starlight-custom.css is now read by test/wave-g9-remediation.test.js.
+- src/match.html is now also read by test/inspection-a11y.test.js.
+- And 4 more new writers and readers of places.
+- 1 file added and 5 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main. Runs examples/demo.js, scripts/verify-pack.mjs, src/cli.js and 16 more.
-2. **Handbook and coverage.** On a pull request; on a push to main; or by hand. Runs site/scripts/check-viewer.mjs, site/scripts/check.mjs, site/scripts/coverage.mjs and 20 more.
+1. **CI.** On a pull request; on a push to main. Runs examples/demo.js, scripts/verify-pack.mjs, src/cli.js and 17 more.
+2. **Handbook and coverage.** On a pull request; on a push to main; or by hand. Runs site/scripts/check-viewer.mjs, site/scripts/check.mjs, site/scripts/coverage.mjs and 21 more.
 3. **npm release.** By hand. On main, it runs src/cli.js and test/.
 4. **CodeQL.** On a pull request to main; on a push to main; on a schedule (`41 6 * * 1`), Monday at 06:41 UTC; or by hand. Runs no file this map can see.
 5. **Dependency Review.** On a pull request. Runs no file this map can see.
@@ -30,7 +34,7 @@ CI writes only to out/, which is not tracked.
 
 ## The other doors
 
-**Handbook and coverage** runs site/scripts/check-viewer.mjs, site/scripts/check.mjs, site/scripts/coverage.mjs and 20 more, reaches examples and src, writes to dist/ and site/dist/, which are not tracked, runs git, and deploys the site on a push to main or by hand.
+**Handbook and coverage** runs site/scripts/check-viewer.mjs, site/scripts/check.mjs, site/scripts/coverage.mjs and 21 more, reaches examples and src, writes to dist/ and site/dist/, which are not tracked, runs git, and deploys the site on a push to main or by hand.
 
 **npm release** runs src/cli.js and test/ on main, reaches examples, and publishes a package to npm, chosen at run time, on main.
 
@@ -89,6 +93,6 @@ Read those in order to follow one pull request end to end.
 - 2 writes and 1 read go to a temporary directory, not to this repository.
 - 2 reads go to the directory the command is run in (site/), not to this repository.
 - 2 commands are built at run time and not followed, all of them in tests.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
