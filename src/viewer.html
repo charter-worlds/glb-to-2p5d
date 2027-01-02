@@ -14,9 +14,33 @@
       --panel: #182226;
       --key: #a8eace;
       --muted: #a4b5bb;
-      --line: #344348;
+      --line: #6c848d;
       --ink: #f2f4ee;
       --warm: #f5c27c;
+    }
+    .skip-link {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .skip-link:focus {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      z-index: 100;
+      background: var(--key);
+      color: var(--base);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
     }
     * {
       box-sizing: border-box;
@@ -500,10 +524,14 @@
       #time {
         width: 100%;
         flex-basis: 100%;
-        order: -1;
       }
       .transport select {
         padding-inline: 3px;
+      }
+    }
+    @media (max-width: 480px) {
+      #panes.pair {
+        grid-template-columns: 1fr;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,6 +540,7 @@
       }
     }
   </style>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <div class="row brand">
       <svg
@@ -528,7 +557,7 @@
     </div>
     <div class="row"><small id="total"></small><a href="library.json">Library JSON</a></div>
   </header>
-  <main>
+  <main id="main-content">
     <aside aria-label="Browse takes">
       <h1 id="title"></h1>
       <input
@@ -600,7 +629,7 @@
         ><button id="prev" aria-label="Previous frame">‹</button>
         <button id="next" aria-label="Next frame">›</button>
         <input id="time" type="range" min="0" max="1000" value="0" step="1" aria-label="Timeline" />
-        <output id="readout"></output>
+        <output id="readout" aria-live="off"></output>
         <select id="speed" aria-label="Speed">
           <option value=".25">¼×</option>
           <option value=".5">½×</option>

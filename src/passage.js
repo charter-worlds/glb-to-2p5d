@@ -4,7 +4,7 @@ import { plan } from './plan.js';
 import { clipWriter } from './clip-writer.js';
 import { contacts } from './plant.js';
 import { checkId } from './recipe.js';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 
 export function fields(obj, keys) {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj))
@@ -242,6 +242,7 @@ export async function compose(source, score, file) {
     takes.length * rate * duration > 100000000
   )
     throw Error('Check duration, sample rate or take count');
+  if ((await stat(source)).size > 256 * 1024 ** 2) throw Error('GLB exceeds 256 MiB');
   const bytes = await readFile(source);
   if (score.source !== hash(bytes)) throw Error('Passage source SHA-256 mismatch');
   const model = await loadModel(source);

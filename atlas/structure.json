@@ -1,0 +1,5648 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "5517e24408015721728644782d5958cc718439f36771b4b32dd59a1d337fbdcd",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "8d75bdad637f0d91fcec719d916d28df6bce32669d4b18d58aa9fcc7adfe3573",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "2c65ff41c83d9af41e1051ebecdbe3d43e05cf210ed52824e94d413c5825c1c0",
+          "path": ".github/workflows/codeql.yml"
+        },
+        {
+          "hash": "817968b54f3b8b01c930306efb521b32d81e204d0ab418ecf0cfee3d53020ebc",
+          "path": ".github/workflows/dependency-review.yml"
+        },
+        {
+          "hash": "6f5db24732ab0f5ff844f3e06dc4074aca55bd44474fc104b7d3b4db2f40970b",
+          "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "73e1897eda9bf2f824a78b05875fbcdc65a8480c29aeece470e010cd982a9655",
+          "path": ".github/workflows/release.yml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "e1376965c50920996b24fc068377acfc55ad83a39ba34b375cd7c4e958478569",
+          "path": "docs/guide.md"
+        },
+        {
+          "hash": "2eb9010e1ee70dd0df2337b7660e4117861f3c8ab9c56b580ec9b655b2cb3209",
+          "path": "docs/mark.svg"
+        },
+        {
+          "hash": "c506eeec72a38c2917d789766c8938bf0b6b8ec21ddde239e8775294606f5e91",
+          "path": "docs/turnaround.png"
+        }
+      ],
+      "globs": [
+        "docs/**"
+      ],
+      "importConfidence": "full",
+      "name": "docs",
+      "origin": "authored",
+      "role": "data",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "e16fa8ecf52218afde40e0f5a443708a13873719171df8513cc598f661c73ed9",
+          "path": "examples/actor.json"
+        },
+        {
+          "exports": [
+            "check",
+            "fit"
+          ],
+          "failurePaths": [
+            {
+              "in": "check",
+              "kind": "raise",
+              "line": 20
+            }
+          ],
+          "hash": "bc94309e61ee42bbeae9cd2dbb2b7fa8943a6bb6f518cffef2b6f65c1281e88a",
+          "path": "examples/armature-fit.py"
+        },
+        {
+          "hash": "aeadafb7dc83b671447a2a93120fc51336fb601a68d0d6c3973abfb9b980821d",
+          "path": "examples/case-passage.json"
+        },
+        {
+          "hash": "cf8263f6c8e190c451a2c85fe6575c3af4eb6879a16611975c98d110f0267bd8",
+          "path": "examples/case-plan.json"
+        },
+        {
+          "hash": "2fb028c2a9fe3311ae48b7912597b9bd6c1a95f79b6523a94e84120a1b9b06b3",
+          "path": "examples/case-score.json"
+        },
+        {
+          "exports": [
+            "builder",
+            "makeCase"
+          ],
+          "hash": "0c54e24f9fe0c651cf8e4363272a76ebc21871bfe9114ef0be5d986d193d3a7c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                },
+                {
+                  "name": "Color"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "examples/case.js"
+        },
+        {
+          "hash": "f1d9c15169ddccb425d237b8995b074bbc2e01762032ed53b9928566d88eb344",
+          "importOrder": [
+            "examples/case-plan.json",
+            "examples/case-score.json",
+            "examples/case.js",
+            "src/library.js",
+            "src/review.js",
+            "src/deliver.js",
+            "src/bake.js",
+            "src/probe.js",
+            "src/model.js",
+            "src/direct.js",
+            "src/rehearse.js",
+            "examples/case-passage.json"
+          ],
+          "importsFiles": [
+            "examples/case-passage.json",
+            "examples/case-plan.json",
+            "examples/case-score.json",
+            "examples/case.js",
+            "src/bake.js",
+            "src/deliver.js",
+            "src/direct.js",
+            "src/library.js",
+            "src/model.js",
+            "src/probe.js",
+            "src/rehearse.js",
+            "src/review.js"
+          ],
+          "path": "examples/demo.js"
+        },
+        {
+          "hash": "80059bffc3297c92a911a7a574846c20ab595148d8700db5bdbd1a8cad59e083",
+          "path": "examples/motions.json"
+        }
+      ],
+      "globs": [
+        "examples/**"
+      ],
+      "importConfidence": "full",
+      "name": "examples",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 4,
+          "where": [
+            "caller"
+          ],
+          "writes": 0
+        },
+        {
+          "reads": 0,
+          "where": [
+            "temp"
+          ],
+          "writes": 2
+        }
+      ],
+      "outsideReads": 4,
+      "outsideWrites": 2,
+      "role": "code",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 14,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 1,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "load_lit",
+            "sample_pose",
+            "sample_time",
+            "socket_local"
+          ],
+          "hash": "ca7deea8724c0f6964ba666e34d14779ebe181b65e0514453354f52ffefbaf93",
+          "path": "integrations/godot/orthographic_pack.gd"
+        }
+      ],
+      "globs": [
+        "integrations/**"
+      ],
+      "importConfidence": "full",
+      "name": "integrations",
+      "origin": "authored",
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "ccc032c8dc74f18627b5a1f9291c4dc5d14b109a606443ac7667ff7aeb9f7a1b",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "38df9933824830caf3b33dfcef31d63fada143a43b1063dea39011619d73a721",
+          "path": "AGENTS.md"
+        },
+        {
+          "hash": "97f3312dba0e50debaaeae672b4c8a006fbb0587c4d6308289e703fe1e91ddee",
+          "path": "ART.md"
+        },
+        {
+          "hash": "51b37439f9e0fa57cb278f98a03056f8e9ef90420c28175252902f34893fdd7a",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "eb4d87e8ad095f9c0cfc1c8bd13910b695bd39bd5e5972064f8b5027df6a3bdc",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "d7e652443057ff0c64a048941251a3aa693eced6468087481f76e46be2b6f634",
+          "path": "README.es.md"
+        },
+        {
+          "hash": "118b567d8f53ee965aec69311f5d4918238e305b0d89fa97dbd6910175cd322b",
+          "path": "README.fr.md"
+        },
+        {
+          "hash": "813bf45f5219c3bb789ed117cda19fcab1ae6faa50baf43fbdcbdbe2c9e14d81",
+          "path": "README.hi.md"
+        },
+        {
+          "hash": "1b6c30af7b264862d106e9948d9c0d0e5edbfdb8d88d7efbfd34586dc27bdead",
+          "path": "README.it.md"
+        },
+        {
+          "hash": "14c54f32a5107212bafef434020af31474e7c607586e33a4cac1818bbbd263af",
+          "path": "README.ja.md"
+        },
+        {
+          "hash": "a7b30412d377ca08eb6d4768aa19d50f0e02879efee4713800d3ab57e940dbca",
+          "path": "README.md"
+        },
+        {
+          "hash": "94e29c70fb5ceb500a1f76f6634f441c1dda54af5dc81778399af6edf3c0e60f",
+          "path": "README.pt-BR.md"
+        },
+        {
+          "hash": "dc5ad00d93057a4bf3da8197f49e4f6e3623d3301f4dbd821ea4fda3ff782a66",
+          "path": "README.zh.md"
+        },
+        {
+          "hash": "314e479fb9e10980cd4e784ebcb839e5a8d9e627ce0404a1922d727f26254ad8",
+          "path": "SCORECARD.md"
+        },
+        {
+          "hash": "b6d769a3198718185553fe7cc73384069dcec388ea461432d26134f7b852880e",
+          "path": "SECURITY.md"
+        },
+        {
+          "hash": "0d7f130146c90c6e2fc17e64debcc12500204fed14a19743b1b3d008eb121236",
+          "path": "SHIP_GATE.md"
+        },
+        {
+          "hash": "33dd435d741b40ff2b27d5af445a788de1f68751260245b92260b910b21898c3",
+          "path": "THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "hash": "c5f1bd34736ab441af22351b5b950719af7a0ab789119128e268037fbd21c6bd",
+          "path": "package-lock.json"
+        },
+        {
+          "hash": "2eda797c4afaedced7ca2ba217e65664f2ecd12d27a36f8701a66df369e7b5b9",
+          "path": "package.json"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 1,
+      "testedByScript": true,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "93bfd09847f755d6054df9966f362401107d1fc1ea4eedfd4f9e29147abca365",
+          "path": "scripts/verify-pack.mjs"
+        }
+      ],
+      "globs": [
+        "scripts/**"
+      ],
+      "importConfidence": "full",
+      "name": "scripts",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "temp"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 1,
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 2,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "03f44b6ce2a63a606865f61426912be7a22e2cb2a71dd57913d9a66b8c53b7c4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
+          "path": "site/astro.config.mjs"
+        },
+        {
+          "hash": "0faea627ee6bae610adf2d8efdd8a2a8d6da05dc4c80dbf3cdbbc16064c27361",
+          "path": "site/package-lock.json"
+        },
+        {
+          "hash": "71acc059a2f74fe4f935b9d3ff466271800062b3e9c941b8d17264a80c9cdaf8",
+          "path": "site/package.json"
+        },
+        {
+          "hash": "2eb9010e1ee70dd0df2337b7660e4117861f3c8ab9c56b580ec9b655b2cb3209",
+          "path": "site/public/favicon.svg"
+        },
+        {
+          "hash": "401a09a1b8de3a8a59bfd6838bd5b4ebdf45280a8117b214c50bafc672bbd7e7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "chromium"
+                }
+              ],
+              "purl": "pkg:npm/playwright-core",
+              "specifier": "playwright-core",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/library.js",
+            "src/repose.js"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/playwright-core"
+            }
+          ],
+          "path": "site/scripts/check-viewer.mjs"
+        },
+        {
+          "entry": "get",
+          "entryRule": 1,
+          "hash": "1033a1e0e5d7796ab546ce6df035d93ab726519fde47c8195bcf0e1f70890be9",
+          "importsFiles": [
+            "src/deliver.js"
+          ],
+          "path": "site/scripts/check.mjs",
+          "sequences": []
+        },
+        {
+          "entry": "ratio",
+          "entryRule": 1,
+          "hash": "908218ea43cfad76d987c913ef716d4e5b56999712ae942e66282e0a803fd039",
+          "path": "site/scripts/coverage.mjs",
+          "sequences": []
+        },
+        {
+          "hash": "84e920d1ca88286450a7f785e535ca2db5f26bf4b0544e72c0f3b746801e98fc",
+          "importOrder": [
+            "src/library.js",
+            "src/bake.js",
+            "src/review.js",
+            "src/deliver.js",
+            "src/rehearse.js",
+            "src/model.js",
+            "examples/case-passage.json",
+            "examples/case.js",
+            "examples/case-plan.json"
+          ],
+          "importsFiles": [
+            "examples/case-passage.json",
+            "examples/case-plan.json",
+            "examples/case.js",
+            "src/bake.js",
+            "src/deliver.js",
+            "src/library.js",
+            "src/model.js",
+            "src/rehearse.js",
+            "src/review.js"
+          ],
+          "path": "site/scripts/sample.mjs"
+        },
+        {
+          "hash": "efb744c3f6e13677823aef0cf3c15e2c022e0daf29abc5a8909cbbfdbfdb0465",
+          "path": "site/src/components/CaseViewer.astro"
+        },
+        {
+          "hash": "c99fcb2deb18aefc10f5dea9998860b9647d00f8664789de57856de4b98a22b7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/MarkdownContent.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "wrapAccessibleTablesHtml"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/accessible-tables",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/components/MarkdownContent.astro"
+        },
+        {
+          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
+        },
+        {
+          "constantOnly": true,
+          "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/content.config.ts"
+        },
+        {
+          "hash": "55225ca434be518d1c0b59d17d90f75e395de2c96802095caf053e75248fcd95",
+          "path": "site/src/content/docs/handbook/animation.md"
+        },
+        {
+          "hash": "cbca73538ec998de80ea6ea2489da2bd79145f5dc095ec95d2d7ea53d4bc6ac0",
+          "path": "site/src/content/docs/handbook/framing.md"
+        },
+        {
+          "hash": "9c0ea0549d7403e7ab6d9517ca9fd83d0da3373bea08767ba91247f634869a47",
+          "path": "site/src/content/docs/handbook/getting-started.md"
+        },
+        {
+          "hash": "4546056a1ae581041f489cf49b025fb35ea210ef8f2048fccd36cdf50033b1fa",
+          "path": "site/src/content/docs/handbook/godot.md"
+        },
+        {
+          "hash": "30fb855045f929c31c06c7fe594f8a053075b92ca3ca47b90eef6cb34a26238a",
+          "path": "site/src/content/docs/handbook/index.md"
+        },
+        {
+          "hash": "f767f25a9df21d64ee638eece4a8b39c5ace6903201f197c4ef3ee8e5ddac80b",
+          "path": "site/src/content/docs/handbook/layers.md"
+        },
+        {
+          "hash": "f522b2109dc7ce40f0e1fe1d4607ca3dbaf48f33c5517e7148ef7ca721d37e33",
+          "path": "site/src/content/docs/handbook/library.md"
+        },
+        {
+          "hash": "562b6752c6d10ba5d7cbeee1dff5c18191b9a789269c505e0d9ba7845ee42bc2",
+          "path": "site/src/content/docs/handbook/reference.md"
+        },
+        {
+          "hash": "087d679f99a4601af4c561b6b2d6474551e1e1a787ee4c3338ced6e0f87b9264",
+          "path": "site/src/content/docs/handbook/rig.md"
+        },
+        {
+          "hash": "cf9258043b319851eca32f7c803cc8f491a1874007df39759f49b89b6ae212c0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "site/src/styles/global.css",
+            "site/src/site-config.ts",
+            "site/src/components/CaseViewer.astro"
+          ],
+          "importsFiles": [
+            "site/src/components/CaseViewer.astro",
+            "site/src/site-config.ts",
+            "site/src/styles/global.css"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/pages/index.astro"
+        },
+        {
+          "hash": "9d67b90769325aea4c9b7fd51998dcfe2ea0eb6226a424f8f9cee87195570860",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/site-config.ts"
+        },
+        {
+          "hash": "8e9df74ff6a3df0d662a827ed3ca921334c0b53c88743e91579c7dbb4c3eec37",
+          "path": "site/src/styles/global.css"
+        },
+        {
+          "hash": "b6e56204f993cfccb004ab7c236fe00b53b17cef75c9cc61ce1e12b07554830e",
+          "path": "site/src/styles/starlight-custom.css"
+        },
+        {
+          "hash": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9",
+          "path": "site/tsconfig.json"
+        }
+      ],
+      "globs": [
+        "site/**"
+      ],
+      "importConfidence": "full",
+      "name": "site",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "caller"
+          ],
+          "writes": 1
+        },
+        {
+          "reads": 1,
+          "where": [
+            "cwd:site/"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 2,
+      "outsideWrites": 1,
+      "role": "site",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 7,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "src/cli.js"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "attach",
+            "localAnchors"
+          ],
+          "failurePaths": [
+            {
+              "in": "unique",
+              "kind": "throw",
+              "line": 10
+            },
+            {
+              "in": "verifyReference",
+              "kind": "throw",
+              "line": 21
+            },
+            {
+              "in": "verifyReference",
+              "kind": "throw",
+              "line": 29
+            },
+            {
+              "in": "verifyReference",
+              "kind": "throw",
+              "line": 40
+            },
+            {
+              "in": "verifyReference",
+              "kind": "throw",
+              "line": 51
+            },
+            {
+              "in": "localAnchors",
+              "kind": "throw",
+              "line": 66
+            },
+            {
+              "in": "localAnchors",
+              "kind": "throw",
+              "line": 69
+            },
+            {
+              "in": "localAnchors",
+              "kind": "throw",
+              "line": 85
+            },
+            {
+              "in": "attach",
+              "kind": "throw",
+              "line": 98
+            },
+            {
+              "in": "attach",
+              "kind": "throw",
+              "line": 99
+            },
+            {
+              "in": "attach",
+              "kind": "throw",
+              "line": 116
+            }
+          ],
+          "hash": "b99060601fc5cac604841e5a40a5114f772f3b741e636c832407fe90524158fb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Matrix4"
+                },
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/repose.js",
+            "src/rig.js",
+            "src/bake.js"
+          ],
+          "importsFiles": [
+            "src/bake.js",
+            "src/repose.js",
+            "src/rig.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/attach.js"
+        },
+        {
+          "exports": [
+            "bake",
+            "projectPoint",
+            "projectSockets",
+            "render",
+            "resolveSockets",
+            "sheet"
+          ],
+          "failurePaths": [
+            {
+              "in": "resolveSockets",
+              "kind": "throw",
+              "line": 30
+            },
+            {
+              "in": "bake",
+              "kind": "throw",
+              "line": 107
+            },
+            {
+              "in": "bake",
+              "kind": "throw",
+              "line": 108
+            },
+            {
+              "in": "bake",
+              "kind": "throw",
+              "line": 110
+            },
+            {
+              "in": "bake",
+              "kind": "throw",
+              "line": 113
+            }
+          ],
+          "hash": "8b40acdcbbe282d9f56a27b3db284fb2a918a1a4ed3cf810e366d5f0d3c6a375",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "REVISION"
+                },
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/paint.js",
+            "src/storage.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/sprite-motion.js",
+            "src/raster.js",
+            "src/transmission.js",
+            "src/drive.js",
+            "src/rig.js"
+          ],
+          "importsFiles": [
+            "src/drive.js",
+            "src/model.js",
+            "src/paint.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/rig.js",
+            "src/sprite-motion.js",
+            "src/storage.js",
+            "src/transmission.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/bake.js"
+        },
+        {
+          "exports": [
+            "visitCells"
+          ],
+          "failurePaths": [
+            {
+              "in": "visitCells",
+              "kind": "throw",
+              "line": 13
+            },
+            {
+              "in": "visitCells",
+              "kind": "throw",
+              "line": 19
+            },
+            {
+              "in": "visitCells",
+              "kind": "throw",
+              "line": 40
+            },
+            {
+              "in": "visitCells",
+              "kind": "throw",
+              "line": 43
+            },
+            {
+              "in": "visitCells",
+              "kind": "throw",
+              "line": 45
+            },
+            {
+              "in": "visitCells",
+              "kind": "throw",
+              "line": 49
+            },
+            {
+              "in": "visitCells",
+              "kind": "throw",
+              "line": 53
+            },
+            {
+              "in": "visitCells",
+              "kind": "throw",
+              "line": 60
+            }
+          ],
+          "hash": "34ede743360e37640e581789c85e4fbd851536f10db0b979072cc9e079592d60",
+          "path": "src/cells.js"
+        },
+        {
+          "exports": [
+            "motionChecks"
+          ],
+          "failurePaths": [
+            {
+              "in": "keys",
+              "kind": "throw",
+              "line": 17
+            },
+            {
+              "in": "keys",
+              "kind": "throw",
+              "line": 19
+            },
+            {
+              "in": "unique",
+              "kind": "throw",
+              "line": 24
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 31
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 33
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 46
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 66
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 71
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 76
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 88
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 92
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 96
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 99
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 104
+            },
+            {
+              "in": "bindingsFor",
+              "kind": "throw",
+              "line": 113
+            },
+            {
+              "in": "orientation",
+              "kind": "throw",
+              "line": 137
+            }
+          ],
+          "hash": "11fea55e89347c0549919524911e529c9555b57d9e1038e572dee78fc3c25444",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Matrix4"
+                },
+                {
+                  "name": "Quaternion"
+                },
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/bake.js",
+            "src/model.js",
+            "src/plan.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/checks.js"
+        },
+        {
+          "failurePaths": [
+            {
+              "kind": "throw",
+              "line": 94
+            },
+            {
+              "kind": "throw",
+              "line": 126
+            },
+            {
+              "kind": "throw",
+              "line": 127
+            },
+            {
+              "kind": "throw",
+              "line": 129
+            },
+            {
+              "kind": "throw",
+              "line": 135
+            },
+            {
+              "kind": "throw",
+              "line": 137
+            },
+            {
+              "kind": "throw",
+              "line": 139
+            },
+            {
+              "kind": "throw",
+              "line": 141
+            },
+            {
+              "kind": "throw",
+              "line": 146
+            },
+            {
+              "kind": "throw",
+              "line": 147
+            },
+            {
+              "kind": "throw",
+              "line": 151
+            },
+            {
+              "kind": "throw",
+              "line": 247
+            },
+            {
+              "kind": "catch",
+              "line": 248
+            }
+          ],
+          "hash": "d6f9ac5b9f515a4fab970cbe0dbef6b6e0e5b6a5348d1e8249c453ce4fd1bb8c",
+          "importOrder": [
+            "src/paint.js",
+            "src/storage.js",
+            "src/library.js",
+            "src/recipe.js",
+            "src/bake.js",
+            "src/model.js",
+            "src/probe.js",
+            "src/direct.js",
+            "src/rehearse.js",
+            "src/repose.js",
+            "src/attach.js",
+            "src/review.js",
+            "src/deliver.js"
+          ],
+          "importsFiles": [
+            "src/attach.js",
+            "src/bake.js",
+            "src/deliver.js",
+            "src/direct.js",
+            "src/library.js",
+            "src/model.js",
+            "src/paint.js",
+            "src/probe.js",
+            "src/recipe.js",
+            "src/rehearse.js",
+            "src/repose.js",
+            "src/review.js",
+            "src/storage.js"
+          ],
+          "path": "src/cli.js"
+        },
+        {
+          "exports": [
+            "clipWriter"
+          ],
+          "failurePaths": [
+            {
+              "in": "clipWriter",
+              "kind": "throw",
+              "line": 14
+            },
+            {
+              "in": "append",
+              "kind": "throw",
+              "line": 21
+            },
+            {
+              "in": "append",
+              "kind": "throw",
+              "line": 24
+            }
+          ],
+          "hash": "41faf02d9ccfc0cabeccf3dde0d9e15c75ef4d68cfe50f242a619f2d71b6de47",
+          "path": "src/clip-writer.js"
+        },
+        {
+          "exports": [
+            "checkRuntime",
+            "deliver"
+          ],
+          "failurePaths": [
+            {
+              "in": "extract",
+              "kind": "throw",
+              "line": 42
+            },
+            {
+              "in": "extract",
+              "kind": "throw",
+              "line": 56
+            },
+            {
+              "in": "deliver",
+              "kind": "throw",
+              "line": 77
+            },
+            {
+              "in": "deliver",
+              "kind": "throw",
+              "line": 84
+            },
+            {
+              "in": "checkPack",
+              "kind": "throw",
+              "line": 94
+            },
+            {
+              "in": "checkPack",
+              "kind": "throw",
+              "line": 96
+            },
+            {
+              "in": "checkPack",
+              "kind": "throw",
+              "line": 101
+            },
+            {
+              "in": "checkPack",
+              "kind": "throw",
+              "line": 140
+            },
+            {
+              "in": "checkPack",
+              "kind": "throw",
+              "line": 144
+            },
+            {
+              "in": "checkPack",
+              "kind": "throw",
+              "line": 148
+            },
+            {
+              "in": "checkRuntime",
+              "kind": "throw",
+              "line": 159
+            },
+            {
+              "in": "checkRuntime",
+              "kind": "throw",
+              "line": 164
+            },
+            {
+              "in": "checkRuntime",
+              "kind": "throw",
+              "line": 177
+            }
+          ],
+          "hash": "96f0c4dd8392d174d595e16ccd5a5401156c351e0c689a6c45bf2978b6b6fe08",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/storage.js",
+            "src/raster.js",
+            "src/plan.js",
+            "src/pack.js",
+            "src/model.js",
+            "src/library.js",
+            "src/recipe.js"
+          ],
+          "importsFiles": [
+            "src/library.js",
+            "src/model.js",
+            "src/pack.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/recipe.js",
+            "src/storage.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            }
+          ],
+          "path": "src/deliver.js"
+        },
+        {
+          "exports": [
+            "direct"
+          ],
+          "failurePaths": [
+            {
+              "in": "sampleTimes",
+              "kind": "throw",
+              "line": 14
+            },
+            {
+              "in": "sampleTimes",
+              "kind": "throw",
+              "line": 20
+            },
+            {
+              "in": "sampleTimes",
+              "kind": "throw",
+              "line": 24
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 74
+            },
+            {
+              "in": "audit",
+              "kind": "throw",
+              "line": 99
+            },
+            {
+              "in": "writeMounted",
+              "kind": "throw",
+              "line": 150
+            },
+            {
+              "in": "direct",
+              "kind": "throw",
+              "line": 205
+            },
+            {
+              "in": "direct",
+              "kind": "throw",
+              "line": 223
+            },
+            {
+              "in": "direct",
+              "kind": "throw",
+              "line": 242
+            }
+          ],
+          "hash": "9bcbedbb34b91948eb92825bb32dc9c184ff7314f830af91a823af15ba3936f7",
+          "importOrder": [
+            "src/model.js",
+            "src/clip-writer.js",
+            "src/direction.js",
+            "src/library.js",
+            "src/storage.js"
+          ],
+          "importsFiles": [
+            "src/clip-writer.js",
+            "src/direction.js",
+            "src/library.js",
+            "src/model.js",
+            "src/storage.js"
+          ],
+          "path": "src/direct.js"
+        },
+        {
+          "exports": [
+            "applyPose",
+            "compileScore",
+            "gripError",
+            "mountForPlayback"
+          ],
+          "failurePaths": [
+            {
+              "in": "fields",
+              "kind": "throw",
+              "line": 6
+            },
+            {
+              "in": "fields",
+              "kind": "throw",
+              "line": 8
+            },
+            {
+              "in": "short",
+              "kind": "throw",
+              "line": 12
+            },
+            {
+              "in": "numbers",
+              "kind": "throw",
+              "line": 18
+            },
+            {
+              "in": "rotation",
+              "kind": "throw",
+              "line": 25
+            },
+            {
+              "in": "unique",
+              "kind": "throw",
+              "line": 31
+            },
+            {
+              "in": "unique",
+              "kind": "throw",
+              "line": 36
+            },
+            {
+              "in": "attachment",
+              "kind": "throw",
+              "line": 68
+            },
+            {
+              "in": "attachment",
+              "kind": "throw",
+              "line": 76
+            },
+            {
+              "in": "attachment",
+              "kind": "throw",
+              "line": 80
+            },
+            {
+              "in": "attachment",
+              "kind": "throw",
+              "line": 85
+            },
+            {
+              "in": "attachment",
+              "kind": "throw",
+              "line": 91
+            },
+            {
+              "in": "attachment",
+              "kind": "throw",
+              "line": 94
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 112
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 115
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 118
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 120
+            },
+            {
+              "in": "find",
+              "kind": "throw",
+              "line": 124
+            },
+            {
+              "in": "find",
+              "kind": "throw",
+              "line": 126
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 129
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 153
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 157
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 163
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 166
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 167
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 171
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 184
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 205
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 212
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 221
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 222
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 229
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 232
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 244
+            },
+            {
+              "in": "compileScore",
+              "kind": "throw",
+              "line": 258
+            },
+            {
+              "in": "axes",
+              "kind": "throw",
+              "line": 293
+            },
+            {
+              "in": "mountForPlayback",
+              "kind": "throw",
+              "line": 320
+            },
+            {
+              "in": "mountForPlayback",
+              "kind": "throw",
+              "line": 330
+            },
+            {
+              "in": "mountForPlayback",
+              "kind": "throw",
+              "line": 333
+            },
+            {
+              "in": "mountForPlayback",
+              "kind": "throw",
+              "line": 342
+            }
+          ],
+          "hash": "40a73770db9125703d59e73764f2d5c322af7cbd59a7060f1af19241d2441ec7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Euler"
+                },
+                {
+                  "name": "Quaternion"
+                },
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/recipe.js",
+            "src/plan.js"
+          ],
+          "importsFiles": [
+            "src/plan.js",
+            "src/recipe.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/direction.js"
+        },
+        {
+          "exports": [
+            "motionDrive"
+          ],
+          "failurePaths": [
+            {
+              "in": "fields",
+              "kind": "throw",
+              "line": 14
+            },
+            {
+              "in": "mapping",
+              "kind": "throw",
+              "line": 37
+            },
+            {
+              "in": "mapping",
+              "kind": "throw",
+              "line": 42
+            },
+            {
+              "in": "motionDrive",
+              "kind": "throw",
+              "line": 69
+            },
+            {
+              "in": "motionDrive",
+              "kind": "throw",
+              "line": 72
+            },
+            {
+              "in": "motionDrive",
+              "kind": "throw",
+              "line": 116
+            },
+            {
+              "in": "motionDrive",
+              "kind": "throw",
+              "line": 129
+            }
+          ],
+          "hash": "b907ed12e3a47a2a0b467a5347dfd4698f7cd53882903a197e7034b094f35af8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Quaternion"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/drive.js"
+        },
+        {
+          "exports": [
+            "library",
+            "verify"
+          ],
+          "failurePaths": [
+            {
+              "in": "record",
+              "kind": "throw",
+              "line": 17
+            },
+            {
+              "in": "read",
+              "kind": "throw",
+              "line": 51
+            },
+            {
+              "in": "loadIndex",
+              "kind": "throw",
+              "line": 62
+            },
+            {
+              "in": "loadIndex",
+              "kind": "throw",
+              "line": 67
+            },
+            {
+              "in": "checked",
+              "kind": "throw",
+              "line": 81
+            },
+            {
+              "in": "buildPack",
+              "kind": "throw",
+              "line": 106
+            },
+            {
+              "in": "buildPack",
+              "kind": "throw",
+              "line": 133
+            },
+            {
+              "in": "library",
+              "kind": "catch",
+              "line": 159
+            },
+            {
+              "in": "library",
+              "kind": "throw",
+              "line": 161
+            }
+          ],
+          "hash": "c72b2a98abca2e2c34ba7dcf8107e8636377a5407066a1a90a3c689e93922680",
+          "importOrder": [
+            "src/bake.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/recipe.js",
+            "src/pack.js",
+            "src/storage.js"
+          ],
+          "importsFiles": [
+            "src/bake.js",
+            "src/model.js",
+            "src/pack.js",
+            "src/plan.js",
+            "src/recipe.js",
+            "src/storage.js"
+          ],
+          "path": "src/library.js"
+        },
+        {
+          "hash": "43e8c86247d4f54924a2f05c1944545d41ea583c91fc8efc88b5f759138b82a4",
+          "path": "src/match.html"
+        },
+        {
+          "exports": [
+            "hash",
+            "loadModel",
+            "sampleRows",
+            "shapeSampler",
+            "snapshot",
+            "timeline"
+          ],
+          "failurePaths": [
+            {
+              "in": "loadTexture",
+              "kind": "throw",
+              "line": 45
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 63
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 72
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 83
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 96
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 98
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 110
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 116
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 132
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 134
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 146
+            },
+            {
+              "in": "loadModel",
+              "kind": "throw",
+              "line": 150
+            },
+            {
+              "in": "timeline",
+              "kind": "throw",
+              "line": 204
+            },
+            {
+              "in": "timeline",
+              "kind": "throw",
+              "line": 211
+            },
+            {
+              "in": "snapshot",
+              "kind": "throw",
+              "line": 280
+            },
+            {
+              "in": "snapshot",
+              "kind": "throw",
+              "line": 293
+            },
+            {
+              "in": "snapshot",
+              "kind": "throw",
+              "line": 307
+            }
+          ],
+          "hash": "fe538b1fd4290b524ac4cb6e770ba9db84990bf678bf418503097a40830e1158",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "AnimationMixer"
+                },
+                {
+                  "name": "Box3"
+                },
+                {
+                  "name": "DataTexture"
+                },
+                {
+                  "name": "LoopOnce"
+                },
+                {
+                  "name": "Matrix3"
+                },
+                {
+                  "name": "PropertyBinding"
+                },
+                {
+                  "name": "Vector3"
+                },
+                {
+                  "name": "Vector4"
+                },
+                {
+                  "name": "ClampToEdgeWrapping"
+                },
+                {
+                  "name": "RepeatWrapping"
+                },
+                {
+                  "name": "MirroredRepeatWrapping"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 20,
+              "names": [
+                {
+                  "name": "GLTFLoader"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three/addons/loaders/GLTFLoader.js",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/plan.js",
+            "src/morphs.js",
+            "src/transmission.js"
+          ],
+          "importsFiles": [
+            "src/morphs.js",
+            "src/plan.js",
+            "src/transmission.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/model.js"
+        },
+        {
+          "exports": [
+            "describeMorphs",
+            "morphInstances",
+            "overrides"
+          ],
+          "failurePaths": [
+            {
+              "in": "describeMorphs",
+              "kind": "throw",
+              "line": 92
+            },
+            {
+              "in": "overrides",
+              "kind": "throw",
+              "line": 123
+            }
+          ],
+          "hash": "f6145334632dda3152991b9382f92f69ece50aa88c2f92e0d8f2b3b32bb59cdd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "BufferAttribute"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/morphs.js"
+        },
+        {
+          "exports": [
+            "matchFraming",
+            "readPack"
+          ],
+          "failurePaths": [
+            {
+              "in": "matchFraming",
+              "kind": "throw",
+              "line": 26
+            },
+            {
+              "in": "clipFor",
+              "kind": "throw",
+              "line": 31
+            },
+            {
+              "in": "clipFor",
+              "kind": "throw",
+              "line": 44
+            },
+            {
+              "in": "describe",
+              "kind": "throw",
+              "line": 56
+            },
+            {
+              "in": "describe",
+              "kind": "throw",
+              "line": 75
+            },
+            {
+              "in": "readPack",
+              "kind": "throw",
+              "line": 107
+            },
+            {
+              "in": "readPack",
+              "kind": "throw",
+              "line": 116
+            },
+            {
+              "in": "readPack",
+              "kind": "throw",
+              "line": 124
+            }
+          ],
+          "hash": "8936bba5c4139607d2b684d5238f80d0d75e6243d4dbf90e2a2432b9b8f6e17c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/model.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/recipe.js",
+            "src/storage.js",
+            "src/rig.js"
+          ],
+          "importsFiles": [
+            "src/model.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/recipe.js",
+            "src/rig.js",
+            "src/storage.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            }
+          ],
+          "path": "src/pack.js"
+        },
+        {
+          "exports": [
+            "applyPaint",
+            "paintPlan"
+          ],
+          "failurePaths": [
+            {
+              "in": "decodeSheet",
+              "kind": "throw",
+              "line": 46
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 53
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 57
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 61
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 63
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 73
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 76
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 83
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 86
+            },
+            {
+              "in": "paintPlan",
+              "kind": "throw",
+              "line": 90
+            },
+            {
+              "in": "applyPaint",
+              "kind": "throw",
+              "line": 96
+            },
+            {
+              "in": "put",
+              "kind": "throw",
+              "line": 102
+            }
+          ],
+          "hash": "3766ba871e8deb2c4f394db3e1fcb690edfa5129968deb660edd11739022dbb3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/pack.js",
+            "src/cells.js",
+            "src/plan.js",
+            "src/storage.js"
+          ],
+          "importsFiles": [
+            "src/cells.js",
+            "src/pack.js",
+            "src/plan.js",
+            "src/storage.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            }
+          ],
+          "path": "src/paint.js"
+        },
+        {
+          "exports": [
+            "compose",
+            "fields"
+          ],
+          "failurePaths": [
+            {
+              "in": "fields",
+              "kind": "throw",
+              "line": 11
+            },
+            {
+              "in": "fields",
+              "kind": "throw",
+              "line": 13
+            },
+            {
+              "in": "spin",
+              "kind": "throw",
+              "line": 18
+            },
+            {
+              "in": "find",
+              "kind": "throw",
+              "line": 63
+            },
+            {
+              "in": "mapTurns",
+              "kind": "throw",
+              "line": 82
+            },
+            {
+              "in": "posesOf",
+              "kind": "throw",
+              "line": 94
+            },
+            {
+              "in": "posesOf",
+              "kind": "throw",
+              "line": 105
+            },
+            {
+              "in": "posesOf",
+              "kind": "throw",
+              "line": 111
+            },
+            {
+              "in": "prepare",
+              "kind": "throw",
+              "line": 137
+            },
+            {
+              "in": "prepare",
+              "kind": "throw",
+              "line": 139
+            },
+            {
+              "in": "prepare",
+              "kind": "throw",
+              "line": 145
+            },
+            {
+              "in": "prepare",
+              "kind": "throw",
+              "line": 157
+            },
+            {
+              "in": "prepare",
+              "kind": "throw",
+              "line": 168
+            },
+            {
+              "in": "prepare",
+              "kind": "throw",
+              "line": 172
+            },
+            {
+              "in": "prepare",
+              "kind": "throw",
+              "line": 192
+            },
+            {
+              "in": "prepare",
+              "kind": "throw",
+              "line": 210
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 230
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 244
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 245
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 247
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 249
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 260
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 297
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 324
+            },
+            {
+              "in": "compose",
+              "kind": "throw",
+              "line": 347
+            }
+          ],
+          "hash": "253390cb76b80602c943e7914552623c092eb0516c82168b4210cc3140c06a5c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Euler"
+                },
+                {
+                  "name": "Quaternion"
+                },
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/model.js",
+            "src/plan.js",
+            "src/clip-writer.js",
+            "src/plant.js",
+            "src/recipe.js"
+          ],
+          "importsFiles": [
+            "src/clip-writer.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/plant.js",
+            "src/recipe.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/passage.js"
+        },
+        {
+          "exports": [
+            "pinRecorder"
+          ],
+          "failurePaths": [
+            {
+              "in": "pinRecorder",
+              "kind": "throw",
+              "line": 24
+            }
+          ],
+          "hash": "460947dc5c065c7d0556e5065f862b2871076616c86f14021d0f4da7a2bb93a5",
+          "importsFiles": [
+            "src/plan.js"
+          ],
+          "path": "src/pins.js"
+        },
+        {
+          "exports": [
+            "basis",
+            "plan",
+            "project",
+            "timing"
+          ],
+          "failurePaths": [
+            {
+              "in": "checkMorphs",
+              "kind": "throw",
+              "line": 39
+            },
+            {
+              "in": "checkMorphs",
+              "kind": "throw",
+              "line": 53
+            },
+            {
+              "in": "checkMorphs",
+              "kind": "throw",
+              "line": 55
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 62
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 64
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 84
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 91
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 94
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 96
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 98
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 100
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 102
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 111
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 118
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 128
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 138
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 149
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 155
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 164
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 168
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 177
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 180
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 194
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 199
+            },
+            {
+              "in": "plan",
+              "kind": "throw",
+              "line": 213
+            },
+            {
+              "in": "timing",
+              "kind": "throw",
+              "line": 235
+            },
+            {
+              "in": "project",
+              "kind": "throw",
+              "line": 269
+            }
+          ],
+          "hash": "36d5e06abfd665d2d77add1836a043e43761c74512144a0bf7a0ef4c1be7c52c",
+          "importsFiles": [
+            "src/cells.js"
+          ],
+          "path": "src/plan.js"
+        },
+        {
+          "exports": [
+            "contacts"
+          ],
+          "failurePaths": [
+            {
+              "in": "point",
+              "kind": "throw",
+              "line": 11
+            },
+            {
+              "in": "contacts",
+              "kind": "throw",
+              "line": 32
+            },
+            {
+              "in": "contacts",
+              "kind": "throw",
+              "line": 38
+            },
+            {
+              "in": "contacts",
+              "kind": "throw",
+              "line": 41
+            },
+            {
+              "in": "contacts",
+              "kind": "throw",
+              "line": 47
+            },
+            {
+              "in": "contacts",
+              "kind": "throw",
+              "line": 62
+            },
+            {
+              "in": "solve",
+              "kind": "throw",
+              "line": 108
+            },
+            {
+              "in": "solve",
+              "kind": "throw",
+              "line": 118
+            }
+          ],
+          "hash": "771e7e5b02ca28e27cef4b5f1587fd92df4ca5135c4d6308e937b2e88282d49c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Quaternion"
+                },
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/plant.js"
+        },
+        {
+          "hash": "70b92f831140624f681a924050078f5a9f2e45f915df914c01e09775ebc3ce23",
+          "path": "src/probe.html"
+        },
+        {
+          "exports": [
+            "probe"
+          ],
+          "failurePaths": [
+            {
+              "in": "evaluate",
+              "kind": "throw",
+              "line": 64
+            },
+            {
+              "in": "evaluate",
+              "kind": "throw",
+              "line": 66
+            },
+            {
+              "in": "probe",
+              "kind": "throw",
+              "line": 115
+            }
+          ],
+          "hash": "e292f3f8832a597ee50892e431d6e5366979070a6991565b90a1a7179722a43c",
+          "importOrder": [
+            "src/model.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/transmission.js",
+            "src/storage.js",
+            "src/bake.js",
+            "src/checks.js",
+            "src/pins.js"
+          ],
+          "importsFiles": [
+            "src/bake.js",
+            "src/checks.js",
+            "src/model.js",
+            "src/pins.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/storage.js",
+            "src/transmission.js"
+          ],
+          "path": "src/probe.js"
+        },
+        {
+          "exports": [
+            "finishDepth",
+            "raster"
+          ],
+          "failurePaths": [
+            {
+              "in": "mappedNormal",
+              "kind": "throw",
+              "line": 52
+            },
+            {
+              "in": "raster",
+              "kind": "throw",
+              "line": 326
+            }
+          ],
+          "hash": "3cf112daf988c31493aa1aa00013634b8d1f5d50c0fca3fcfaff8d33622f158f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "DoubleSide"
+                },
+                {
+                  "name": "Vector2"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/plan.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/raster.js"
+        },
+        {
+          "exports": [
+            "checkId",
+            "digest",
+            "parseRecipe",
+            "starter"
+          ],
+          "failurePaths": [
+            {
+              "in": "checkId",
+              "kind": "throw",
+              "line": 13
+            },
+            {
+              "in": "fields",
+              "kind": "throw",
+              "line": 17
+            },
+            {
+              "in": "fields",
+              "kind": "throw",
+              "line": 19
+            },
+            {
+              "in": "label",
+              "kind": "throw",
+              "line": 23
+            },
+            {
+              "in": "tags",
+              "kind": "throw",
+              "line": 28
+            },
+            {
+              "in": "list",
+              "kind": "throw",
+              "line": 33
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 41
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 47
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 52
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 54
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 77
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 79
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 81
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 83
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 84
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 96
+            },
+            {
+              "in": "parseRecipe",
+              "kind": "throw",
+              "line": 105
+            }
+          ],
+          "hash": "178d206ea1875e5d2fc173f962aa5991e40baf7e98ca9b30e9ee7c31957f135d",
+          "importsFiles": [
+            "src/model.js",
+            "src/plan.js"
+          ],
+          "path": "src/recipe.js"
+        },
+        {
+          "hash": "8cff75829c705b61ca39789a49e90c75cfd8d7cd51f6cfb7aa11f43f63fb998b",
+          "path": "src/rehearsal.html"
+        },
+        {
+          "exports": [
+            "rehearse",
+            "review"
+          ],
+          "failurePaths": [
+            {
+              "in": "framing",
+              "kind": "throw",
+              "line": 34
+            },
+            {
+              "in": "framing",
+              "kind": "throw",
+              "line": 41
+            },
+            {
+              "in": "framing",
+              "kind": "throw",
+              "line": 52
+            },
+            {
+              "in": "framing",
+              "kind": "throw",
+              "line": 56
+            },
+            {
+              "in": "framing",
+              "kind": "throw",
+              "line": 59
+            },
+            {
+              "in": "review",
+              "kind": "throw",
+              "line": 117
+            }
+          ],
+          "hash": "84d2bcdffb2c3156170cb0fdce32fe71b804f58f62a9a4c77b6d9054065b83f2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/model.js",
+            "src/storage.js",
+            "src/plan.js",
+            "src/bake.js",
+            "src/raster.js",
+            "src/transmission.js",
+            "src/passage.js"
+          ],
+          "importsFiles": [
+            "src/bake.js",
+            "src/model.js",
+            "src/passage.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/storage.js",
+            "src/transmission.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/rehearse.js"
+        },
+        {
+          "exports": [
+            "editorSkeleton",
+            "openRig",
+            "placementProject",
+            "poseProject",
+            "rebake"
+          ],
+          "failurePaths": [
+            {
+              "in": "openRig",
+              "kind": "throw",
+              "line": 77
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 104
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 105
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 107
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 109
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 118
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 126
+            },
+            {
+              "in": "sample",
+              "kind": "throw",
+              "line": 133
+            }
+          ],
+          "hash": "9bcf93db603436a3316d24d32d04b45f21b2cd20ff0ef7421892ffd82161cc44",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/bake.js",
+            "src/plan.js",
+            "src/rig.js",
+            "src/model.js",
+            "src/transmission.js",
+            "src/drive.js",
+            "src/raster.js",
+            "src/storage.js"
+          ],
+          "importsFiles": [
+            "src/bake.js",
+            "src/drive.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/rig.js",
+            "src/storage.js",
+            "src/transmission.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "src/repose.js"
+        },
+        {
+          "exports": [
+            "review"
+          ],
+          "failurePaths": [
+            {
+              "in": "review",
+              "kind": "throw",
+              "line": 15
+            },
+            {
+              "in": "review",
+              "kind": "throw",
+              "line": 26
+            },
+            {
+              "in": "review",
+              "kind": "throw",
+              "line": 38
+            }
+          ],
+          "hash": "13bf3d07040fb8a31f29f6aeb4fddee1c206f27fb2b035f66ea92979a8d3f8c2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/pack.js",
+            "src/model.js",
+            "src/storage.js",
+            "src/plan.js",
+            "src/repose.js"
+          ],
+          "importsFiles": [
+            "src/model.js",
+            "src/pack.js",
+            "src/plan.js",
+            "src/repose.js",
+            "src/storage.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            }
+          ],
+          "path": "src/review.js"
+        },
+        {
+          "hash": "6387ce29bcbb05eb679b5d2ad045b0c855d63100ff533bc6a7d6d7fa7a2141a9",
+          "path": "src/rig-view.html"
+        },
+        {
+          "exports": [
+            "readRig",
+            "rigNodes",
+            "saveRig"
+          ],
+          "failurePaths": [
+            {
+              "in": "saveRig",
+              "kind": "throw",
+              "line": 21
+            },
+            {
+              "in": "readRig",
+              "kind": "throw",
+              "line": 39
+            },
+            {
+              "in": "readRig",
+              "kind": "throw",
+              "line": 41
+            },
+            {
+              "in": "readRig",
+              "kind": "throw",
+              "line": 52
+            }
+          ],
+          "hash": "3823fa647d9c824eaf8bb4444ba14f5031657e152d3d77818eada488ea1e070e",
+          "importOrder": [
+            "src/model.js",
+            "src/storage.js",
+            "src/plan.js"
+          ],
+          "importsFiles": [
+            "src/model.js",
+            "src/plan.js",
+            "src/storage.js"
+          ],
+          "path": "src/rig.js"
+        },
+        {
+          "exports": [
+            "motionFiles"
+          ],
+          "failurePaths": [
+            {
+              "in": "animate",
+              "kind": "throw",
+              "line": 27
+            }
+          ],
+          "hash": "d0c3957e8a70c688a534ecd42095ba1118acfc1e2ea937a6bdce442ca763c89d",
+          "importsFiles": [
+            "src/plan.js"
+          ],
+          "path": "src/sprite-motion.js"
+        },
+        {
+          "exports": [
+            "inside",
+            "json",
+            "moveFresh",
+            "stage"
+          ],
+          "failurePaths": [
+            {
+              "in": "requireFresh",
+              "kind": "catch",
+              "line": 8
+            },
+            {
+              "in": "requireFresh",
+              "kind": "throw",
+              "line": 10
+            },
+            {
+              "in": "requireFresh",
+              "kind": "throw",
+              "line": 12
+            },
+            {
+              "in": "moveFresh",
+              "kind": "catch",
+              "line": 23
+            },
+            {
+              "in": "moveFresh",
+              "kind": "throw",
+              "line": 29
+            },
+            {
+              "in": "stage",
+              "kind": "catch",
+              "line": 45
+            },
+            {
+              "in": "stage",
+              "kind": "throw",
+              "line": 47
+            },
+            {
+              "in": "inside",
+              "kind": "throw",
+              "line": 57
+            },
+            {
+              "in": "inside",
+              "kind": "throw",
+              "line": 61
+            },
+            {
+              "in": "inside",
+              "kind": "throw",
+              "line": 66
+            }
+          ],
+          "hash": "a375de1feb0e7fb7c2476af51e7efe58cbe28b956ac96065d55fbf67165526b9",
+          "path": "src/storage.js"
+        },
+        {
+          "exports": [
+            "transmissionParts",
+            "visibleParts"
+          ],
+          "failurePaths": [
+            {
+              "in": "visibleParts",
+              "kind": "throw",
+              "line": 39
+            },
+            {
+              "in": "visibleParts",
+              "kind": "throw",
+              "line": 48
+            }
+          ],
+          "hash": "ae1b06e24a4be9ef072974986569b55159ea128d6b187d5389102a08ad675f5e",
+          "path": "src/transmission.js"
+        },
+        {
+          "hash": "5a98a9a914d3ef87956251f64268262ce23f8d36142cc27d9a1160caa119f3dd",
+          "path": "src/viewer.html"
+        }
+      ],
+      "globs": [
+        "src/**"
+      ],
+      "importConfidence": "full",
+      "name": "src",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 31,
+          "where": [
+            "caller"
+          ],
+          "writes": 29
+        },
+        {
+          "reads": 5,
+          "where": [
+            "caller",
+            "temp"
+          ],
+          "writes": 1
+        },
+        {
+          "reads": 1,
+          "where": [
+            "cwd:site"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 37,
+      "outsideWrites": 30,
+      "role": "code",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 15,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 2,
+      "dynamicSpawnsInTests": 2,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "73c3bca77b65cf9614483ed11053fb5d34bbf8cbabb4b20f2ffeb2dd572aeccc",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/pack.js",
+            "src/plan.js",
+            "src/cells.js",
+            "src/paint.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/cells.js",
+            "src/pack.js",
+            "src/paint.js",
+            "src/plan.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            }
+          ],
+          "path": "test/cells.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "c6f414e3aa280c09025d69a677b4e00840ad9ef964b7607973c38e4a4f31edb7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/pins.js",
+            "examples/case.js",
+            "src/probe.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/checks.js",
+            "src/bake.js",
+            "src/raster.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/checks.js",
+            "src/model.js",
+            "src/pins.js",
+            "src/plan.js",
+            "src/probe.js",
+            "src/raster.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/checks.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "02370b4be1c1a552c7592500bc630c21357e368db84c29bcb346eab350261926",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                },
+                {
+                  "name": "Quaternion"
+                },
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "examples/case.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/storage.js",
+            "src/library.js",
+            "src/clip-writer.js",
+            "src/direction.js",
+            "src/direct.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/clip-writer.js",
+            "src/direct.js",
+            "src/direction.js",
+            "src/library.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/storage.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/direct.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "b4b5e1b2beafda20cac550ee244d1e4c218121bcee7772d158ed08a5d12b00d8",
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/deliver.js"
+          ],
+          "names": [
+            "integrations/godot/orthographic_pack.gd"
+          ],
+          "path": "test/godot.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "71e0b322c10f8c6982ba3bb25a4281fc2cc07bc17cd1d86219b19917e9f776cf",
+          "importOrder": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/library.js",
+            "src/recipe.js",
+            "src/pack.js",
+            "src/model.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/library.js",
+            "src/model.js",
+            "src/pack.js",
+            "src/recipe.js"
+          ],
+          "path": "test/library.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "9ca19d95b57aaeb392134718a228bc699795029dd911c2b1f8eee8a9fffef73c",
+          "path": "test/locales.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "c55c7651670935d452a21331003ce9552657cc9632f6615aa7dc46b4585f8456",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "examples/case.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/bake.js",
+            "src/library.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/library.js",
+            "src/model.js",
+            "src/plan.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/morphs.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "8b2fa67e928d95a50dd07c0a1a088cbe999d11bb7be37ad79f9a9b3d66e7c97d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "examples/case.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/bake.js",
+            "src/probe.js",
+            "src/paint.js",
+            "src/library.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/library.js",
+            "src/model.js",
+            "src/paint.js",
+            "src/plan.js",
+            "src/probe.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/performance.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "2a8b4ba10700ec64026e2ba4d20a8810de14faa25cef295f3e3cea9d868a4041",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                },
+                {
+                  "name": "Mesh"
+                },
+                {
+                  "name": "MeshStandardMaterial"
+                },
+                {
+                  "name": "DataTexture"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/paint.js",
+            "examples/case.js",
+            "src/model.js",
+            "src/raster.js",
+            "src/plan.js",
+            "src/bake.js",
+            "src/pack.js",
+            "src/library.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/library.js",
+            "src/model.js",
+            "src/pack.js",
+            "src/paint.js",
+            "src/plan.js",
+            "src/raster.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/production.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "d55b499c72bf239a118a3bc8920f8e0254e8717de02be286bd08a547b8bb2eba",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "Group"
+                },
+                {
+                  "name": "Quaternion"
+                },
+                {
+                  "name": "Vector3"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/model.js",
+            "src/plan.js",
+            "src/raster.js",
+            "examples/case.js",
+            "src/plant.js",
+            "src/rehearse.js",
+            "src/storage.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/plant.js",
+            "src/raster.js",
+            "src/rehearse.js",
+            "src/storage.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/rehearse.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "1b2cb973d148660f037256883a6b8e65c6637a394c9a0e8d470186ab64bacdaa",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                },
+                {
+                  "name": "Mesh"
+                },
+                {
+                  "name": "MeshStandardMaterial"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "examples/case.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/raster.js",
+            "src/bake.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/raster.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/render.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "f6903456b8e8495f6fde9ca72d321ada7dd0b5dda05229acc506abf0e7afc779",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "examples/case.js",
+            "src/library.js",
+            "src/bake.js",
+            "src/repose.js",
+            "src/rig.js",
+            "src/model.js",
+            "src/storage.js",
+            "src/plan.js",
+            "src/attach.js",
+            "src/deliver.js",
+            "src/review.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/attach.js",
+            "src/bake.js",
+            "src/deliver.js",
+            "src/library.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/repose.js",
+            "src/review.js",
+            "src/rig.js",
+            "src/storage.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/rig.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "8419fe20f7b1836bfeea51144491ec04cfdd0394487bfbe9dd6b3a42ee049c29",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/sharp",
+              "specifier": "sharp",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "examples/case.js",
+            "src/model.js",
+            "src/bake.js",
+            "src/sprite-motion.js"
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/model.js",
+            "src/sprite-motion.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sharp"
+            }
+          ],
+          "path": "test/sprite-motion.test.js",
+          "spawns": [
+            "src/cli.js"
+          ],
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "ed87c3ae497f4effc51f62ac3bef1550c3bccb1af9c5794a508f1cfe661e11d0",
+          "importsFiles": [
+            "src/storage.js"
+          ],
+          "path": "test/storage.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "c901b5576b73fc40f01e78e21ab74f431130275f1e018891c053afa1471bd5c7",
+          "importsFiles": [
+            "examples/case.js",
+            "src/library.js",
+            "src/probe.js"
+          ],
+          "path": "test/viewer.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "1d269d923e9622055265624f6ba195a9713f94d5f77e769e6aba46669f09b9b9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "BoxGeometry"
+                },
+                {
+                  "name": "BufferAttribute"
+                },
+                {
+                  "name": "Color"
+                },
+                {
+                  "name": "DataTexture"
+                },
+                {
+                  "name": "Mesh"
+                },
+                {
+                  "name": "MeshStandardMaterial"
+                }
+              ],
+              "purl": "pkg:npm/three",
+              "specifier": "three",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "examples/case.js",
+            "src/bake.js",
+            "src/deliver.js",
+            "src/library.js",
+            "src/model.js",
+            "src/plan.js",
+            "src/probe.js",
+            "src/raster.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/three"
+            }
+          ],
+          "path": "test/wave-g9-remediation.test.js",
+          "testFramework": "node --test"
+        }
+      ],
+      "globs": [
+        "test/**"
+      ],
+      "importConfidence": "full",
+      "name": "test",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "node --test"
+      ],
+      "testedBy": 0,
+      "unresolvedNamed": [
+        {
+          "path": "test/checks.test.js",
+          "specifier": null,
+          "why": "dynamic"
+        },
+        {
+          "path": "test/direct.test.js",
+          "specifier": null,
+          "why": "dynamic"
+        },
+        {
+          "path": "test/rehearse.test.js",
+          "specifier": null,
+          "why": "dynamic"
+        }
+      ],
+      "unresolvedSites": 5
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "4"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "node"
+          ],
+          "step": "5"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "6"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npx"
+          ],
+          "step": "Atlas check"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "verify",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            },
+            {
+              "labels": [
+                "windows-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "os": "win32"
+              }
+            },
+            {
+              "labels": [
+                "macos-latest"
+              ],
+              "platform": {
+                "cpu": "arm64",
+                "os": "darwin"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                },
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "${{ matrix.node }}"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "CI",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "examples",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 29
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 16
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "verify",
+          "path": "examples/demo.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "path": "scripts/verify-pack.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "path": "src/cli.js",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "test/",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 4,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "files": 16,
+          "job": "verify",
+          "runner": "node --test",
+          "step": "4",
+          "through": [
+            "npm run verify",
+            "npm test"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push"
+        }
+      ],
+      "untrackedLandings": [
+        "out/"
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/codeql.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analyze",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "CodeQL",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push"
+        },
+        {
+          "cron": "41 6 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "github/codeql-action/analyze",
+        "github/codeql-action/init"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/dependency-review.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "dependency-review",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Dependency Review",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "pull_request"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/dependency-review-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "4"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "5"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "node"
+          ],
+          "step": "Check the offline library in Chrome"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "7"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "node"
+          ],
+          "step": "Measure line coverage and check the source patch"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "node"
+          ],
+          "step": "Verify the published example and handbook"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "build",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "environment": {
+            "name": "github-pages"
+          },
+          "name": "deploy",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Handbook and coverage",
+      "permissions": [
+        "contents:read",
+        "id-token:write",
+        "pages:write"
+      ],
+      "programs": [
+        "git"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 12
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 16
+        },
+        {
+          "boundary": "examples",
+          "depth": 1,
+          "enters": {
+            "file": "examples/case-passage.json",
+            "from": "site/scripts/sample.mjs"
+          },
+          "files": 3
+        },
+        {
+          "boundary": "src",
+          "depth": 1,
+          "enters": {
+            "file": "src/library.js",
+            "from": "site/scripts/check-viewer.mjs"
+          },
+          "files": 28
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "build",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "job": "build",
+          "path": "site/scripts/check-viewer.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "build",
+          "path": "site/scripts/check.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "build",
+          "path": "site/scripts/coverage.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "build",
+          "path": "site/scripts/sample.mjs",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "build",
+          "matched": true,
+          "path": "test/",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 7,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "coverage": true,
+          "files": 16,
+          "job": "build",
+          "runner": "node --test",
+          "step": "7",
+          "through": [
+            "npm run coverage"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "untrackedLandings": [
+        "dist/",
+        "site/dist/"
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/deploy-pages",
+        "actions/setup-node",
+        "actions/upload-pages-artifact"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [],
+          "step": "Validate tag"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "node",
+            "test"
+          ],
+          "step": "4"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm"
+          ],
+          "step": "5"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm"
+          ],
+          "step": "6"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm"
+          ],
+          "step": "7"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "npm",
+            "test"
+          ],
+          "step": "Publish the exact local release archive"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/release.yml",
+      "gated": [
+        {
+          "jobs": [
+            "publish"
+          ],
+          "pushes": false,
+          "sends": [
+            "publishesTo:npm",
+            "packages:{\"chosenBy\":\"run\",\"registry\":\"npm\"}"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ]
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "publish",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "2",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "npm release",
+      "permissions": [
+        "contents:read",
+        "id-token:write"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 29
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 16
+        },
+        {
+          "boundary": "examples",
+          "depth": 1,
+          "enters": {
+            "file": "examples/case.js",
+            "from": "test/cells.test.js"
+          },
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "publish",
+          "path": "src/cli.js",
+          "runKind": "executes",
+          "when": {
+            "branches": [
+              "main"
+            ]
+          }
+        },
+        {
+          "directory": true,
+          "job": "publish",
+          "matched": true,
+          "path": "test/",
+          "runKind": "executes",
+          "when": {
+            "branches": [
+              "main"
+            ]
+          }
+        }
+      ],
+      "runsCount": 2,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "files": 16,
+          "job": "publish",
+          "runner": "node --test",
+          "step": "6",
+          "through": [
+            "npm run verify",
+            "npm test"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "package.json",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "glb-to-2p5d",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 29
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "src/cli.js",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "examples",
+      "kind": "file",
+      "to": "src"
+    },
+    {
+      "from": "site",
+      "kind": "file",
+      "to": "examples"
+    },
+    {
+      "from": "site",
+      "kind": "file",
+      "to": "src"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
+      "to": "examples"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
+      "to": "src"
+    }
+  ],
+  "engine": "1.28.0",
+  "generatedFrom": {
+    "commit": "43520cac0e2a526319ce8a41a6a94ca38d4a364d",
+    "tracked": 114
+  },
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "ART.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "LICENSE",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/locales.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.es.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/locales.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.fr.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/locales.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.hi.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/locales.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.it.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/locales.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.ja.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/locales.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/locales.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.pt-BR.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/locales.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "README.zh.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "THIRD_PARTY_NOTICES.md",
+      "writers": []
+    },
+    {
+      "readers": [],
+      "target": "dist",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "site/scripts/sample.mjs",
+          "confidence": "ast"
+        }
+      ]
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "docs/mark.svg",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "docs/turnaround.png",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "docs/guide.md",
+          "call": "--plan",
+          "confidence": "text"
+        }
+      ],
+      "target": "examples/case-plan.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/godot.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "integrations/godot/orthographic_pack.gd",
+      "writers": []
+    },
+    {
+      "readers": [],
+      "target": "out",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "examples/demo.js",
+          "confidence": "ast"
+        }
+      ]
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "package-lock.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/bake.js",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "AGENTS.md",
+          "call": "--prefix",
+          "confidence": "text"
+        },
+        {
+          "by": "site/scripts/check.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "site/scripts/check.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "site/scripts/check.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "site/src/content/docs/handbook/getting-started.md",
+          "call": "--prefix",
+          "confidence": "text"
+        }
+      ],
+      "target": "site",
+      "writers": []
+    },
+    {
+      "readers": [],
+      "target": "site/dist",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "site/scripts/coverage.mjs",
+          "confidence": "ast",
+          "untrackedInputs": true
+        }
+      ]
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/package-lock.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/public/favicon.svg",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/CaseViewer.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/astro.config.mjs",
+          "call": "content-collection",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/content/docs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/astro.config.mjs",
+          "call": "autogenerate",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "package-lock.json",
+          "call": "literal",
+          "confidence": "text"
+        },
+        {
+          "by": "scripts/verify-pack.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/cells.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/checks.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/direct.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/library.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/performance.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/production.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/rehearse.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/render.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/rig.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/sprite-motion.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/cli.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/direct.js",
+          "call": "readFile",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/match.html",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/scripts/coverage.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "src/plan.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/probe.js",
+          "call": "readFile",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/probe.html",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/scripts/coverage.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "src/raster.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/rehearse.js",
+          "call": "readFile",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/rehearsal.html",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/review.js",
+          "call": "readFile",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/rig-view.html",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/library.js",
+          "call": "readFile",
+          "confidence": "ast"
+        },
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/viewer.html",
+      "writers": []
+    }
+  ],
+  "manifests": [
+    {
+      "name": "glb-to-2p5d",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "1.0.3"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Handbook and coverage, job build, step 3: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
+  "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "sharp",
+      "purl": "pkg:npm/sharp",
+      "range": "0.35.6",
+      "version": "0.35.6",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "three",
+      "purl": "pkg:npm/three",
+      "range": "0.188.0",
+      "version": "0.188.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.0",
+      "version": "0.42.11",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.4.3",
+      "version": "2.4.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.1",
+      "version": "7.5.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "playwright-core",
+      "purl": "pkg:npm/playwright-core",
+      "range": "1.65.2",
+      "version": "1.65.2",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [],
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 16,
+  "unassigned": []
+}

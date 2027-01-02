@@ -2,6 +2,10 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
   <title>Motion probe · glb-to-2p5d</title>
   <style>
     * {
@@ -9,10 +13,38 @@
     }
     :root {
       color-scheme: dark;
-      --line: #344149;
+      --line: #6d848f;
       --dim: #adbabe;
       --a: #5bdbd1;
       --b: #ffb665;
+    }
+    .skip-link {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .skip-link:focus {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      z-index: 100;
+      background: var(--a);
+      color: #0e1418;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :focus-visible {
+      outline: 2px solid var(--b);
+      outline-offset: 2px;
     }
     body {
       margin: 0;
@@ -80,7 +112,7 @@
     }
     button,
     select {
-      border: 1px solid #43545c;
+      border: 1px solid #718792;
       border-radius: 4px;
       color: inherit;
       background: #19252b;
@@ -292,7 +324,8 @@
       }
     }
   </style>
-  <main>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content">
     <header>
       <div>
         <small>glb-to-2p5d / Offline review</small>
@@ -330,38 +363,38 @@
         >
         <button id="focus" title="Center all panels on the largest byte change">Find peak</button>
       </div>
-      <output id="sourceTime"></output>
+      <output id="sourceTime" aria-live="off"></output>
     </nav>
     <p id="notice" role="status"></p>
     <div class="panels">
       <figure>
         <figcaption id="reference">Source</figcaption>
-        <div><canvas id="source" aria-label="Reference at this angle"></canvas></div>
+        <div><canvas id="source" tabindex="0" aria-label="Reference at this angle (Enter or Space to magnify)"></canvas></div>
       </figure>
       <figure>
         <figcaption id="subject">Sample</figcaption>
         <div>
           <span class="drawing">
-            <canvas id="sample" aria-label="Sample at this angle"></canvas>
+            <canvas id="sample" tabindex="0" aria-label="Sample at this angle (Enter or Space to magnify or pin)"></canvas>
             <svg id="overlay" aria-hidden="true"></svg>
           </span>
         </div>
       </figure>
       <figure>
         <figcaption>Changed pixels</figcaption>
-        <div><canvas id="difference" aria-label="Per-pixel differences"></canvas></div>
+        <div><canvas id="difference" tabindex="0" aria-label="Per-pixel differences (Enter or Space to magnify)"></canvas></div>
       </figure>
     </div>
     <div class="legend">
       <span class="rgb">■ Color only</span><span class="alpha">■ Coverage changed</span
-      ><span>Click a pixel to magnify all three views.</span>
+      ><span>Click a pixel or focus a panel and press Enter/Space to magnify all three views.</span>
     </div>
     <div class="scrub">
       <button id="play">Play</button>
       <button id="prev" aria-label="Previous frame">←</button>
       <input id="frame" type="range" min="1" step="1" aria-label="Frame" />
       <button id="next" aria-label="Next frame">→</button>
-      <output id="count"></output>
+      <output id="count" aria-live="off"></output>
     </div>
     <section id="picker" hidden>
       <div class="keys">
@@ -379,7 +412,7 @@
           <a id="savePin" download="surface-check.json">Save check</a>
         </div>
       </div>
-      <output id="pinStats"></output>
+      <output id="pinStats" aria-live="off"></output>
     </section>
     <section id="checks" hidden>
       <div class="keys">
@@ -387,13 +420,13 @@
           >Track
           <select id="track"></select
         ></label>
-        <output id="window"></output>
+        <output id="window" aria-live="off"></output>
         <button id="jump"></button>
         <button id="other" hidden></button>
         <button id="locate">Magnify track</button>
         <label><input type="checkbox" id="guides" checked /> Show guides</label>
       </div>
-      <output id="readout"></output>
+      <output id="readout" aria-live="off"></output>
       <p id="limit"></p>
       <div id="angles"></div>
     </section>
@@ -959,12 +992,31 @@
           throw Error('Wrong dimensions');
         canvas.width = canvas.height = size;
         images.set(canvas, img);
+        let cursorX = Math.floor(size / 2),
+          cursorY = Math.floor(size / 2);
         canvas.onclick = (e) => {
           const zoom = Number($('zoom').value);
           const x = Math.min(size - 1, Math.floor(e.offsetX / zoom)),
             y = Math.min(size - 1, Math.floor(e.offsetY / zoom));
+          cursorX = x;
+          cursorY = y;
           if (canvas.id === 'sample' && $('pinMode').checked) pick(x, y);
           else focusPixel(x, y);
+        };
+        canvas.onkeydown = (e) => {
+          const step = e.shiftKey ? 8 : 1;
+          if (e.key === 'ArrowLeft') cursorX = Math.max(0, cursorX - step);
+          else if (e.key === 'ArrowRight') cursorX = Math.min(size - 1, cursorX + step);
+          else if (e.key === 'ArrowUp') cursorY = Math.max(0, cursorY - step);
+          else if (e.key === 'ArrowDown') cursorY = Math.min(size - 1, cursorY + step);
+          else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (canvas.id === 'sample' && $('pinMode').checked) pick(cursorX, cursorY);
+            else focusPixel(cursorX, cursorY);
+            return;
+          } else return;
+          e.preventDefault();
+          center(cursorX, cursorY);
         };
         const panel = canvas.closest('div');
         panel.onscroll = () => {

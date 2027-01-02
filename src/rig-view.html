@@ -2,9 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Pose review · glb-to-2p5d</title>
 <style>
 *{box-sizing:border-box}
+.skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link:focus{position:fixed;top:10px;left:10px;width:auto;height:auto;overflow:visible;clip-path:none;z-index:100;background:#efc489;color:#151918;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none}
+:focus-visible{outline:2px solid #f8c784;outline-offset:2px}
 body{background:#151918;color:#eae9df;margin:0;font:15px/1.5 system-ui,sans-serif}
 main{width:min(100%,1040px);margin:auto;padding:clamp(12px,3vw,36px)}
 header,section,nav,footer,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -13,10 +17,10 @@ header{margin-bottom:1rem}
 h1{font:normal clamp(26px,4vw,40px) Georgia,serif;margin:0}
 small,output,dt{font:12px/1.6 Consolas,monospace;color:#c4c7b9;letter-spacing:.055em}
 small{color:#f8c784}
-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,30%);align-items:stretch;border-block:1px solid #444d45}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,30%);align-items:stretch;border-block:1px solid #758478}
 aside{display:flex;flex-direction:column;gap:14px;padding:20px 6px}
 canvas{width:100%;max-height:61vh;aspect-ratio:1;object-fit:contain;background:radial-gradient(ellipse at 45% 60%,#404942,#252f2d 80%)}
-button,select{max-width:100%;font:inherit;font-size:14px;color:inherit;background:#242b27;border:1px solid #525b54;border-radius:4px;padding:9px 12px;cursor:pointer}
+button,select{max-width:100%;font:inherit;font-size:14px;color:inherit;background:#242b27;border:1px solid #7c8b80;border-radius:4px;padding:9px 12px;cursor:pointer}
 button:hover,select:hover{border-color:#edc891}
 #save{background:#efc489;color:#181914;font-weight:600;margin-top:auto}
 input{accent-color:#eec384;cursor:pointer}
@@ -26,9 +30,10 @@ dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular
 p{color:#c3c8bf;font-size:14px;margin:0}
 nav{padding:16px 0 0}
 a{color:#f8c784}
-@media(max-width:680px){section{grid-template-columns:1fr}aside{padding:0 0 14px;gap:8px}canvas{max-height:42vh}nav{gap:7px}aside p{display:none}}
+@media(max-width:680px){section{grid-template-columns:1fr}aside{padding:0 0 14px;gap:8px}canvas{max-height:42vh}nav{gap:7px}}
 </style>
-<main>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content">
 <header><div><small>GLB TO 2.5D &nbsp; / &nbsp; MOTION</small><h1>Pose review</h1></div>
 <select aria-label="Camera" id="camera"></select></header>
 <section>
@@ -46,7 +51,7 @@ a{color:#f8c784}
 <select id="speed" aria-label="Speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
 <label><input type="checkbox" id="repeat"> Repeat</label></nav>
 <input id="scrub" type="range" min="0" value="0" aria-label="Sprite row">
-<footer><output id="readout"></output><output id="status" aria-live="polite"></output></footer>
+<footer><output id="readout" aria-live="off"></output><output id="status" aria-live="polite"></output></footer>
 </main>
 <script type="application/json" id="data"><!--DATA--></script>
 <script>

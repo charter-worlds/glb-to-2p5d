@@ -110,19 +110,21 @@ export async function readPack(dir, destination) {
     if (data.spriteMotion) await mkdir(join(destination, 'motion'));
     await writeFile(join(destination, 'manifest.json'), raw);
   }
-  for (const name of names) {
-    const bytes = await readFile(await inside(dir, name));
-    if (hash(bytes) !== manifest.files[name]) throw Error('Changed pack file: ' + name);
-    if (layers.includes(name.slice(0, -4))) {
-      const info = await sharp(bytes).metadata();
-      if (
-        info.format !== 'png' ||
-        info.width !== data.size * directions.length ||
-        info.height !== data.size * data.frames
-      )
-        throw Error('Wrong sheet dimensions: ' + name);
-    }
-    if (destination) await writeFile(join(destination, name), bytes);
-  }
+  await Promise.all(
+    names.map(async (name) => {
+      const bytes = await readFile(await inside(dir, name));
+      if (hash(bytes) !== manifest.files[name]) throw Error('Changed pack file: ' + name);
+      if (layers.includes(name.slice(0, -4))) {
+        const info = await sharp(bytes, { limitInputPixels: 8388608 }).metadata();
+        if (
+          info.format !== 'png' ||
+          info.width !== data.size * directions.length ||
+          info.height !== data.size * data.frames
+        )
+          throw Error('Wrong sheet dimensions: ' + name);
+      }
+      if (destination) await writeFile(join(destination, name), bytes);
+    }),
+  );
   return { data, settings: plan(manifest.plan), manifest };
 }

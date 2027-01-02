@@ -11,7 +11,7 @@ import { verify } from './library.js';
 import { checkId } from './recipe.js';
 
 const images = layers.map((layer) => layer + '.png');
-const files = ['manifest.json', ...images].sort();
+const expectedImages = (rows) => (rows > 1 ? [...images, 'turnaround.png'] : images);
 const renderFields = [
   'projection',
   'tileSize',
@@ -28,6 +28,7 @@ const renderFields = [
   'maskChannels',
   'normals',
   'color',
+  'charter',
   'boundsXYXYExclusive',
 ];
 const stringify = (value) => JSON.stringify(value, null, 2) + '\n';
@@ -47,13 +48,16 @@ async function extract(dir, out, expected) {
     files: {},
   };
   for (const k of renderFields) result[k] = m[k];
+  const imgList = expectedImages(m.rows);
   await mkdir(out, { recursive: true });
-  for (const name of images) {
-    const bytes = await readFile(await inside(dir, name));
-    if (hash(bytes) !== m.files[name]) throw Error('Render changed during delivery');
-    result.files[name] = m.files[name];
-    await writeFile(join(out, name), bytes);
-  }
+  await Promise.all(
+    imgList.map(async (name) => {
+      const bytes = await readFile(await inside(dir, name));
+      if (hash(bytes) !== m.files[name]) throw Error('Render changed during delivery');
+      await writeFile(join(out, name), bytes);
+    }),
+  );
+  for (const name of imgList) result.files[name] = m.files[name];
   const raw = stringify(result);
   await writeFile(join(out, 'manifest.json'), raw);
   return { master: data.revision, runtime: hash(raw) };
@@ -86,11 +90,15 @@ export async function deliver(dir, out, { approvedOnly = false } = {}) {
 }
 
 async function checkPack(dir, expected) {
-  if (!same((await readdir(dir)).sort(), files)) throw Error('Unexpected runtime pack inventory');
+  const dirEntries = (await readdir(dir)).sort();
+  if (!dirEntries.includes('manifest.json')) throw Error('Unexpected runtime pack inventory');
   const raw = await readFile(await inside(dir, 'manifest.json'));
   if (expected && hash(raw) !== expected) throw Error('Changed runtime manifest');
   const m = JSON.parse(raw);
   const { times, duration, loop } = m.animation;
+  const imgList = expectedImages(m.rows);
+  const expectedFiles = ['manifest.json', ...imgList].sort();
+  if (!same(dirEntries, expectedFiles)) throw Error('Unexpected runtime pack inventory');
   if (
     m.delivery !== format ||
     m.format !== 'glb-to-2p5d/1' ||
@@ -100,8 +108,14 @@ async function checkPack(dir, expected) {
     ) ||
     !same(m.columns, directions) ||
     !same(m.layers, layers) ||
-    !same(Object.keys(m.files).sort(), [...images].sort()) ||
+    !same(Object.keys(m.files).sort(), [...imgList].sort()) ||
     !same(m.animation, { times, duration, loop }) ||
+    !same(m.charter, {
+      kind: 'turnaround-8dir',
+      strip: m.rows > 1 ? 'turnaround.png' : 'lit.png',
+      directionOrder: 'cw',
+      azimuthOffsetDeg: 0,
+    }) ||
     typeof loop !== 'boolean' ||
     !Number.isFinite(duration) ||
     duration < 0 ||
@@ -124,13 +138,16 @@ async function checkPack(dir, expected) {
     )
   )
     throw Error('Invalid runtime manifest');
-  for (const file of images) {
-    const bytes = await readFile(await inside(dir, file));
-    if (hash(bytes) !== m.files[file]) throw Error('Changed runtime layer: ' + file);
-    const { width, height } = await sharp(bytes).metadata();
-    if (width !== m.tileSize * 8 || height !== m.rows * m.tileSize)
-      throw Error('Wrong runtime layer dimensions');
-  }
+  await Promise.all(
+    imgList.map(async (file) => {
+      const bytes = await readFile(await inside(dir, file));
+      if (hash(bytes) !== m.files[file]) throw Error('Changed runtime layer: ' + file);
+      const { width, height } = await sharp(bytes, { limitInputPixels: 8388608 }).metadata();
+      const expectedHeight = file === 'turnaround.png' ? m.tileSize : m.rows * m.tileSize;
+      if (width !== m.tileSize * 8 || height !== expectedHeight)
+        throw Error('Wrong runtime layer dimensions');
+    }),
+  );
   return hash(raw);
 }
 
