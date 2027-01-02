@@ -101,7 +101,7 @@ export async function bake(
   source,
   destination,
   input = {},
-  { spriteMotion = false, keepRig = false, drive, expectedSource } = {},
+  { spriteMotion = false, keepRig = false, drive, expectedSource, model: preloaded } = {},
 ) {
   const p = plan(input);
   if (drive !== undefined && !keepRig) throw Error('Motion drives need --keep-rig');
@@ -109,41 +109,43 @@ export async function bake(
   if (spriteMotion && (p.clip === undefined || p.frames < 2))
     throw Error('Sprite Motion needs a clip and at least two frames in the plan.');
   return stage(destination, async (tmp) => {
-    const model = await loadModel(source, p);
+    const model = preloaded ?? (await loadModel(source, p));
     if (expectedSource && model.info.sha256 !== expectedSource) throw Error('Rig source changed');
     const { tiles, range, sockets, animation, warnings } = render(model, p, drive);
-    model.info.warnings.push(...warnings);
+    const sourceInfo = { ...model.info, warnings: [...model.info.warnings, ...warnings] };
     if (p.paint) {
       const clean = await sheet(tiles, p.size, 'lit', directions.length).raw().toBuffer();
-      applyPaint(tiles, p, animation, model.info.sha256, clean);
+      applyPaint(tiles, p, animation, sourceInfo.sha256, clean);
     }
     const files = {};
     async function save(name, bytes) {
       await writeFile(join(tmp, name), bytes);
       files[name] = hash(bytes);
     }
-    async function png(name, img) {
-      await save(name, await img.png({ compressionLevel: 9 }).toBuffer());
-    }
     if (keepRig) await saveRig(model, source, p, animation, drive, save);
     if (spriteMotion) {
       await mkdir(join(tmp, 'motion'));
       for (const [name, bytes] of motionFiles(tiles, p, animation)) await save(name, bytes);
     }
-    for (const layer of layers) await png(layer + '.png', sheet(tiles, p.size, layer, 8));
     const first = tiles.slice(0, 8);
-    if (p.frames > 1) await png('turnaround.png', sheet(first, p.size, 'lit', 8));
     const zoom = Math.max(1, Math.floor(320 / p.size));
-    await png(
+    const pngJobs = layers.map((layer) => [layer + '.png', sheet(tiles, p.size, layer, 8)]);
+    if (p.frames > 1) pngJobs.push(['turnaround.png', sheet(first, p.size, 'lit', 8)]);
+    pngJobs.push([
       'review.png',
       sheet(first, p.size, 'lit', 4)
         .resize({ width: p.size * 4 * zoom, kernel: 'nearest' })
         .flatten({ background: '#26343c' }),
+    ]);
+    const encoded = await Promise.all(
+      pngJobs.map(async ([name, img]) => [name, await img.png({ compressionLevel: 9 }).toBuffer()]),
     );
+    await Promise.all(encoded.map(([name, bytes]) => writeFile(join(tmp, name), bytes)));
+    for (const [name, bytes] of encoded) files[name] = hash(bytes);
     const manifest = {
       format: 'glb-to-2p5d/1',
       ...(keepRig && { rig: 'rig.json' }),
-      source: model.info,
+      source: sourceInfo,
       tool,
       projection: 'orthographic',
       plan: p,

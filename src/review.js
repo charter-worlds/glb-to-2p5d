@@ -12,21 +12,18 @@ export async function review(dir, out) {
   return stage(out, async (tmp) => {
     const { manifest: m } = await readPack(dir);
     const data = await readFile(await inside(dir, 'lit.png'));
+    if (hash(data) !== m.files['lit.png']) throw Error('Rig changed during review');
     const rig = await openRig(dir);
     try {
       const p = rig.plan,
         size = p.size;
-      const pixels = await sharp(data).raw().toBuffer();
+      const pixels = await sharp(data, { limitInputPixels: 8388608 }).raw().toBuffer();
       const cells = [];
       let length = 0;
       for (let row = 0; row < p.frames; row++) {
         for (const [i, view] of directions.entries()) {
           const { pose } = rig.sample({ row, view, draw: false });
-          if (
-            pose.revision !== m.files['rig.json'] ||
-            (!cells.length && hash(data) !== m.files['lit.png'])
-          )
-            throw Error('Rig changed during review');
+          if (pose.revision !== m.files['rig.json']) throw Error('Rig changed during review');
           const png = await sharp(pixels, {
             raw: { width: size * 8, height: size * p.frames, channels: 4 },
           })

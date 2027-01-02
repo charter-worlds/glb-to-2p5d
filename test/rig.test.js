@@ -396,12 +396,14 @@ test('runtime delivery verifies only the exact rendered layers and preserves app
   await writeFile(f('master/notes.md'), 'private');
   const r = JSON.parse(cli('deliver', f('master'), '--out', f('game')));
   const target = await json(f('game/manifest.json'));
-  assert.deepEqual(Object.keys(target.files).sort(), m.layers.map((k) => k + '.png').sort());
+  const expectedFiles = [...m.layers.map((k) => k + '.png'), ...(m.rows > 1 ? ['turnaround.png'] : [])];
+  assert.deepEqual(Object.keys(target.files).sort(), expectedFiles.sort());
+  assert.deepEqual(target.charter, m.charter);
   assert.equal(target.animation.sourceTimes, undefined);
   assert.deepEqual(target.animation.times, m.animation.times);
   assert.deepEqual(target.sockets, m.sockets);
   assert.doesNotMatch(JSON.stringify(target), /Wrist|Swing|Hilt|private|rig\.glb|sprite-motion/);
-  assert.equal((await readdir(f('game'))).length, 6);
+  assert.equal((await readdir(f('game'))).length, expectedFiles.length + 1);
   for (const name in target.files) assert.equal(target.files[name], m.files[name]);
   assert.equal(JSON.parse(cli('verify', f('game'), '--runtime')).runtime, r.runtime);
   await writeFile(f('game/private.glb'), 'bad');

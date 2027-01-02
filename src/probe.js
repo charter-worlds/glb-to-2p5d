@@ -72,7 +72,9 @@ async function evaluate(source, input, tiles, checks, pins) {
   const rest = controls ? null : unmodified();
   const rows = [];
   const lit = (parts, i, tile) => {
-    const { bounds, output } = raster(parts, p, i, { min: Infinity, max: -Infinity }, tile);
+    const { bounds, output } = raster(parts, p, i, { min: Infinity, max: -Infinity }, tile, {
+      litOnly: true,
+    });
     recorder?.include(bounds);
     return output.lit;
   };
@@ -115,10 +117,12 @@ export async function probe(source, input, destination, { checks, pins = false }
   return stage(destination, async (dir) => {
     const tiles = [];
     const { report, picks } = await evaluate(source, input, tiles, checks, pins);
-    for (const layer of ['source', 'sample', 'difference']) {
-      const png = await sheet(tiles, report.plan.size, layer, directions.length).png().toBuffer();
-      await writeFile(join(dir, layer + '.png'), png);
-    }
+    await Promise.all(
+      ['source', 'sample', 'difference'].map(async (layer) => {
+        const png = await sheet(tiles, report.plan.size, layer, directions.length).png().toBuffer();
+        await writeFile(join(dir, layer + '.png'), png);
+      }),
+    );
     const template = await readFile(new URL('./probe.html', import.meta.url), 'utf8');
     const data = JSON.stringify(report).replaceAll('<', '\\u003c');
     await writeFile(

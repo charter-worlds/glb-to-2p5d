@@ -142,7 +142,9 @@ export async function review(file, score, dir, report) {
           });
           for (const { node, offset } of sockets)
             marks.push(vec(offset.clone().applyMatrix4(node.matrixWorld)));
-          const tile = raster(parts, p, directions.indexOf(v), { min: Infinity, max: -Infinity });
+          const tile = raster(parts, p, directions.indexOf(v), { min: Infinity, max: -Infinity }, undefined, {
+            litOnly: true,
+          });
           await sheets[j].add(tile, marks);
           const b = bounds[j];
           for (let a = 0; a < 4; a++) b[a] = (a < 2 ? Math.min : Math.max)(b[a], tile.bounds[a]);

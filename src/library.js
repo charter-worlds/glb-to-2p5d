@@ -2,7 +2,7 @@ import { readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { isDeepStrictEqual as same } from 'node:util';
 import { bake, tool } from './bake.js';
-import { hash } from './model.js';
+import { hash, loadModel } from './model.js';
 import { directions } from './plan.js';
 import { checkId, parseRecipe } from './recipe.js';
 import { matchFraming, readPack } from './pack.js';
@@ -121,7 +121,13 @@ async function buildPack(ctx, job, destination) {
       return checked(reuse, prev, destination);
     }
   }
-  await bake(file, destination, job.settings, { spriteMotion: job.spriteMotion });
+  const modelKey = file + '\0' + Boolean(job.settings.normalMaps);
+  let model = ctx.models.get(modelKey);
+  if (!model) {
+    model = await loadModel(file, job.settings);
+    ctx.models.set(modelKey, model);
+  }
+  await bake(file, destination, job.settings, { spriteMotion: job.spriteMotion, model });
   const result = await readPack(destination);
   if (sources.has(file) && result.data.source !== sources.get(file))
     throw Error('Source changed during bake');
@@ -138,6 +144,7 @@ export async function library(recipe, out, reuse) {
     reuse,
     counts,
     sources: new Map(),
+    models: new Map(),
     prior: reuse ? await loadIndex(reuse) : new Map(),
   };
   return stage(out, async (tmp) => {

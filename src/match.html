@@ -2,6 +2,10 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
   <title>Movement study · Blind comparison</title>
   <style>
     * {
@@ -13,11 +17,39 @@
     :root {
       color-scheme: dark;
       --ground: #14191c;
-      --edge: #374146;
+      --edge: #6f838a;
       --ink: #f0ede6;
       --sub: #a8b5b9;
       --blue: #97d7c5;
       --amber: #f5c17d;
+    }
+    .skip-link {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .skip-link:focus {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      z-index: 100;
+      background: var(--blue);
+      color: var(--ground);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
     }
     body {
       background: var(--ground);
@@ -90,7 +122,7 @@
       color: inherit;
       padding: 7px 12px;
       background: #21292d;
-      border: 1px solid #435156;
+      border: 1px solid #73878e;
       border-radius: 4px;
       cursor: pointer;
     }
@@ -211,8 +243,17 @@
         margin-left: 0;
       }
     }
+    @media (max-width: 640px) {
+      #strips {
+        grid-template-columns: 1fr;
+      }
+      .plate {
+        height: min(72vw, 280px);
+      }
+    }
   </style>
-  <main>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content">
     <header>
       <small>Movement study &nbsp;/&nbsp; Blind comparison</small
       ><a href="review/index.html">All takes</a>
@@ -248,7 +289,7 @@
     <div id="transport">
       <button id="play">Play</button><button id="back" aria-label="Previous drawing">←</button>
       <input type="range" min="0" max="1000" value="0" id="time" aria-label="Playback time" />
-      <button id="next" aria-label="Next drawing">→</button><output id="elapsed"></output>
+      <button id="next" aria-label="Next drawing">→</button><output id="elapsed" aria-live="off"></output>
       <label
         >Speed<select id="speed">
           <option value=".25">¼×</option>

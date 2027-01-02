@@ -48,12 +48,14 @@ async function decodeSheet(edited, width, height) {
 }
 
 export async function paintPlan(dir, edited, art) {
-  const { settings: p, data } = await readPack(dir);
+  const { settings: p, data, manifest: m } = await readPack(dir);
   if (p.paint)
     throw Error('Start with the clean pack. Diff the complete painted sheet against it.');
   const width = p.size * directions.length;
   const bytes = await readFile(await inside(dir, 'lit.png'));
-  const before = await sharp(bytes).ensureAlpha().raw().toBuffer();
+  if (createHash('sha256').update(bytes).digest('hex') !== m.files['lit.png'])
+    throw Error('Changed pack file: lit.png');
+  const before = await sharp(bytes, { limitInputPixels: 8388608 }).ensureAlpha().raw().toBuffer();
   if (art !== undefined) {
     if (!art || art.lit !== createHash('sha256').update(bytes).digest('hex'))
       throw Error('Drawing is for a different clean lit sheet');

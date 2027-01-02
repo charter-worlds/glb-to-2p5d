@@ -26,7 +26,7 @@ const layers = ['lit', 'albedo', 'normal', 'mask', 'depth'];
     <button type="button" id="play">Play</button>
     <label for="pose">Frame</label>
     <input type="range" id="pose" min="0" max="7" value="2" step="1" aria-valuetext="3 of 8" />
-    <output for="pose">3 / 8</output>
+    <output for="pose" aria-live="off">3 / 8</output>
   </figcaption>
   <noscript><a href="example/pack/review.png">Open the eight-view contact sheet</a></noscript>
 </figure>
@@ -72,24 +72,25 @@ const layers = ['lit', 'albedo', 'normal', 'mask', 'depth'];
   render();
 </script>
 <style>
-  figure {min-width:0;border:1px solid #395158;border-radius:16px;background:#12242c;overflow:hidden;font: .8rem ui-monospace,monospace; color:#e1edec;box-shadow:0 16px 54px #0003}
+  figure {min-width:0;border:1px solid #688996;border-radius:16px;background:#12242c;overflow:hidden;font: .8rem ui-monospace,monospace; color:#e1edec;box-shadow:0 16px 54px #0003}
   .bar,figcaption,.readout{display:flex;align-items:center;gap:.65rem}
   .bar,.readout{justify-content:space-between}
   .bar {padding:14px 18px;color:#a1e5d7}
   .bar span {letter-spacing:.05em;text-transform:uppercase}
   select,button,input {cursor:pointer;accent-color:#ffcc85}
-  button,select {border-radius:6px;border:1px solid #66808b;background:#1c3540;color:#fff}
+  button,select {border-radius:6px;border:1px solid #7594a0;background:#1c3540;color:#fff}
+  button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid #ffcc85;outline-offset:2px}
   select {padding:5px;margin-left:.5em}
   .stage {display:grid;place-items:center;position:relative;background:linear-gradient(#a1ded315 1px,transparent 1px),linear-gradient(90deg,#a1ded315 1px,transparent 1px),radial-gradient(ellipse,#345460,#1a323c);background-size:24px 24px,24px 24px,auto;background-position:center}
   #cell,.choices span {image-rendering:pixelated;background-repeat:no-repeat}
   #cell {width:min(100%,288px);aspect-ratio:1;background-size:800% 800%;background-position:14.2857% 28.5714%}
   .readout {position:absolute;inset:auto 16px 12px;color:#d2e6e8}
   .choices {display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px}
-  .choices button {background:#1e353e;border-color:#425f69;aspect-ratio:1;min-width:0;min-height:32px}
+  .choices button {background:#1e353e;border-color:#7594a0;aspect-ratio:1;min-width:0;min-height:32px}
   .choices button[aria-pressed=true],button:hover {background:#364b4c;border-color:#ffcc85}
   .choices span {display:block;aspect-ratio:1;background-size:800% 100%;background-position:var(--x) 50%}
   figcaption {padding:0 16px 16px}
   #play {padding:7px 0;min-width:4.5rem}
   input {min-width:42px;flex:1}
-  @media(max-width:430px){figure{font-size:.73rem}.bar{padding:12px}.choices{margin:10px;gap:3px}.bar span{letter-spacing:0}figcaption{padding:4px 10px 12px;gap:.4rem}}
+  @media(max-width:430px){figure{font-size:.73rem}.bar{padding:12px}.choices{grid-template-columns:repeat(4,1fr);margin:10px;gap:6px}.bar span{letter-spacing:0}figcaption{padding:4px 10px 12px;gap:.4rem}}
 </style>

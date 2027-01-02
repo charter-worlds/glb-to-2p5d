@@ -1,0 +1,368 @@
+{
+  "authored": [
+    ".github/",
+    "docs/",
+    "root",
+    "site/"
+  ],
+  "breaks": [
+    {
+      "doors": 4,
+      "importedBy": [
+        "examples",
+        "site"
+      ],
+      "importedByTests": [
+        "test"
+      ],
+      "kind": "part",
+      "name": "src",
+      "partLabel": "src"
+    },
+    {
+      "doors": 3,
+      "importedBy": [
+        "site"
+      ],
+      "importedByTests": [
+        "test"
+      ],
+      "kind": "part",
+      "name": "examples",
+      "partLabel": "examples"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "test",
+      "partLabel": "test"
+    }
+  ],
+  "changes": {
+    "first": true
+  },
+  "changesTogether": [],
+  "changesTogetherNote": [
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "43520cac0e2a526319ce8a41a6a94ca38d4a364d",
+  "defaultBranch": "fix/g9-glb-to-2p5d",
+  "derived": "9 parts, mostly JavaScript (53 files), HTML (5), Astro (4), CSS (2), TypeScript (2), GDScript (1) and Python (1). Work enters through 6 doors; CI and Handbook and coverage each reach 4 parts, and CI is followed because it comes first by name. It publishes a package to npm, chosen at run time. It deploys a site to GitHub Pages. People run glb-to-2p5d.",
+  "doors": [
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/ci.yml",
+      "id": ".github/workflows/ci.yml",
+      "landings": [],
+      "name": "CI",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "examples",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 29
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 16
+        }
+      ],
+      "runs": [
+        "examples/demo.js",
+        "scripts/verify-pack.mjs",
+        "src/cli.js",
+        "test/"
+      ],
+      "runsCount": 4,
+      "runsMore": 16,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request",
+        "on a push to main"
+      ],
+      "untracked": "out/, which is not tracked"
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/pages.yml",
+      "id": ".github/workflows/pages.yml",
+      "landings": [],
+      "name": "Handbook and coverage",
+      "programs": [
+        "git"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 12
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 16
+        },
+        {
+          "boundary": "examples",
+          "depth": 1,
+          "files": 3
+        },
+        {
+          "boundary": "src",
+          "depth": 1,
+          "files": 28
+        }
+      ],
+      "runs": [
+        "site/scripts/check-viewer.mjs",
+        "site/scripts/check.mjs",
+        "site/scripts/coverage.mjs",
+        "site/scripts/sample.mjs",
+        "site/astro.config.mjs",
+        "site/src/",
+        "test/"
+      ],
+      "runsCount": 7,
+      "runsMore": 20,
+      "sends": [
+        "deploys the site on a push to main or by hand"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request",
+        "on a push to main",
+        "or by hand"
+      ],
+      "untracked": "dist/ and site/dist/, which are not tracked"
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/release.yml",
+      "held": [
+        {
+          "checks": [],
+          "checksMore": 0,
+          "lead": "on main",
+          "runs": [
+            "src/cli.js",
+            "test/"
+          ],
+          "runsMore": 0,
+          "when": "on main"
+        }
+      ],
+      "id": ".github/workflows/release.yml",
+      "landings": [],
+      "name": "npm release",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 29
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 16
+        },
+        {
+          "boundary": "examples",
+          "depth": 1,
+          "files": 1
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "publishes a package to npm, chosen at run time, on main"
+      ],
+      "stages": [],
+      "triggers": [
+        "by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/codeql.yml",
+      "id": ".github/workflows/codeql.yml",
+      "landings": [],
+      "name": "CodeQL",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "scans code with CodeQL"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main",
+        "on a push to main",
+        "on a schedule (`41 6 * * 1`), Monday at 06:41 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/dependency-review.yml",
+      "id": ".github/workflows/dependency-review.yml",
+      "landings": [],
+      "name": "Dependency Review",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "reviews dependency changes"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "package.json",
+      "id": "package.json#glb-to-2p5d",
+      "kind": "command",
+      "landings": [],
+      "name": "glb-to-2p5d",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 29
+        }
+      ],
+      "runs": [
+        "src/cli.js"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [
+    {
+      "from": "examples",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "to": "examples"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "to": "src"
+    }
+  ],
+  "engine": "1.28.0",
+  "generated": [],
+  "generatedAt": "2027-01-02T06:45:29.463Z",
+  "limits": [
+    "5 imports could not be resolved: `test/checks.test.js` imports a path built at run time; `test/direct.test.js` imports a path built at run time; `test/rehearse.test.js` imports a path built at run time; and 2 more.",
+    "10 reads use paths built at run time and are not named here.",
+    "3 writes go to places this repository does not track, so they are not listed as generated.",
+    "30 writes and 36 reads go to a path their caller passes, not to this repository.",
+    "1 write and 5 reads go to a temporary directory or a path their caller passes, not to this repository.",
+    "2 writes and 1 read go to a temporary directory, not to this repository.",
+    "2 reads go to the directory the command is run in (site/), not to this repository.",
+    "2 commands are built at run time and not followed, all of them in tests.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions."
+  ],
+  "mainDoor": ".github/workflows/ci.yml",
+  "partLabels": {
+    ".github": ".github",
+    "docs": "docs",
+    "examples": "examples",
+    "integrations": "integrations",
+    "root": "the repository root",
+    "scripts": "scripts",
+    "site": "the site",
+    "src": "src",
+    "test": "test"
+  },
+  "parts": 9,
+  "readers": [],
+  "repo": "charter-worlds/glb-to-2p5d",
+  "sequences": [],
+  "startDoor": ".github/workflows/ci.yml",
+  "startHere": [
+    ".github/workflows/ci.yml",
+    "src/cli.js",
+    "src/paint.js",
+    "src/pack.js",
+    "src/model.js",
+    "src/plan.js",
+    "src/cells.js"
+  ],
+  "summary": null,
+  "summaryFrom": null,
+  "testFiles": 16,
+  "testedBy": {
+    "examples": 14,
+    "integrations": 0,
+    "scripts": 0,
+    "src": 15
+  },
+  "testedCodeParts": 4,
+  "unnamedWrites": 0,
+  "unread": [],
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [
+    {
+      "part": "integrations",
+      "partLabel": "integrations",
+      "testedBy": 0
+    },
+    {
+      "part": "scripts",
+      "partLabel": "scripts",
+      "testedBy": 0
+    }
+  ],
+  "untestedNote": [],
+  "written": 0
+}
