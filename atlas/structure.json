@@ -21,7 +21,7 @@
           "path": ".github/workflows/codeql.yml"
         },
         {
-          "hash": "817968b54f3b8b01c930306efb521b32d81e204d0ab418ecf0cfee3d53020ebc",
+          "hash": "144a1393e87143a12d5d58eb6f2f0219cf42e1148ac772e9ffbb3286440a38a7",
           "path": ".github/workflows/dependency-review.yml"
         },
         {
@@ -2700,7 +2700,7 @@
           "path": "src/plant.js"
         },
         {
-          "hash": "70b92f831140624f681a924050078f5a9f2e45f915df914c01e09775ebc3ce23",
+          "hash": "10a475b90d0c84959a95c0a93c5dc034e5b42a9407fa4087704e8b7efae47a7f",
           "path": "src/probe.html"
         },
         {
@@ -2895,7 +2895,7 @@
           "path": "src/recipe.js"
         },
         {
-          "hash": "8cff75829c705b61ca39789a49e90c75cfd8d7cd51f6cfb7aa11f43f63fb998b",
+          "hash": "4cb9a394201163dfd4cdc9afea160c68c2b0d5ee7b89ba1b1f00ca1cf7595c72",
           "path": "src/rehearsal.html"
         },
         {
@@ -3304,7 +3304,7 @@
           "path": "src/transmission.js"
         },
         {
-          "hash": "5a98a9a914d3ef87956251f64268262ce23f8d36142cc27d9a1160caa119f3dd",
+          "hash": "199520fdeae5b0685fa31dd0bf0bbf8bc3f6dae1dbf4232c28cece0c912070a8",
           "path": "src/viewer.html"
         }
       ],
@@ -3512,6 +3512,11 @@
             "integrations/godot/orthographic_pack.gd"
           ],
           "path": "test/godot.test.js",
+          "testFramework": "node --test"
+        },
+        {
+          "hash": "7ab7b477c1dd01dd1eef361771850ae1c9c54c17e8bed2c30646835e2ddd3226",
+          "path": "test/inspection-a11y.test.js",
           "testFramework": "node --test"
         },
         {
@@ -3978,7 +3983,7 @@
           "testFramework": "node --test"
         },
         {
-          "hash": "1d269d923e9622055265624f6ba195a9713f94d5f77e769e6aba46669f09b9b9",
+          "hash": "469a223859b4a3c1008f8b14d78f4827fbe19345b9c6b04d8cb663d8837459ac",
           "importNames": [
             {
               "form": "import",
@@ -4193,7 +4198,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 16
+          "files": 17
         }
       ],
       "readers": [],
@@ -4236,7 +4241,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 16,
+          "files": 17,
           "job": "verify",
           "runner": "node --test",
           "step": "4",
@@ -4560,7 +4565,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "examples",
@@ -4642,7 +4647,7 @@
       "tests": [
         {
           "coverage": true,
-          "files": 16,
+          "files": 17,
           "job": "build",
           "runner": "node --test",
           "step": "7",
@@ -4805,7 +4810,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "examples",
@@ -4857,7 +4862,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 16,
+          "files": 17,
           "job": "publish",
           "runner": "node --test",
           "step": "6",
@@ -4952,8 +4957,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "43520cac0e2a526319ce8a41a6a94ca38d4a364d",
-    "tracked": 114
+    "commit": "d9beba1ae019bc10892f57b4283ed9f3d5bfec2a",
+    "tracked": 115
   },
   "landings": [
     {
@@ -5324,6 +5329,12 @@
     {
       "readers": [
         {
+          "by": "test/inspection-a11y.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "test/wave-g9-remediation.test.js",
           "call": "readFile",
           "confidence": "ast",
@@ -5353,6 +5364,18 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/wave-g9-remediation.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/starlight-custom.css",
       "writers": []
     },
     {
@@ -5439,6 +5462,12 @@
           "confidence": "ast"
         },
         {
+          "by": "test/inspection-a11y.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "test/wave-g9-remediation.test.js",
           "call": "readFile",
           "confidence": "ast",
@@ -5465,6 +5494,12 @@
           "by": "src/probe.js",
           "call": "readFile",
           "confidence": "ast"
+        },
+        {
+          "by": "test/inspection-a11y.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
         },
         {
           "by": "test/wave-g9-remediation.test.js",
@@ -5495,6 +5530,12 @@
           "confidence": "ast"
         },
         {
+          "by": "test/inspection-a11y.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "test/wave-g9-remediation.test.js",
           "call": "readFile",
           "confidence": "ast",
@@ -5512,6 +5553,12 @@
           "confidence": "ast"
         },
         {
+          "by": "test/inspection-a11y.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "test/wave-g9-remediation.test.js",
           "call": "readFile",
           "confidence": "ast",
@@ -5527,6 +5574,12 @@
           "by": "src/library.js",
           "call": "readFile",
           "confidence": "ast"
+        },
+        {
+          "by": "test/inspection-a11y.test.js",
+          "call": "readFile",
+          "confidence": "ast",
+          "fromTests": true
         },
         {
           "by": "test/wave-g9-remediation.test.js",
@@ -5643,6 +5696,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 16,
+  "testFiles": 17,
   "unassigned": []
 }
